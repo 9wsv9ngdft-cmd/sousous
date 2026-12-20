@@ -59,6 +59,8 @@ def main():
     ap.add_argument("--duree", type=int, choices=(15, 30, 45, 60), help="durée maximale d'un trade en minutes")
     ap.add_argument("--mise", type=float, help="montant par trade")
     ap.add_argument("--une-fois", action="store_true", help="un seul tour (test)")
+    ap.add_argument("--decouverte", action="store_true",
+                    help="simulation plus active pour voir le bot trader (2 signaux sur 4, frais x1,5) ; interdit en réel")
     args = ap.parse_args()
 
     mode = "reel" if (args.reel or cb.get("mode") == "reel") else "simulation"
@@ -69,6 +71,10 @@ def main():
         "perte_max_jour": cb["perte_max_jour"], "trades_max_jour": cb["trades_max_jour"],
         "frais_pct": cfg_tout["frais_pct"]["bitvavo_usdc" if devise == "USDC" else "bitvavo_eur_taker"],
     }
+    if args.decouverte:
+        if mode == "reel":
+            sys.exit("Le mode découverte est réservé à la simulation : il prend plus de risques pour montrer des trades.")
+        cfg.update({"decouverte": True, "min_points": 2, "facteur_frais": 1.5})
     if cfg["duree_min"] not in (15, 30, 45, 60):
         sys.exit("La durée doit être 15, 30, 45 ou 60 minutes.")
     if cfg["mise"] > cb["plafond_mise"]:
@@ -101,7 +107,9 @@ def main():
         execution = ExecutionReelle(donnees, client)
     else:
         execution = ExecutionSimulee(donnees, cfg["frais_pct"])
-        print(f"Simulation : vrais prix Bitvavo, ordres fictifs de {cfg['mise']} {devise}, trades de {cfg['duree_min']} min maximum.")
+        print(f"Simulation{' DÉCOUVERTE (plus active, moins prudente)' if cfg.get('decouverte') else ''} : vrais prix Bitvavo, "
+              f"ordres fictifs de {cfg['mise']} {devise}, trades de {cfg['duree_min']} min maximum.")
+        print("Suis-le dans ton navigateur, onglet Bot. Arrêt : Ctrl+C ici.")
 
     bot = Bot(cfg, donnees, execution, RACINE / "docs" / "data" / "bot.json", contexte=contexte_scan(cb.get("url_signaux")))
     erreurs = 0

@@ -167,7 +167,7 @@ class ExecutionReelle:
 
 
 # --------------------------------------------------------------------------- Stratégie
-def evaluer(b5, b1, bid, ask, duree_min, frais_pct):
+def evaluer(b5, b1, bid, ask, duree_min, frais_pct, min_points=3, facteur_frais=3.0):
     """Renvoie l'analyse d'un marché : points, raisons, mouvement attendu, frais, objectif/stop en %."""
     c5 = [b[4] for b in b5]
     h5, l5 = [b[2] for b in b5], [b[3] for b in b5]
@@ -195,7 +195,7 @@ def evaluer(b5, b1, bid, ask, duree_min, frais_pct):
         "prix": prix, "bid": bid, "ask": ask, "spread_pct": round(spread, 4), "points": len(pour),
         "pour": pour, "contre": contre, "mouvement_pct": round(mouv, 3), "cout_pct": round(cout, 3),
         "objectif_pct": round(objectif, 3), "stop_pct": round(objectif, 3), "rsi": r,
-        "entrer": len(pour) >= 3 and mouv >= 3 * cout and spread <= 0.15 and (r is None or r < 75),
+        "entrer": len(pour) >= min_points and mouv >= facteur_frais * cout and spread <= 0.15 and (r is None or r < 75),
     }
 
 
@@ -224,13 +224,18 @@ class Bot:
         jour = [x for x in t if x["fin"][:10] == auj]
         self.j.update({
             "maj": self.maintenant().isoformat(timespec="seconds"), "devise": self.cfg["devise"],
-            "mise": self.cfg["mise"], "duree_min": self.cfg["duree_min"],
+            "mise": self.cfg["mise"], "duree_min": self.cfg["duree_min"], "decouverte": bool(self.cfg.get("decouverte")),
             "stats": {"trades": len(t), "gagnants": sum(x["gain"] > 0 for x in t),
                       "gain_total": round(sum(x["gain"] for x in t), 4),
                       "gain_jour": round(sum(x["gain"] for x in jour), 4), "trades_jour": len(jour)},
         })
         self.chemin.parent.mkdir(parents=True, exist_ok=True)
         self.chemin.write_text(json.dumps(self.j, ensure_ascii=False, indent=1), encoding="utf-8")
+
+    def noter_prix(self, marche, prix):
+        h = self.j.setdefault("historique", {}).setdefault(marche, [])
+        h.append([self.maintenant().isoformat(timespec="seconds"), round(prix, 8)])
+        del h[:-240]
 
     # ---- garde-fous
     def autorise(self):
@@ -250,6 +255,7 @@ class Bot:
         p = self.j["position"]
         if p:
             bid, ask = self.d.carnet(p["marche"])
+            self.noter_prix(p["marche"], (bid + ask) / 2)
             gain_latent = p["quantite"] * bid * (1 - self.cfg["frais_pct"] / 100) - p["cout"]
             p["prix_actuel"], p["gain_latent"] = bid, round(gain_latent, 4)
             raison = None
@@ -298,7 +304,9 @@ class Bot:
             except (ErreurSource, KeyError, ValueError, IndexError) as e:
                 self.log(f"  ! {marche} : {e}")
                 continue
-            a = evaluer(b5, b1, bid, ask, self.cfg["duree_min"], self.cfg["frais_pct"])
+            a = evaluer(b5, b1, bid, ask, self.cfg["duree_min"], self.cfg["frais_pct"],
+                        self.cfg.get("min_points", 3), self.cfg.get("facteur_frais", 3.0))
+            self.noter_prix(marche, (bid + ask) / 2)
             a["marche"] = marche
             analyses.append(a)
         self.j["dernieres_analyses"] = [{k: a.get(k) for k in ("marche", "points", "pour", "contre", "mouvement_pct", "cout_pct", "entrer")}

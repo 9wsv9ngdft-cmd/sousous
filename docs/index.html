@@ -220,6 +220,8 @@ nav.onglets button[aria-selected=true]{color:var(--ink);background:var(--panel)}
   <h2>Bot court terme <span id="botMode" class="badge sim">SIMULATION</span></h2>
   <p class="mute" style="margin-top:-4px" id="botInfo"></p>
   <div class="statut" id="botStatut"></div>
+  <div class="filtres" id="botMarches" role="group" aria-label="Marché affiché"></div>
+  <div id="botGraph"></div>
   <div class="bilan" id="botStats"></div>
   <div id="botPos"></div>
   <h3>Ce que le bot voit</h3>
@@ -289,7 +291,7 @@ footer p{margin:4px 0}
 
 <script>
 {
-const VERSION = "1.6.0"; // à garder identique à pulse/__init__.py : l'appli se recharge seule quand ils diffèrent
+const VERSION = "1.7.0"; // à garder identique à pulse/__init__.py : l'appli se recharge seule quand ils diffèrent
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const nf = (x, d = 2) => x == null ? "—" : Number(x).toLocaleString("fr-FR", {maximumFractionDigits: d, minimumFractionDigits: 0});
@@ -670,7 +672,35 @@ function rendreJournal() {
 }
 
 /* ---------- Onglet Bot (local) ---------- */
-let botData = null;
+let botData = null, botMarche = null;
+function graphBot(b, m) {
+  const pts = (b.historique || {})[m] || [];
+  if (pts.length < 2) return `<p class="mute">Le graphique se remplit à chaque passage du bot (toutes les minutes environ).</p>`;
+  const W = 680, H = 230, t0 = new Date(pts[0][0]).getTime(), t1 = new Date(pts[pts.length - 1][0]).getTime() || t0 + 1;
+  const marques = [];
+  for (const t of (b.trades || []).filter(x => x.marche === m)) {
+    marques.push({t: new Date(t.debut).getTime(), p: t.entree, achat: true});
+    marques.push({t: new Date(t.fin).getTime(), p: t.sortie, achat: false, g: t.gain});
+  }
+  const pos = b.position && b.position.marche === m ? b.position : null;
+  if (pos) marques.push({t: new Date(pos.debut).getTime(), p: pos.entree, achat: true});
+  const vis = marques.filter(x => x.t >= t0 && x.t <= t1 + 60000);
+  const vals = pts.map(x => x[1]).concat(vis.map(x => x.p), pos ? [pos.objectif, pos.stop] : []);
+  const lo = Math.min(...vals), hi = Math.max(...vals), pad = (hi - lo) * 0.08 || hi * 0.001;
+  const X = t => 6 + (t - t0) / (t1 - t0 || 1) * (W - 70), Y = v => 8 + (hi + pad - v) / (hi - lo + 2 * pad) * (H - 30);
+  const ligne = pts.map(x => `${X(new Date(x[0]).getTime()).toFixed(1)},${Y(x[1]).toFixed(1)}`).join(" ");
+  const niv = pos ? [["objectif", pos.objectif, "var(--buy)"], ["stop", pos.stop, "var(--sell)"]].map(([n, v, c]) =>
+    `<line x1="6" x2="${W - 64}" y1="${Y(v)}" y2="${Y(v)}" stroke="${c}" stroke-dasharray="5 5"/><text x="${W - 60}" y="${Y(v) + 4}" fill="${c}" font-size="13">${n}</text>`).join("") : "";
+  const mk = vis.map(x => x.achat
+    ? `<path d="M${X(x.t)},${Y(x.p) + 3} l-8,14 h16 z" fill="var(--buy)"/>`
+    : `<path d="M${X(x.t)},${Y(x.p) - 3} l-8,-14 h16 z" fill="var(--sell)"/><text x="${X(x.t)}" y="${Y(x.p) - 20}" fill="${x.g >= 0 ? "var(--buy)" : "var(--sell)"}" font-size="13" text-anchor="middle">${x.g >= 0 ? "+" : "−"}${Math.abs(x.g).toFixed(2).replace(".", ",")}</text>`).join("");
+  const h = d => new Date(d).toLocaleTimeString("fr-FR", {hour: "2-digit", minute: "2-digit"});
+  return `<svg class="graph" viewBox="0 0 ${W} ${H}" role="img" aria-label="Prix de ${esc(m)} en direct, avec les achats (triangles verts) et les ventes (triangles rouges)">
+    ${niv}<polyline points="${ligne}" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round"/>${mk}
+    <text x="6" y="${H - 4}" fill="var(--mute)" font-size="13">${h(pts[0][0])}</text><text x="${W - 64}" y="${H - 4}" fill="var(--mute)" font-size="13" text-anchor="end">${h(pts[pts.length - 1][0])}</text>
+    <text x="${W - 60}" y="${Y(pts[pts.length - 1][1]) + 4}" fill="var(--ink)" font-size="13">${prix(pts[pts.length - 1][1])}</text></svg>
+    <p class="mute" style="font-size:13px;margin-top:0">▲ vert = achat · ▼ rouge = vente, avec le gain ou la perte du trade.</p>`;
+}
 async function chargerBot() {
   try { const r = await fetch("data/bot.json?t=" + Date.now(), {cache: "no-store"}); botData = r.ok ? await r.json() : null; } catch { botData = null; }
   $("tBot").hidden = !botData;
@@ -681,9 +711,14 @@ function rendreBot() {
   if (!b) { $("botStatut").textContent = "Le bot ne tourne pas sur cet appareil. Lance lancer_bot.bat sur ton PC."; return; }
   const dv = b.devise === "EUR" ? "€" : b.devise, mt = x => (x > 0 ? "+" : x < 0 ? "−" : "") + Math.abs(x).toLocaleString("fr-FR", {minimumFractionDigits: 2, maximumFractionDigits: 2}) + " " + dv;
   const reel = b.mode === "reel", s = b.stats || {};
-  $("botMode").className = "badge " + (reel ? "reel" : "sim"); $("botMode").textContent = reel ? "ARGENT RÉEL" : "SIMULATION";
+  $("botMode").className = "badge " + (reel ? "reel" : "sim"); $("botMode").textContent = reel ? "ARGENT RÉEL" : b.decouverte ? "SIMULATION DÉCOUVERTE" : "SIMULATION";
   $("botInfo").textContent = `${b.mise} ${dv} par trade · ${b.duree_min} min maximum · démarré ${heure(b.demarre_le)} · mis à jour ${heure(b.maj)}`;
   $("botStatut").textContent = b.statut || "";
+  const marches = Object.keys(b.historique || {});
+  if (b.position) botMarche = botMarche && botMarche !== b.position.marche && botMarche.manuel ? botMarche : b.position.marche;
+  if (!botMarche || !marches.includes(String(botMarche))) botMarche = b.position?.marche || b.trades?.[0]?.marche || marches[0];
+  $("botMarches").innerHTML = marches.map(m => `<button data-m="${esc(m)}" aria-pressed="${m === String(botMarche)}">${esc(m.split("-")[0])}</button>`).join("");
+  $("botGraph").innerHTML = botMarche ? graphBot(b, String(botMarche)) : "";
   $("botStats").innerHTML = tuile("Gain total", mt(s.gain_total || 0), reel ? "argent réel" : "fictif, frais compris") + tuile("Aujourd'hui", mt(s.gain_jour || 0), `${s.trades_jour || 0} trades`) +
     tuile("Trades gagnants", `${s.gagnants || 0} / ${s.trades || 0}`, s.trades ? Math.round(100 * s.gagnants / s.trades) + " %" : "");
   const p = b.position;
@@ -746,6 +781,7 @@ $("cherche").addEventListener("input", rendreListe);
 for (const id of ["liste", "proches", "listeB", "reponseB"]) $(id).addEventListener("click", e => { const c = e.target.closest("[data-s]"); if (c) ouvrir(c.dataset.s, c.dataset.src || "crypto"); });
 $("tBourse").addEventListener("click", () => montrer("bourse"));
 $("tBot").addEventListener("click", () => montrer("bot"));
+$("botMarches").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { botMarche = b.dataset.m; rendreBot(); } });
 $("dureesB").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; dureeB = b.dataset.d; ecrire("pulse_dureeB", dureeB); rendreBourse(); });
 $("courtier").addEventListener("change", e => { courtier = e.target.value; ecrire("pulse_courtier", courtier); rendreBourse(); });
 $("filtresB").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; filtreB = b.dataset.f; document.querySelectorAll("#filtresB button").forEach(x => x.setAttribute("aria-pressed", x === b)); rendreListeB(); });
@@ -771,7 +807,7 @@ addEventListener("pageshow", e => { if (e.persisted) charger(); });
 
 if (location.hash === "#bot") onglet = "bot";
 majModes(); montrer(onglet); charger(); chargerBot();
-setInterval(chargerBot, 20 * 1000);
+setInterval(chargerBot, 10 * 1000);
 setInterval(charger, 5 * 60 * 1000);
 setInterval(() => { if (onglet === "test") verifierTests(); }, 20 * 1000);
 }
