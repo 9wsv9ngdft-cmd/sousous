@@ -1,7 +1,7 @@
 {
- "version": "1.1.0",
- "genere_le": "2026-12-20T16:51:45+00:00",
- "duree_s": 23.0,
+ "version": "1.2.0",
+ "genere_le": "2026-12-20T16:57:48+00:00",
+ "duree_s": 22.3,
  "source_prix": "Bitvavo",
  "plateforme": "bitvavo",
  "horizon": "4h",
@@ -44,54 +44,54 @@
    "conseil": [],
    "test": [
     {
-     "symbole": "PEPE",
-     "marche": "PEPE-EUR",
-     "prix": 3.8096e-06,
-     "score": 65,
-     "verdict": "ATTENDRE",
-     "raisons": [
-      "Score 65/100 : ni assez haut pour acheter (70), ni assez bas pour vendre (30)",
-      "Le prix est au-dessus de sa moyenne 200 jours (+23 %)"
-     ],
-     "mouvement_pct": 0.409,
-     "cout_pct": 0.145,
-     "bas_pct": -0.554,
-     "haut_pct": 0.264,
-     "central_pct": -0.108,
-     "rentable": false
-    },
-    {
-     "symbole": "XRP",
-     "marche": "XRP-EUR",
-     "prix": 0.734267,
+     "symbole": "ETH",
+     "marche": "ETH-EUR",
+     "prix": 1445.66,
      "score": 44,
      "verdict": "ATTENDRE",
      "raisons": [
       "Score 44/100 : ni assez haut pour acheter (80), ni assez bas pour vendre (30)",
       "Le marché est dans la peur (Fear & Greed 13), ce qui précède souvent les rebonds"
      ],
-     "mouvement_pct": 0.255,
-     "cout_pct": 0.105,
-     "bas_pct": -0.36,
-     "haut_pct": 0.15,
-     "central_pct": -0.114,
-     "rentable": false
+     "mouvement_pct": 0.327,
+     "cout_pct": 0.101,
+     "bas_pct": -0.428,
+     "haut_pct": 0.226,
+     "central_pct": -0.113,
+     "rentable": true
     },
     {
      "symbole": "BTC",
      "marche": "BTC-EUR",
-     "prix": 43740.0,
+     "prix": 43785.0,
      "score": 42,
      "verdict": "ATTENDRE",
      "raisons": [
       "Score 42/100 : ni assez haut pour acheter (80), ni assez bas pour vendre (30)",
       "Le prix est en dessous de sa moyenne 200 semaines (-29 %)"
      ],
-     "mouvement_pct": 0.27,
+     "mouvement_pct": 0.273,
      "cout_pct": 0.102,
-     "bas_pct": -0.372,
-     "haut_pct": 0.168,
+     "bas_pct": -0.375,
+     "haut_pct": 0.171,
      "central_pct": -0.115,
+     "rentable": false
+    },
+    {
+     "symbole": "XRP",
+     "marche": "XRP-EUR",
+     "prix": 0.73381,
+     "score": 44,
+     "verdict": "ATTENDRE",
+     "raisons": [
+      "Score 44/100 : ni assez haut pour acheter (80), ni assez bas pour vendre (30)",
+      "Le marché est dans la peur (Fear & Greed 13), ce qui précède souvent les rebonds"
+     ],
+     "mouvement_pct": 0.257,
+     "cout_pct": 0.107,
+     "bas_pct": -0.364,
+     "haut_pct": 0.15,
+     "central_pct": -0.116,
      "rentable": false
     }
    ]
@@ -102,52 +102,52 @@
     {
      "symbole": "PEPE",
      "marche": "PEPE-EUR",
-     "prix": 3.8096e-06,
+     "prix": 3.8093e-06,
      "score": 65,
      "verdict": "ATTENDRE",
      "raisons": [
-      "Score 65/100 : ni assez haut pour acheter (70), ni assez bas pour vendre (30)",
+      "Score 65/100 : ni assez haut pour acheter (80), ni assez bas pour vendre (30)",
       "Le prix est au-dessus de sa moyenne 200 jours (+23 %)"
      ],
-     "mouvement_pct": 1.417,
-     "cout_pct": 0.145,
-     "bas_pct": -1.562,
-     "haut_pct": 1.272,
-     "central_pct": -0.017,
+     "mouvement_pct": 1.42,
+     "cout_pct": 0.158,
+     "bas_pct": -1.578,
+     "haut_pct": 1.262,
+     "central_pct": -0.03,
      "rentable": true
     },
     {
      "symbole": "SUI",
      "marche": "SUI-EUR",
-     "prix": 0.55717,
+     "prix": 0.55651,
      "score": 51,
      "verdict": "ATTENDRE",
      "raisons": [
       "Score 51/100 : ni assez haut pour acheter (80), ni assez bas pour vendre (30)",
       "Le marché est dans la peur (Fear & Greed 13), ce qui précède souvent les rebonds"
      ],
-     "mouvement_pct": 1.107,
-     "cout_pct": 0.125,
-     "bas_pct": -1.232,
-     "haut_pct": 0.982,
-     "central_pct": -0.118,
+     "mouvement_pct": 1.116,
+     "cout_pct": 0.132,
+     "bas_pct": -1.248,
+     "haut_pct": 0.984,
+     "central_pct": -0.125,
      "rentable": true
     },
     {
-     "symbole": "XRP",
-     "marche": "XRP-EUR",
-     "prix": 0.734267,
-     "score": 44,
+     "symbole": "DOGE",
+     "marche": "DOGE-EUR",
+     "prix": 0.04618,
+     "score": 48,
      "verdict": "ATTENDRE",
      "raisons": [
-      "Score 44/100 : ni assez haut pour acheter (80), ni assez bas pour vendre (30)",
+      "Score 48/100 : ni assez haut pour acheter (80), ni assez bas pour vendre (30)",
       "Le marché est dans la peur (Fear & Greed 13), ce qui précède souvent les rebonds"
      ],
-     "mouvement_pct": 0.883,
-     "cout_pct": 0.105,
-     "bas_pct": -0.988,
-     "haut_pct": 0.778,
-     "central_pct": -0.137,
+     "mouvement_pct": 1.075,
+     "cout_pct": 0.117,
+     "bas_pct": -1.192,
+     "haut_pct": 0.958,
+     "central_pct": -0.13,
      "rentable": true
     }
    ]
@@ -155,39 +155,73 @@
   "4h": {
    "conseil": [
     {
+     "symbole": "STRK",
+     "marche": "STRK-EUR",
+     "prix": 0.048234,
+     "score": 82,
+     "verdict": "ACHETER",
+     "raisons": [
+      "Le prix est au-dessus de sa moyenne 200 jours (+47 %)",
+      "Les vendeurs à découvert paient cher (financement -73 %/an) : rebond brutal possible"
+     ],
+     "mouvement_pct": 4.772,
+     "cout_pct": 0.597,
+     "bas_pct": -5.369,
+     "haut_pct": 4.175,
+     "central_pct": 0.319,
+     "rentable": true
+    },
+    {
      "symbole": "PEPE",
      "marche": "PEPE-EUR",
-     "prix": 3.8096e-06,
+     "prix": 3.8093e-06,
      "score": 65,
      "verdict": "ATTENDRE",
      "raisons": [
-      "Score 65/100 : ni assez haut pour acheter (70), ni assez bas pour vendre (30)",
+      "Score 65/100 : ni assez haut pour acheter (80), ni assez bas pour vendre (30)",
       "Le prix est au-dessus de sa moyenne 200 jours (+23 %)"
      ],
-     "mouvement_pct": 2.834,
-     "cout_pct": 0.145,
-     "bas_pct": -2.979,
-     "haut_pct": 2.689,
-     "central_pct": 0.11,
+     "mouvement_pct": 2.839,
+     "cout_pct": 0.158,
+     "bas_pct": -2.997,
+     "haut_pct": 2.681,
+     "central_pct": 0.098,
      "rentable": true
     }
    ],
    "test": [
     {
+     "symbole": "STRK",
+     "marche": "STRK-EUR",
+     "prix": 0.048234,
+     "score": 82,
+     "verdict": "ACHETER",
+     "raisons": [
+      "Le prix est au-dessus de sa moyenne 200 jours (+47 %)",
+      "Les vendeurs à découvert paient cher (financement -73 %/an) : rebond brutal possible"
+     ],
+     "mouvement_pct": 4.772,
+     "cout_pct": 0.597,
+     "bas_pct": -5.369,
+     "haut_pct": 4.175,
+     "central_pct": 0.319,
+     "rentable": true
+    },
+    {
      "symbole": "PEPE",
      "marche": "PEPE-EUR",
-     "prix": 3.8096e-06,
+     "prix": 3.8093e-06,
      "score": 65,
      "verdict": "ATTENDRE",
      "raisons": [
-      "Score 65/100 : ni assez haut pour acheter (70), ni assez bas pour vendre (30)",
+      "Score 65/100 : ni assez haut pour acheter (80), ni assez bas pour vendre (30)",
       "Le prix est au-dessus de sa moyenne 200 jours (+23 %)"
      ],
-     "mouvement_pct": 2.834,
-     "cout_pct": 0.145,
-     "bas_pct": -2.979,
-     "haut_pct": 2.689,
-     "central_pct": 0.11,
+     "mouvement_pct": 2.839,
+     "cout_pct": 0.158,
+     "bas_pct": -2.997,
+     "haut_pct": 2.681,
+     "central_pct": 0.098,
      "rentable": true
     }
    ]
@@ -195,39 +229,73 @@
   "12h": {
    "conseil": [
     {
+     "symbole": "STRK",
+     "marche": "STRK-EUR",
+     "prix": 0.048234,
+     "score": 82,
+     "verdict": "ACHETER",
+     "raisons": [
+      "Le prix est au-dessus de sa moyenne 200 jours (+47 %)",
+      "Les vendeurs à découvert paient cher (financement -73 %/an) : rebond brutal possible"
+     ],
+     "mouvement_pct": 9.543,
+     "cout_pct": 0.597,
+     "bas_pct": -10.14,
+     "haut_pct": 8.946,
+     "central_pct": 1.235,
+     "rentable": true
+    },
+    {
      "symbole": "PEPE",
      "marche": "PEPE-EUR",
-     "prix": 3.8096e-06,
+     "prix": 3.8093e-06,
      "score": 65,
      "verdict": "ATTENDRE",
      "raisons": [
-      "Score 65/100 : ni assez haut pour acheter (70), ni assez bas pour vendre (30)",
+      "Score 65/100 : ni assez haut pour acheter (80), ni assez bas pour vendre (30)",
       "Le prix est au-dessus de sa moyenne 200 jours (+23 %)"
      ],
-     "mouvement_pct": 4.698,
-     "cout_pct": 0.145,
-     "bas_pct": -4.843,
-     "haut_pct": 4.553,
-     "central_pct": 0.278,
+     "mouvement_pct": 4.699,
+     "cout_pct": 0.158,
+     "bas_pct": -4.857,
+     "haut_pct": 4.541,
+     "central_pct": 0.265,
      "rentable": true
     }
    ],
    "test": [
     {
+     "symbole": "STRK",
+     "marche": "STRK-EUR",
+     "prix": 0.048234,
+     "score": 82,
+     "verdict": "ACHETER",
+     "raisons": [
+      "Le prix est au-dessus de sa moyenne 200 jours (+47 %)",
+      "Les vendeurs à découvert paient cher (financement -73 %/an) : rebond brutal possible"
+     ],
+     "mouvement_pct": 9.543,
+     "cout_pct": 0.597,
+     "bas_pct": -10.14,
+     "haut_pct": 8.946,
+     "central_pct": 1.235,
+     "rentable": true
+    },
+    {
      "symbole": "PEPE",
      "marche": "PEPE-EUR",
-     "prix": 3.8096e-06,
+     "prix": 3.8093e-06,
      "score": 65,
      "verdict": "ATTENDRE",
      "raisons": [
-      "Score 65/100 : ni assez haut pour acheter (70), ni assez bas pour vendre (30)",
+      "Score 65/100 : ni assez haut pour acheter (80), ni assez bas pour vendre (30)",
       "Le prix est au-dessus de sa moyenne 200 jours (+23 %)"
      ],
-     "mouvement_pct": 4.698,
-     "cout_pct": 0.145,
-     "bas_pct": -4.843,
-     "haut_pct": 4.553,
-     "central_pct": 0.278,
+     "mouvement_pct": 4.699,
+     "cout_pct": 0.158,
+     "bas_pct": -4.857,
+     "haut_pct": 4.541,
+     "central_pct": 0.265,
      "rentable": true
     }
    ]
@@ -235,107 +303,107 @@
   "24h": {
    "conseil": [
     {
+     "symbole": "STRK",
+     "marche": "STRK-EUR",
+     "prix": 0.048234,
+     "score": 82,
+     "verdict": "ACHETER",
+     "raisons": [
+      "Le prix est au-dessus de sa moyenne 200 jours (+47 %)",
+      "Les vendeurs à découvert paient cher (financement -73 %/an) : rebond brutal possible"
+     ],
+     "mouvement_pct": 14.218,
+     "cout_pct": 0.597,
+     "bas_pct": -14.815,
+     "haut_pct": 13.621,
+     "central_pct": 2.133,
+     "rentable": true
+    },
+    {
      "symbole": "PEPE",
      "marche": "PEPE-EUR",
-     "prix": 3.8096e-06,
+     "prix": 3.8093e-06,
      "score": 65,
      "verdict": "ATTENDRE",
      "raisons": [
-      "Score 65/100 : ni assez haut pour acheter (70), ni assez bas pour vendre (30)",
+      "Score 65/100 : ni assez haut pour acheter (80), ni assez bas pour vendre (30)",
       "Le prix est au-dessus de sa moyenne 200 jours (+23 %)"
      ],
-     "mouvement_pct": 7.192,
-     "cout_pct": 0.145,
-     "bas_pct": -7.337,
-     "haut_pct": 7.047,
-     "central_pct": 0.502,
+     "mouvement_pct": 7.193,
+     "cout_pct": 0.158,
+     "bas_pct": -7.351,
+     "haut_pct": 7.035,
+     "central_pct": 0.489,
      "rentable": true
     },
     {
      "symbole": "ENA",
      "marche": "ENA-EUR",
-     "prix": 0.117928,
+     "prix": 0.117906,
      "score": 65,
      "verdict": "ATTENDRE",
      "raisons": [
       "Score 65/100 : ni assez haut pour acheter (70), ni assez bas pour vendre (30)",
       "Le prix est au-dessus de sa moyenne 200 jours (+1 %)"
      ],
-     "mouvement_pct": 9.099,
-     "cout_pct": 0.557,
-     "bas_pct": -9.656,
-     "haut_pct": 8.542,
-     "central_pct": 0.262,
-     "rentable": true
-    },
-    {
-     "symbole": "VVV",
-     "marche": "VVV-EUR",
-     "prix": 30.11,
-     "score": 67,
-     "verdict": "ATTENDRE",
-     "raisons": [
-      "Score 67/100 : ni assez haut pour acheter (80), ni assez bas pour vendre (30)",
-      "Le prix est au-dessus de sa moyenne 200 jours (+77 %)"
-     ],
-     "mouvement_pct": 8.174,
-     "cout_pct": 0.693,
-     "bas_pct": -8.867,
-     "haut_pct": 7.481,
-     "central_pct": 0.141,
+     "mouvement_pct": 9.101,
+     "cout_pct": 0.551,
+     "bas_pct": -9.652,
+     "haut_pct": 8.55,
+     "central_pct": 0.268,
      "rentable": true
     }
    ],
    "test": [
     {
+     "symbole": "STRK",
+     "marche": "STRK-EUR",
+     "prix": 0.048234,
+     "score": 82,
+     "verdict": "ACHETER",
+     "raisons": [
+      "Le prix est au-dessus de sa moyenne 200 jours (+47 %)",
+      "Les vendeurs à découvert paient cher (financement -73 %/an) : rebond brutal possible"
+     ],
+     "mouvement_pct": 14.218,
+     "cout_pct": 0.597,
+     "bas_pct": -14.815,
+     "haut_pct": 13.621,
+     "central_pct": 2.133,
+     "rentable": true
+    },
+    {
      "symbole": "PEPE",
      "marche": "PEPE-EUR",
-     "prix": 3.8096e-06,
+     "prix": 3.8093e-06,
      "score": 65,
      "verdict": "ATTENDRE",
      "raisons": [
-      "Score 65/100 : ni assez haut pour acheter (70), ni assez bas pour vendre (30)",
+      "Score 65/100 : ni assez haut pour acheter (80), ni assez bas pour vendre (30)",
       "Le prix est au-dessus de sa moyenne 200 jours (+23 %)"
      ],
-     "mouvement_pct": 7.192,
-     "cout_pct": 0.145,
-     "bas_pct": -7.337,
-     "haut_pct": 7.047,
-     "central_pct": 0.502,
+     "mouvement_pct": 7.193,
+     "cout_pct": 0.158,
+     "bas_pct": -7.351,
+     "haut_pct": 7.035,
+     "central_pct": 0.489,
      "rentable": true
     },
     {
      "symbole": "ENA",
      "marche": "ENA-EUR",
-     "prix": 0.117928,
+     "prix": 0.117906,
      "score": 65,
      "verdict": "ATTENDRE",
      "raisons": [
       "Score 65/100 : ni assez haut pour acheter (70), ni assez bas pour vendre (30)",
       "Le prix est au-dessus de sa moyenne 200 jours (+1 %)"
      ],
-     "mouvement_pct": 9.099,
-     "cout_pct": 0.557,
-     "bas_pct": -9.656,
-     "haut_pct": 8.542,
-     "central_pct": 0.262,
-     "rentable": true
-    },
-    {
-     "symbole": "VVV",
-     "marche": "VVV-EUR",
-     "prix": 30.11,
-     "score": 67,
-     "verdict": "ATTENDRE",
-     "raisons": [
-      "Score 67/100 : ni assez haut pour acheter (80), ni assez bas pour vendre (30)",
-      "Le prix est au-dessus de sa moyenne 200 jours (+77 %)"
-     ],
-     "mouvement_pct": 8.174,
-     "cout_pct": 0.693,
-     "bas_pct": -8.867,
-     "haut_pct": 7.481,
-     "central_pct": 0.141,
+     "mouvement_pct": 9.101,
+     "cout_pct": 0.551,
+     "bas_pct": -9.652,
+     "haut_pct": 8.55,
+     "central_pct": 0.268,
      "rentable": true
     }
    ]
@@ -350,1197 +418,78 @@
  },
  "actifs": [
   {
-   "symbole": "FET",
-   "marche": "FET-EUR",
-   "groupe": "grande",
-   "rang_volume": 9,
-   "prix": 0.078978,
-   "variation_24h": -7.68,
-   "volume_eur": 2773829,
-   "paire_frais": "Bitvavo, paire EUR",
-   "frais_ordre_pct": 0.25,
-   "tendance_fond": "baissière",
-   "score": 28,
-   "verdict": "VENDRE",
-   "seuil_achat": 80,
-   "raisons": [
-    "Le prix est en dessous de sa moyenne 200 semaines (-87 %)",
-    "De l'argent sort de la crypto via les stablecoins (-0,7 % en 7 jours)",
-    "Tendance baissière nette sur 12 h (ADX 29)"
-   ],
-   "point_contraire": null,
-   "veto": [],
-   "risque": {
-    "entree": 0.078978,
-    "stop": 0.07449568639819339,
-    "objectif": 0.08570147040270994,
-    "gain_pct": 8.51,
-    "stop_pct": 5.68,
-    "cout_pct": 0.57,
-    "seuil_pct": 1.709,
-    "taille_eur": 176.2,
-    "perte_max_eur": 10.0
-   },
-   "spread_pct": 0.07,
-   "poids_disponible": 75,
-   "scenarios": {
-    "5min": {
-     "mouvement_pct": 0.546,
-     "cout_pct": 0.57,
-     "bas_pct": -1.116,
-     "haut_pct": -0.024,
-     "central_pct": -0.642,
-     "rentable": false
-    },
-    "1h": {
-     "mouvement_pct": 1.892,
-     "cout_pct": 0.57,
-     "bas_pct": -2.462,
-     "haut_pct": 1.322,
-     "central_pct": -0.82,
-     "rentable": true
-    },
-    "4h": {
-     "mouvement_pct": 3.784,
-     "cout_pct": 0.57,
-     "bas_pct": -4.354,
-     "haut_pct": 3.214,
-     "central_pct": -1.069,
-     "rentable": true
-    },
-    "12h": {
-     "mouvement_pct": 6.684,
-     "cout_pct": 0.57,
-     "bas_pct": -7.254,
-     "haut_pct": 6.114,
-     "central_pct": -1.452,
-     "rentable": true
-    },
-    "24h": {
-     "mouvement_pct": 10.374,
-     "cout_pct": 0.57,
-     "bas_pct": -10.944,
-     "haut_pct": 9.804,
-     "central_pct": -1.939,
-     "rentable": true
-    }
-   },
-   "couches": {
-    "technique": {
-     "nom": "Technique et tendance",
-     "poids": 30,
-     "score": -1.83,
-     "detail": "Fond : baissière (moyenne 200 semaines 0,625) · 1 j : sous l'EMA 50 · 12 h : EMA 9 < EMA 21, ADX 29 · 12 h : sous le nuage Ichimoku · 4 h : MACD négatif · 4 h : RSI 43 · 4 h : prix sous du VWAP"
-    },
-    "derives": {
-     "nom": "Dérivés",
-     "poids": 15,
-     "score": 0,
-     "detail": "Financement +9,8 %/an · open interest 2 M$ (Hyperliquid)"
-    },
-    "flux": {
-     "nom": "Flux (stablecoins)",
-     "poids": 15,
-     "score": -1,
-     "detail": "Stablecoins : 279 Md$, -0,74 % sur 7 j, -1,26 % sur 30 j"
-    },
-    "onchain": {
-     "nom": "On-chain (DeFi)",
-     "poids": 10,
-     "score": null,
-     "detail": "pas de réseau DeFi propre à cette crypto"
-    },
-    "sentiment": {
-     "nom": "Sentiment",
-     "poids": 10,
-     "score": 0.5,
-     "detail": "Fear & Greed 13 (Extreme Fear), veille 12"
-    },
-    "macro": {
-     "nom": "Macro",
-     "poids": 10,
-     "score": null,
-     "detail": "clé FRED non configurée"
-    },
-    "actualite": {
-     "nom": "Actualité",
-     "poids": 5,
-     "score": null,
-     "detail": "clé CryptoPanic non configurée"
-    },
-    "calendrier": {
-     "nom": "Calendrier",
-     "poids": 5,
-     "score": 0,
-     "detail": "aucun événement dans les 48 h ni déblocage sous 30 j"
-    }
-   },
-   "indicateurs": {
-    "tendance_fond": "baissière",
-    "adx_12h": 28.9,
-    "rsi_4h": 43.2,
-    "compression_bollinger": false,
-    "atr_4h": 0.002988,
-    "atr_12h": 0.005279,
-    "atr_1d": 0.008193
-   },
-   "bougies_4h": [
-    [
-     1796932800000,
-     0.08361,
-     0.08402,
-     0.08034,
-     0.08072
-    ],
-    [
-     1796947200000,
-     0.0808,
-     0.08315,
-     0.08046,
-     0.08315
-    ],
-    [
-     1796961600000,
-     0.08309,
-     0.08393,
-     0.07856,
-     0.07878
-    ],
-    [
-     1796976000000,
-     0.07878,
-     0.08077,
-     0.07843,
-     0.08016
-    ],
-    [
-     1796990400000,
-     0.08015,
-     0.08135,
-     0.079,
-     0.08094
-    ],
-    [
-     1797004800000,
-     0.08092,
-     0.08317,
-     0.0796,
-     0.0813
-    ],
-    [
-     1797019200000,
-     0.08111,
-     0.08137,
-     0.08022,
-     0.0804
-    ],
-    [
-     1797033600000,
-     0.08044,
-     0.08092,
-     0.07989,
-     0.08022
-    ],
-    [
-     1797048000000,
-     0.08097,
-     0.08118,
-     0.0783,
-     0.07881
-    ],
-    [
-     1797062400000,
-     0.07864,
-     0.07949,
-     0.07835,
-     0.07835
-    ],
-    [
-     1797076800000,
-     0.07835,
-     0.07973,
-     0.07771,
-     0.07943
-    ],
-    [
-     1797091200000,
-     0.07954,
-     0.08016,
-     0.07859,
-     0.07956
-    ],
-    [
-     1797105600000,
-     0.07985,
-     0.07992,
-     0.0785,
-     0.07904
-    ],
-    [
-     1797120000000,
-     0.07905,
-     0.08014,
-     0.07889,
-     0.07889
-    ],
-    [
-     1797134400000,
-     0.07876,
-     0.0801,
-     0.07876,
-     0.0796
-    ],
-    [
-     1797148800000,
-     0.07954,
-     0.0805,
-     0.07932,
-     0.0796
-    ],
-    [
-     1797163200000,
-     0.07928,
-     0.08001,
-     0.0787,
-     0.07952
-    ],
-    [
-     1797177600000,
-     0.07954,
-     0.08032,
-     0.07863,
-     0.08029
-    ],
-    [
-     1797192000000,
-     0.0803,
-     0.08122,
-     0.07954,
-     0.07966
-    ],
-    [
-     1797206400000,
-     0.07976,
-     0.08064,
-     0.07857,
-     0.07904
-    ],
-    [
-     1797220800000,
-     0.07923,
-     0.08052,
-     0.07882,
-     0.07987
-    ],
-    [
-     1797235200000,
-     0.07996,
-     0.08027,
-     0.07899,
-     0.07976
-    ],
-    [
-     1797249600000,
-     0.07947,
-     0.08253,
-     0.07935,
-     0.07988
-    ],
-    [
-     1797264000000,
-     0.07954,
-     0.07983,
-     0.07734,
-     0.07852
-    ],
-    [
-     1797278400000,
-     0.07846,
-     0.07859,
-     0.0745,
-     0.07641
-    ],
-    [
-     1797292800000,
-     0.07642,
-     0.07733,
-     0.07591,
-     0.07713
-    ],
-    [
-     1797307200000,
-     0.07697,
-     0.07828,
-     0.07632,
-     0.07658
-    ],
-    [
-     1797321600000,
-     0.07662,
-     0.07901,
-     0.07577,
-     0.07793
-    ],
-    [
-     1797336000000,
-     0.07801,
-     0.07927,
-     0.07488,
-     0.07557
-    ],
-    [
-     1797350400000,
-     0.07564,
-     0.07668,
-     0.0745,
-     0.07575
-    ],
-    [
-     1797364800000,
-     0.07604,
-     0.07614,
-     0.07427,
-     0.07464
-    ],
-    [
-     1797379200000,
-     0.07457,
-     0.07756,
-     0.07406,
-     0.07706
-    ],
-    [
-     1797393600000,
-     0.07742,
-     0.07745,
-     0.07564,
-     0.077
-    ],
-    [
-     1797408000000,
-     0.07703,
-     0.07714,
-     0.0752,
-     0.07539
-    ],
-    [
-     1797422400000,
-     0.07531,
-     0.07568,
-     0.073323,
-     0.07395
-    ],
-    [
-     1797436800000,
-     0.074058,
-     0.07489,
-     0.073364,
-     0.074614
-    ],
-    [
-     1797451200000,
-     0.074707,
-     0.075813,
-     0.07359,
-     0.075741
-    ],
-    [
-     1797465600000,
-     0.075701,
-     0.077537,
-     0.075065,
-     0.077269
-    ],
-    [
-     1797480000000,
-     0.077527,
-     0.079948,
-     0.077422,
-     0.079632
-    ],
-    [
-     1797494400000,
-     0.07956,
-     0.08124,
-     0.078865,
-     0.081166
-    ],
-    [
-     1797508800000,
-     0.0812,
-     0.08469,
-     0.080856,
-     0.082708
-    ],
-    [
-     1797523200000,
-     0.083142,
-     0.087564,
-     0.083141,
-     0.086159
-    ],
-    [
-     1797537600000,
-     0.086108,
-     0.086841,
-     0.082302,
-     0.082939
-    ],
-    [
-     1797552000000,
-     0.083,
-     0.086591,
-     0.082934,
-     0.084787
-    ],
-    [
-     1797566400000,
-     0.084781,
-     0.085188,
-     0.083478,
-     0.083747
-    ],
-    [
-     1797580800000,
-     0.083749,
-     0.084226,
-     0.082872,
-     0.083203
-    ],
-    [
-     1797595200000,
-     0.083118,
-     0.084231,
-     0.082029,
-     0.083285
-    ],
-    [
-     1797609600000,
-     0.083381,
-     0.084909,
-     0.083078,
-     0.083296
-    ],
-    [
-     1797624000000,
-     0.083375,
-     0.083967,
-     0.080884,
-     0.081425
-    ],
-    [
-     1797638400000,
-     0.081391,
-     0.083905,
-     0.080757,
-     0.083177
-    ],
-    [
-     1797652800000,
-     0.083359,
-     0.085935,
-     0.082861,
-     0.084632
-    ],
-    [
-     1797667200000,
-     0.08462,
-     0.086759,
-     0.084463,
-     0.084852
-    ],
-    [
-     1797681600000,
-     0.084805,
-     0.086025,
-     0.083355,
-     0.085191
-    ],
-    [
-     1797696000000,
-     0.085119,
-     0.086853,
-     0.082762,
-     0.083662
-    ],
-    [
-     1797710400000,
-     0.08344,
-     0.085937,
-     0.082526,
-     0.08464
-    ],
-    [
-     1797724800000,
-     0.084659,
-     0.085483,
-     0.078459,
-     0.080374
-    ],
-    [
-     1797739200000,
-     0.080718,
-     0.080852,
-     0.078063,
-     0.080094
-    ],
-    [
-     1797753600000,
-     0.080025,
-     0.080608,
-     0.077528,
-     0.0783
-    ],
-    [
-     1797768000000,
-     0.078146,
-     0.081765,
-     0.077646,
-     0.078775
-    ],
-    [
-     1797782400000,
-     0.078656,
-     0.079292,
-     0.078578,
-     0.078948
-    ]
-   ]
-  },
-  {
-   "symbole": "NEAR",
-   "marche": "NEAR-EUR",
-   "groupe": "grande",
-   "rang_volume": 13,
-   "prix": 2.1697,
-   "variation_24h": -1.99,
-   "volume_eur": 1983420,
-   "paire_frais": "Bitvavo, paire EUR",
-   "frais_ordre_pct": 0.25,
-   "tendance_fond": "baissière",
-   "score": 26,
-   "verdict": "VENDRE",
-   "seuil_achat": 80,
-   "raisons": [
-    "Le prix est en dessous de sa moyenne 200 semaines (-22 %)",
-    "Les capitaux quittent le réseau Near (-11 % sur 30 j, corrigé du prix)",
-    "De l'argent sort de la crypto via les stablecoins (-0,7 % en 7 jours)"
-   ],
-   "point_contraire": null,
-   "veto": [],
-   "risque": {
-    "entree": 2.1697,
-    "stop": 2.080209116739436,
-    "objectif": 2.3039363248908464,
-    "gain_pct": 6.19,
-    "stop_pct": 4.12,
-    "cout_pct": 0.551,
-    "seuil_pct": 1.652,
-    "taille_eur": 242.45,
-    "perte_max_eur": 10.0
-   },
-   "spread_pct": 0.051,
-   "poids_disponible": 85,
-   "scenarios": {
-    "5min": {
-     "mouvement_pct": 0.397,
-     "cout_pct": 0.551,
-     "bas_pct": -0.948,
-     "haut_pct": -0.154,
-     "central_pct": -0.608,
-     "rentable": false
-    },
-    "1h": {
-     "mouvement_pct": 1.375,
-     "cout_pct": 0.551,
-     "bas_pct": -1.926,
-     "haut_pct": 0.824,
-     "central_pct": -0.749,
-     "rentable": false
-    },
-    "4h": {
-     "mouvement_pct": 2.75,
-     "cout_pct": 0.551,
-     "bas_pct": -3.301,
-     "haut_pct": 2.199,
-     "central_pct": -0.947,
-     "rentable": true
-    },
-    "12h": {
-     "mouvement_pct": 6.112,
-     "cout_pct": 0.551,
-     "bas_pct": -6.663,
-     "haut_pct": 5.561,
-     "central_pct": -1.431,
-     "rentable": true
-    },
-    "24h": {
-     "mouvement_pct": 10.315,
-     "cout_pct": 0.551,
-     "bas_pct": -10.866,
-     "haut_pct": 9.764,
-     "central_pct": -2.036,
-     "rentable": true
-    }
-   },
-   "couches": {
-    "technique": {
-     "nom": "Technique et tendance",
-     "poids": 30,
-     "score": -1.67,
-     "detail": "Fond : baissière (moyenne 200 semaines 2,77) · 1 j : sous l'EMA 50 · 12 h : EMA 9 < EMA 21, ADX 25 · 12 h : sous le nuage Ichimoku · 4 h : MACD négatif · 4 h : RSI 46 · 4 h : prix au-dessus du VWAP · 4 h : figure « Doji (indécision) »"
-    },
-    "derives": {
-     "nom": "Dérivés",
-     "poids": 15,
-     "score": 0,
-     "detail": "Financement +11,0 %/an · open interest 66 M$ (Hyperliquid)"
-    },
-    "flux": {
-     "nom": "Flux (stablecoins)",
-     "poids": 15,
-     "score": -1,
-     "detail": "Stablecoins : 279 Md$, -0,74 % sur 7 j, -1,26 % sur 30 j"
-    },
-    "onchain": {
-     "nom": "On-chain (DeFi)",
-     "poids": 10,
-     "score": -2,
-     "detail": "TVL Near -27,0 % sur 30 j, prix -16,4 % : flux net -10,5 %"
-    },
-    "sentiment": {
-     "nom": "Sentiment",
-     "poids": 10,
-     "score": 0.5,
-     "detail": "Fear & Greed 13 (Extreme Fear), veille 12"
-    },
-    "macro": {
-     "nom": "Macro",
-     "poids": 10,
-     "score": null,
-     "detail": "clé FRED non configurée"
-    },
-    "actualite": {
-     "nom": "Actualité",
-     "poids": 5,
-     "score": null,
-     "detail": "clé CryptoPanic non configurée"
-    },
-    "calendrier": {
-     "nom": "Calendrier",
-     "poids": 5,
-     "score": 0,
-     "detail": "aucun événement dans les 48 h ni déblocage sous 30 j"
-    }
-   },
-   "indicateurs": {
-    "tendance_fond": "baissière",
-    "adx_12h": 25.2,
-    "rsi_4h": 45.6,
-    "compression_bollinger": false,
-    "chandelier": "Doji (indécision)",
-    "atr_4h": 0.059661,
-    "atr_12h": 0.132622,
-    "atr_1d": 0.223806
-   },
-   "bougies_4h": [
-    [
-     1796932800000,
-     2.5004,
-     2.5081,
-     2.4182,
-     2.4346
-    ],
-    [
-     1796947200000,
-     2.4323,
-     2.473,
-     2.4112,
-     2.4154
-    ],
-    [
-     1796961600000,
-     2.4293,
-     2.4471,
-     2.3594,
-     2.363
-    ],
-    [
-     1796976000000,
-     2.3623,
-     2.424,
-     2.3595,
-     2.4206
-    ],
-    [
-     1796990400000,
-     2.4192,
-     2.4439,
-     2.3339,
-     2.3763
-    ],
-    [
-     1797004800000,
-     2.375,
-     2.3924,
-     2.313,
-     2.3478
-    ],
-    [
-     1797019200000,
-     2.3471,
-     2.3863,
-     2.3438,
-     2.3827
-    ],
-    [
-     1797033600000,
-     2.3776,
-     2.4006,
-     2.3595,
-     2.3924
-    ],
-    [
-     1797048000000,
-     2.3926,
-     2.4098,
-     2.3717,
-     2.3739
-    ],
-    [
-     1797062400000,
-     2.3699,
-     2.3863,
-     2.3527,
-     2.3751
-    ],
-    [
-     1797076800000,
-     2.3764,
-     2.3764,
-     2.3297,
-     2.3527
-    ],
-    [
-     1797091200000,
-     2.3508,
-     2.3695,
-     2.3061,
-     2.3244
-    ],
-    [
-     1797105600000,
-     2.3235,
-     2.3394,
-     2.2859,
-     2.2948
-    ],
-    [
-     1797120000000,
-     2.2954,
-     2.3356,
-     2.2868,
-     2.295
-    ],
-    [
-     1797134400000,
-     2.296,
-     2.3622,
-     2.2958,
-     2.3567
-    ],
-    [
-     1797148800000,
-     2.3558,
-     2.3622,
-     2.3116,
-     2.3127
-    ],
-    [
-     1797163200000,
-     2.3102,
-     2.3502,
-     2.3088,
-     2.3452
-    ],
-    [
-     1797177600000,
-     2.3448,
-     2.3456,
-     2.3102,
-     2.3357
-    ],
-    [
-     1797192000000,
-     2.3368,
-     2.345,
-     2.3075,
-     2.3233
-    ],
-    [
-     1797206400000,
-     2.3252,
-     2.3777,
-     2.316,
-     2.3366
-    ],
-    [
-     1797220800000,
-     2.3375,
-     2.3558,
-     2.3166,
-     2.337
-    ],
-    [
-     1797235200000,
-     2.341,
-     2.3533,
-     2.3109,
-     2.3157
-    ],
-    [
-     1797249600000,
-     2.3156,
-     2.3426,
-     2.2747,
-     2.2811
-    ],
-    [
-     1797264000000,
-     2.2794,
-     2.2893,
-     2.194,
-     2.211
-    ],
-    [
-     1797278400000,
-     2.2147,
-     2.2178,
-     2.0918,
-     2.1383
-    ],
-    [
-     1797292800000,
-     2.1395,
-     2.1436,
-     2.0929,
-     2.114
-    ],
-    [
-     1797307200000,
-     2.1152,
-     2.1564,
-     2.1041,
-     2.1131
-    ],
-    [
-     1797321600000,
-     2.1146,
-     2.1723,
-     2.1031,
-     2.1464
-    ],
-    [
-     1797336000000,
-     2.149,
-     2.2025,
-     2.0705,
-     2.1127
-    ],
-    [
-     1797350400000,
-     2.1134,
-     2.2111,
-     2.0956,
-     2.195
-    ],
-    [
-     1797364800000,
-     2.1979,
-     2.2172,
-     2.1627,
-     2.1672
-    ],
-    [
-     1797379200000,
-     2.1652,
-     2.21,
-     2.1542,
-     2.1858
-    ],
-    [
-     1797393600000,
-     2.1905,
-     2.1986,
-     2.1159,
-     2.1342
-    ],
-    [
-     1797408000000,
-     2.1319,
-     2.1331,
-     2.065,
-     2.0783
-    ],
-    [
-     1797422400000,
-     2.0722,
-     2.0887,
-     2.0007,
-     2.0139
-    ],
-    [
-     1797436800000,
-     2.0099,
-     2.0579,
-     1.9854,
-     2.0553
-    ],
-    [
-     1797451200000,
-     2.054,
-     2.1183,
-     2.0539,
-     2.1134
-    ],
-    [
-     1797465600000,
-     2.12,
-     2.1495,
-     2.0947,
-     2.1405
-    ],
-    [
-     1797480000000,
-     2.1406,
-     2.1649,
-     2.1391,
-     2.1528
-    ],
-    [
-     1797494400000,
-     2.1517,
-     2.1883,
-     2.1471,
-     2.1834
-    ],
-    [
-     1797508800000,
-     2.1843,
-     2.1955,
-     2.1378,
-     2.1561
-    ],
-    [
-     1797523200000,
-     2.1577,
-     2.2103,
-     2.1576,
-     2.1708
-    ],
-    [
-     1797537600000,
-     2.1707,
-     2.1753,
-     2.0709,
-     2.0811
-    ],
-    [
-     1797552000000,
-     2.0739,
-     2.1158,
-     2.071,
-     2.0944
-    ],
-    [
-     1797566400000,
-     2.0936,
-     2.1252,
-     2.0816,
-     2.1122
-    ],
-    [
-     1797580800000,
-     2.1177,
-     2.1177,
-     2.0804,
-     2.0903
-    ],
-    [
-     1797595200000,
-     2.092,
-     2.1619,
-     2.0838,
-     2.1572
-    ],
-    [
-     1797609600000,
-     2.1546,
-     2.1948,
-     2.1454,
-     2.1941
-    ],
-    [
-     1797624000000,
-     2.1965,
-     2.2343,
-     2.1737,
-     2.2061
-    ],
-    [
-     1797638400000,
-     2.2051,
-     2.2966,
-     2.2035,
-     2.2797
-    ],
-    [
-     1797652800000,
-     2.2834,
-     2.3073,
-     2.2698,
-     2.2861
-    ],
-    [
-     1797667200000,
-     2.2851,
-     2.2972,
-     2.2553,
-     2.2705
-    ],
-    [
-     1797681600000,
-     2.2691,
-     2.2691,
-     2.2235,
-     2.2304
-    ],
-    [
-     1797696000000,
-     2.2286,
-     2.2426,
-     2.1865,
-     2.2361
-    ],
-    [
-     1797710400000,
-     2.2338,
-     2.294,
-     2.228,
-     2.2758
-    ],
-    [
-     1797724800000,
-     2.2659,
-     2.2888,
-     2.2123,
-     2.227
-    ],
-    [
-     1797739200000,
-     2.2337,
-     2.248,
-     2.2176,
-     2.237
-    ],
-    [
-     1797753600000,
-     2.2354,
-     2.2497,
-     2.1914,
-     2.212
-    ],
-    [
-     1797768000000,
-     2.211,
-     2.2723,
-     2.1656,
-     2.1731
-    ],
-    [
-     1797782400000,
-     2.171,
-     2.1806,
-     2.1595,
-     2.1697
-    ]
-   ]
-  },
-  {
    "symbole": "STRK",
    "marche": "STRK-EUR",
    "groupe": "petite",
    "rang_volume": 22,
-   "prix": 0.048731,
-   "variation_24h": 13.23,
-   "volume_eur": 846272,
+   "prix": 0.048234,
+   "variation_24h": 12.08,
+   "volume_eur": 856804,
    "paire_frais": "Bitvavo, paire EUR",
    "frais_ordre_pct": 0.25,
    "tendance_fond": "haussière",
    "score": 82,
-   "verdict": "ATTENDRE",
+   "verdict": "ACHETER",
    "seuil_achat": 80,
    "raisons": [
-    "Veto : écart acheteur-vendeur trop large (0,86 %)",
-    "Le prix est au-dessus de sa moyenne 200 jours (+49 %)",
-    "Les vendeurs à découvert paient cher (financement -71 %/an) : rebond brutal possible"
+    "Le prix est au-dessus de sa moyenne 200 jours (+47 %)",
+    "Les vendeurs à découvert paient cher (financement -73 %/an) : rebond brutal possible",
+    "Le marché est dans la peur (Fear & Greed 13), ce qui précède souvent les rebonds"
    ],
-   "point_contraire": null,
-   "veto": [
-    "écart acheteur-vendeur trop large (0,86 %)"
-   ],
+   "point_contraire": "De l'argent sort de la crypto via les stablecoins (-0,7 % en 7 jours)",
+   "veto": [],
    "risque": {
-    "entree": 0.048731,
-    "stop": 0.04527820276149047,
-    "objectif": 0.053910195857764284,
-    "gain_pct": 10.63,
-    "stop_pct": 7.09,
-    "cout_pct": 1.362,
-    "seuil_pct": 4.086,
-    "taille_eur": 141.13,
+    "entree": 0.048234,
+    "stop": 0.044781202761490474,
+    "objectif": 0.05341319585776429,
+    "gain_pct": 10.74,
+    "stop_pct": 7.16,
+    "cout_pct": 0.597,
+    "seuil_pct": 1.792,
+    "taille_eur": 139.7,
     "perte_max_eur": 10.0
    },
-   "spread_pct": 0.862,
+   "spread_pct": 0.097,
    "poids_disponible": 75,
    "scenarios": {
     "5min": {
-     "mouvement_pct": 0.682,
-     "cout_pct": 1.362,
-     "bas_pct": -2.044,
-     "haut_pct": -0.68,
-     "central_pct": -1.231,
+     "mouvement_pct": 0.689,
+     "cout_pct": 0.597,
+     "bas_pct": -1.286,
+     "haut_pct": 0.092,
+     "central_pct": -0.465,
      "rentable": false
     },
     "1h": {
-     "mouvement_pct": 2.362,
-     "cout_pct": 1.362,
-     "bas_pct": -3.724,
-     "haut_pct": 1.0,
-     "central_pct": -0.909,
-     "rentable": false
+     "mouvement_pct": 2.386,
+     "cout_pct": 0.597,
+     "bas_pct": -2.983,
+     "haut_pct": 1.789,
+     "central_pct": -0.139,
+     "rentable": true
     },
     "4h": {
-     "mouvement_pct": 4.724,
-     "cout_pct": 1.362,
-     "bas_pct": -6.086,
-     "haut_pct": 3.362,
-     "central_pct": -0.455,
+     "mouvement_pct": 4.772,
+     "cout_pct": 0.597,
+     "bas_pct": -5.369,
+     "haut_pct": 4.175,
+     "central_pct": 0.319,
      "rentable": true
     },
     "12h": {
-     "mouvement_pct": 9.446,
-     "cout_pct": 1.362,
-     "bas_pct": -10.808,
-     "haut_pct": 8.084,
-     "central_pct": 0.452,
+     "mouvement_pct": 9.543,
+     "cout_pct": 0.597,
+     "bas_pct": -10.14,
+     "haut_pct": 8.946,
+     "central_pct": 1.235,
      "rentable": true
     },
     "24h": {
-     "mouvement_pct": 14.073,
-     "cout_pct": 1.362,
-     "bas_pct": -15.435,
-     "haut_pct": 12.711,
-     "central_pct": 1.34,
+     "mouvement_pct": 14.218,
+     "cout_pct": 0.597,
+     "bas_pct": -14.815,
+     "haut_pct": 13.621,
+     "central_pct": 2.133,
      "rentable": true
     }
    },
@@ -1549,13 +498,13 @@
      "nom": "Technique et tendance",
      "poids": 30,
      "score": 2.0,
-     "detail": "Fond : haussière (moyenne 200 jours 0,0328) · 1 j : au-dessus l'EMA 50 · 12 h : EMA 9 > EMA 21, ADX 31 · 12 h : au-dessus du nuage Ichimoku · 4 h : MACD positif · 4 h : RSI 71 · 4 h : hausse soutenue par les volumes (OBV) · 4 h : prix au-dessus du VWAP"
+     "detail": "Fond : haussière (moyenne 200 jours 0,0328) · 1 j : au-dessus l'EMA 50 · 12 h : EMA 9 > EMA 21, ADX 31 · 12 h : au-dessus du nuage Ichimoku · 4 h : MACD positif · 4 h : RSI 70 · 4 h : hausse soutenue par les volumes (OBV) · 4 h : prix au-dessus du VWAP"
     },
     "derives": {
      "nom": "Dérivés",
      "poids": 15,
      "score": 2,
-     "detail": "Financement -71,3 %/an · open interest 17 M$ (Hyperliquid)"
+     "detail": "Financement -73,5 %/an · open interest 17 M$ (Hyperliquid)"
     },
     "flux": {
      "nom": "Flux (stablecoins)",
@@ -1597,7 +546,7 @@
    "indicateurs": {
     "tendance_fond": "haussière",
     "adx_12h": 31.1,
-    "rsi_4h": 71.0,
+    "rsi_4h": 70.1,
     "compression_bollinger": false,
     "atr_4h": 0.002302,
     "atr_12h": 0.004603,
@@ -2022,7 +971,1124 @@
      0.048013,
      0.049005,
      0.04707,
-     0.048795
+     0.048238
+    ]
+   ]
+  },
+  {
+   "symbole": "FET",
+   "marche": "FET-EUR",
+   "groupe": "grande",
+   "rang_volume": 9,
+   "prix": 0.078704,
+   "variation_24h": -7.55,
+   "volume_eur": 2769702,
+   "paire_frais": "Bitvavo, paire EUR",
+   "frais_ordre_pct": 0.25,
+   "tendance_fond": "baissière",
+   "score": 28,
+   "verdict": "VENDRE",
+   "seuil_achat": 80,
+   "raisons": [
+    "Le prix est en dessous de sa moyenne 200 semaines (-87 %)",
+    "De l'argent sort de la crypto via les stablecoins (-0,7 % en 7 jours)",
+    "Tendance baissière nette sur 12 h (ADX 29)"
+   ],
+   "point_contraire": null,
+   "veto": [],
+   "risque": {
+    "entree": 0.078704,
+    "stop": 0.07422168639819338,
+    "objectif": 0.08542747040270993,
+    "gain_pct": 8.54,
+    "stop_pct": 5.7,
+    "cout_pct": 0.603,
+    "seuil_pct": 1.809,
+    "taille_eur": 175.59,
+    "perte_max_eur": 10.0
+   },
+   "spread_pct": 0.103,
+   "poids_disponible": 75,
+   "scenarios": {
+    "5min": {
+     "mouvement_pct": 0.548,
+     "cout_pct": 0.603,
+     "bas_pct": -1.151,
+     "haut_pct": -0.055,
+     "central_pct": -0.675,
+     "rentable": false
+    },
+    "1h": {
+     "mouvement_pct": 1.898,
+     "cout_pct": 0.603,
+     "bas_pct": -2.501,
+     "haut_pct": 1.295,
+     "central_pct": -0.854,
+     "rentable": true
+    },
+    "4h": {
+     "mouvement_pct": 3.797,
+     "cout_pct": 0.603,
+     "bas_pct": -4.4,
+     "haut_pct": 3.194,
+     "central_pct": -1.104,
+     "rentable": true
+    },
+    "12h": {
+     "mouvement_pct": 6.707,
+     "cout_pct": 0.603,
+     "bas_pct": -7.31,
+     "haut_pct": 6.104,
+     "central_pct": -1.488,
+     "rentable": true
+    },
+    "24h": {
+     "mouvement_pct": 10.41,
+     "cout_pct": 0.603,
+     "bas_pct": -11.013,
+     "haut_pct": 9.807,
+     "central_pct": -1.977,
+     "rentable": true
+    }
+   },
+   "couches": {
+    "technique": {
+     "nom": "Technique et tendance",
+     "poids": 30,
+     "score": -1.83,
+     "detail": "Fond : baissière (moyenne 200 semaines 0,625) · 1 j : sous l'EMA 50 · 12 h : EMA 9 < EMA 21, ADX 29 · 12 h : sous le nuage Ichimoku · 4 h : MACD négatif · 4 h : RSI 42 · 4 h : prix sous du VWAP · 4 h : figure « Doji (indécision) »"
+    },
+    "derives": {
+     "nom": "Dérivés",
+     "poids": 15,
+     "score": 0,
+     "detail": "Financement +8,1 %/an · open interest 2 M$ (Hyperliquid)"
+    },
+    "flux": {
+     "nom": "Flux (stablecoins)",
+     "poids": 15,
+     "score": -1,
+     "detail": "Stablecoins : 279 Md$, -0,74 % sur 7 j, -1,26 % sur 30 j"
+    },
+    "onchain": {
+     "nom": "On-chain (DeFi)",
+     "poids": 10,
+     "score": null,
+     "detail": "pas de réseau DeFi propre à cette crypto"
+    },
+    "sentiment": {
+     "nom": "Sentiment",
+     "poids": 10,
+     "score": 0.5,
+     "detail": "Fear & Greed 13 (Extreme Fear), veille 12"
+    },
+    "macro": {
+     "nom": "Macro",
+     "poids": 10,
+     "score": null,
+     "detail": "clé FRED non configurée"
+    },
+    "actualite": {
+     "nom": "Actualité",
+     "poids": 5,
+     "score": null,
+     "detail": "clé CryptoPanic non configurée"
+    },
+    "calendrier": {
+     "nom": "Calendrier",
+     "poids": 5,
+     "score": 0,
+     "detail": "aucun événement dans les 48 h ni déblocage sous 30 j"
+    }
+   },
+   "indicateurs": {
+    "tendance_fond": "baissière",
+    "adx_12h": 28.9,
+    "rsi_4h": 42.4,
+    "compression_bollinger": false,
+    "chandelier": "Doji (indécision)",
+    "atr_4h": 0.002988,
+    "atr_12h": 0.005279,
+    "atr_1d": 0.008193
+   },
+   "bougies_4h": [
+    [
+     1796932800000,
+     0.08361,
+     0.08402,
+     0.08034,
+     0.08072
+    ],
+    [
+     1796947200000,
+     0.0808,
+     0.08315,
+     0.08046,
+     0.08315
+    ],
+    [
+     1796961600000,
+     0.08309,
+     0.08393,
+     0.07856,
+     0.07878
+    ],
+    [
+     1796976000000,
+     0.07878,
+     0.08077,
+     0.07843,
+     0.08016
+    ],
+    [
+     1796990400000,
+     0.08015,
+     0.08135,
+     0.079,
+     0.08094
+    ],
+    [
+     1797004800000,
+     0.08092,
+     0.08317,
+     0.0796,
+     0.0813
+    ],
+    [
+     1797019200000,
+     0.08111,
+     0.08137,
+     0.08022,
+     0.0804
+    ],
+    [
+     1797033600000,
+     0.08044,
+     0.08092,
+     0.07989,
+     0.08022
+    ],
+    [
+     1797048000000,
+     0.08097,
+     0.08118,
+     0.0783,
+     0.07881
+    ],
+    [
+     1797062400000,
+     0.07864,
+     0.07949,
+     0.07835,
+     0.07835
+    ],
+    [
+     1797076800000,
+     0.07835,
+     0.07973,
+     0.07771,
+     0.07943
+    ],
+    [
+     1797091200000,
+     0.07954,
+     0.08016,
+     0.07859,
+     0.07956
+    ],
+    [
+     1797105600000,
+     0.07985,
+     0.07992,
+     0.0785,
+     0.07904
+    ],
+    [
+     1797120000000,
+     0.07905,
+     0.08014,
+     0.07889,
+     0.07889
+    ],
+    [
+     1797134400000,
+     0.07876,
+     0.0801,
+     0.07876,
+     0.0796
+    ],
+    [
+     1797148800000,
+     0.07954,
+     0.0805,
+     0.07932,
+     0.0796
+    ],
+    [
+     1797163200000,
+     0.07928,
+     0.08001,
+     0.0787,
+     0.07952
+    ],
+    [
+     1797177600000,
+     0.07954,
+     0.08032,
+     0.07863,
+     0.08029
+    ],
+    [
+     1797192000000,
+     0.0803,
+     0.08122,
+     0.07954,
+     0.07966
+    ],
+    [
+     1797206400000,
+     0.07976,
+     0.08064,
+     0.07857,
+     0.07904
+    ],
+    [
+     1797220800000,
+     0.07923,
+     0.08052,
+     0.07882,
+     0.07987
+    ],
+    [
+     1797235200000,
+     0.07996,
+     0.08027,
+     0.07899,
+     0.07976
+    ],
+    [
+     1797249600000,
+     0.07947,
+     0.08253,
+     0.07935,
+     0.07988
+    ],
+    [
+     1797264000000,
+     0.07954,
+     0.07983,
+     0.07734,
+     0.07852
+    ],
+    [
+     1797278400000,
+     0.07846,
+     0.07859,
+     0.0745,
+     0.07641
+    ],
+    [
+     1797292800000,
+     0.07642,
+     0.07733,
+     0.07591,
+     0.07713
+    ],
+    [
+     1797307200000,
+     0.07697,
+     0.07828,
+     0.07632,
+     0.07658
+    ],
+    [
+     1797321600000,
+     0.07662,
+     0.07901,
+     0.07577,
+     0.07793
+    ],
+    [
+     1797336000000,
+     0.07801,
+     0.07927,
+     0.07488,
+     0.07557
+    ],
+    [
+     1797350400000,
+     0.07564,
+     0.07668,
+     0.0745,
+     0.07575
+    ],
+    [
+     1797364800000,
+     0.07604,
+     0.07614,
+     0.07427,
+     0.07464
+    ],
+    [
+     1797379200000,
+     0.07457,
+     0.07756,
+     0.07406,
+     0.07706
+    ],
+    [
+     1797393600000,
+     0.07742,
+     0.07745,
+     0.07564,
+     0.077
+    ],
+    [
+     1797408000000,
+     0.07703,
+     0.07714,
+     0.0752,
+     0.07539
+    ],
+    [
+     1797422400000,
+     0.07531,
+     0.07568,
+     0.073323,
+     0.07395
+    ],
+    [
+     1797436800000,
+     0.074058,
+     0.07489,
+     0.073364,
+     0.074614
+    ],
+    [
+     1797451200000,
+     0.074707,
+     0.075813,
+     0.07359,
+     0.075741
+    ],
+    [
+     1797465600000,
+     0.075701,
+     0.077537,
+     0.075065,
+     0.077269
+    ],
+    [
+     1797480000000,
+     0.077527,
+     0.079948,
+     0.077422,
+     0.079632
+    ],
+    [
+     1797494400000,
+     0.07956,
+     0.08124,
+     0.078865,
+     0.081166
+    ],
+    [
+     1797508800000,
+     0.0812,
+     0.08469,
+     0.080856,
+     0.082708
+    ],
+    [
+     1797523200000,
+     0.083142,
+     0.087564,
+     0.083141,
+     0.086159
+    ],
+    [
+     1797537600000,
+     0.086108,
+     0.086841,
+     0.082302,
+     0.082939
+    ],
+    [
+     1797552000000,
+     0.083,
+     0.086591,
+     0.082934,
+     0.084787
+    ],
+    [
+     1797566400000,
+     0.084781,
+     0.085188,
+     0.083478,
+     0.083747
+    ],
+    [
+     1797580800000,
+     0.083749,
+     0.084226,
+     0.082872,
+     0.083203
+    ],
+    [
+     1797595200000,
+     0.083118,
+     0.084231,
+     0.082029,
+     0.083285
+    ],
+    [
+     1797609600000,
+     0.083381,
+     0.084909,
+     0.083078,
+     0.083296
+    ],
+    [
+     1797624000000,
+     0.083375,
+     0.083967,
+     0.080884,
+     0.081425
+    ],
+    [
+     1797638400000,
+     0.081391,
+     0.083905,
+     0.080757,
+     0.083177
+    ],
+    [
+     1797652800000,
+     0.083359,
+     0.085935,
+     0.082861,
+     0.084632
+    ],
+    [
+     1797667200000,
+     0.08462,
+     0.086759,
+     0.084463,
+     0.084852
+    ],
+    [
+     1797681600000,
+     0.084805,
+     0.086025,
+     0.083355,
+     0.085191
+    ],
+    [
+     1797696000000,
+     0.085119,
+     0.086853,
+     0.082762,
+     0.083662
+    ],
+    [
+     1797710400000,
+     0.08344,
+     0.085937,
+     0.082526,
+     0.08464
+    ],
+    [
+     1797724800000,
+     0.084659,
+     0.085483,
+     0.078459,
+     0.080374
+    ],
+    [
+     1797739200000,
+     0.080718,
+     0.080852,
+     0.078063,
+     0.080094
+    ],
+    [
+     1797753600000,
+     0.080025,
+     0.080608,
+     0.077528,
+     0.0783
+    ],
+    [
+     1797768000000,
+     0.078146,
+     0.081765,
+     0.077646,
+     0.078775
+    ],
+    [
+     1797782400000,
+     0.078656,
+     0.079292,
+     0.078578,
+     0.078704
+    ]
+   ]
+  },
+  {
+   "symbole": "NEAR",
+   "marche": "NEAR-EUR",
+   "groupe": "grande",
+   "rang_volume": 13,
+   "prix": 2.1688,
+   "variation_24h": -2.28,
+   "volume_eur": 1987354,
+   "paire_frais": "Bitvavo, paire EUR",
+   "frais_ordre_pct": 0.25,
+   "tendance_fond": "baissière",
+   "score": 26,
+   "verdict": "VENDRE",
+   "seuil_achat": 80,
+   "raisons": [
+    "Le prix est en dessous de sa moyenne 200 semaines (-22 %)",
+    "Les capitaux quittent le réseau Near (-11 % sur 30 j, corrigé du prix)",
+    "De l'argent sort de la crypto via les stablecoins (-0,7 % en 7 jours)"
+   ],
+   "point_contraire": null,
+   "veto": [],
+   "risque": {
+    "entree": 2.1688,
+    "stop": 2.0793091167394357,
+    "objectif": 2.3030363248908463,
+    "gain_pct": 6.19,
+    "stop_pct": 4.13,
+    "cout_pct": 0.56,
+    "seuil_pct": 1.68,
+    "taille_eur": 242.35,
+    "perte_max_eur": 10.0
+   },
+   "spread_pct": 0.06,
+   "poids_disponible": 85,
+   "scenarios": {
+    "5min": {
+     "mouvement_pct": 0.397,
+     "cout_pct": 0.56,
+     "bas_pct": -0.957,
+     "haut_pct": -0.163,
+     "central_pct": -0.617,
+     "rentable": false
+    },
+    "1h": {
+     "mouvement_pct": 1.375,
+     "cout_pct": 0.56,
+     "bas_pct": -1.935,
+     "haut_pct": 0.815,
+     "central_pct": -0.758,
+     "rentable": false
+    },
+    "4h": {
+     "mouvement_pct": 2.751,
+     "cout_pct": 0.56,
+     "bas_pct": -3.311,
+     "haut_pct": 2.191,
+     "central_pct": -0.956,
+     "rentable": true
+    },
+    "12h": {
+     "mouvement_pct": 6.115,
+     "cout_pct": 0.56,
+     "bas_pct": -6.675,
+     "haut_pct": 5.555,
+     "central_pct": -1.441,
+     "rentable": true
+    },
+    "24h": {
+     "mouvement_pct": 10.319,
+     "cout_pct": 0.56,
+     "bas_pct": -10.879,
+     "haut_pct": 9.759,
+     "central_pct": -2.046,
+     "rentable": true
+    }
+   },
+   "couches": {
+    "technique": {
+     "nom": "Technique et tendance",
+     "poids": 30,
+     "score": -1.67,
+     "detail": "Fond : baissière (moyenne 200 semaines 2,77) · 1 j : sous l'EMA 50 · 12 h : EMA 9 < EMA 21, ADX 25 · 12 h : sous le nuage Ichimoku · 4 h : MACD négatif · 4 h : RSI 45 · 4 h : prix au-dessus du VWAP"
+    },
+    "derives": {
+     "nom": "Dérivés",
+     "poids": 15,
+     "score": 0,
+     "detail": "Financement +11,0 %/an · open interest 65 M$ (Hyperliquid)"
+    },
+    "flux": {
+     "nom": "Flux (stablecoins)",
+     "poids": 15,
+     "score": -1,
+     "detail": "Stablecoins : 279 Md$, -0,74 % sur 7 j, -1,26 % sur 30 j"
+    },
+    "onchain": {
+     "nom": "On-chain (DeFi)",
+     "poids": 10,
+     "score": -2,
+     "detail": "TVL Near -27,0 % sur 30 j, prix -16,5 % : flux net -10,5 %"
+    },
+    "sentiment": {
+     "nom": "Sentiment",
+     "poids": 10,
+     "score": 0.5,
+     "detail": "Fear & Greed 13 (Extreme Fear), veille 12"
+    },
+    "macro": {
+     "nom": "Macro",
+     "poids": 10,
+     "score": null,
+     "detail": "clé FRED non configurée"
+    },
+    "actualite": {
+     "nom": "Actualité",
+     "poids": 5,
+     "score": null,
+     "detail": "clé CryptoPanic non configurée"
+    },
+    "calendrier": {
+     "nom": "Calendrier",
+     "poids": 5,
+     "score": 0,
+     "detail": "aucun événement dans les 48 h ni déblocage sous 30 j"
+    }
+   },
+   "indicateurs": {
+    "tendance_fond": "baissière",
+    "adx_12h": 25.2,
+    "rsi_4h": 45.5,
+    "compression_bollinger": false,
+    "atr_4h": 0.059661,
+    "atr_12h": 0.132622,
+    "atr_1d": 0.223806
+   },
+   "bougies_4h": [
+    [
+     1796932800000,
+     2.5004,
+     2.5081,
+     2.4182,
+     2.4346
+    ],
+    [
+     1796947200000,
+     2.4323,
+     2.473,
+     2.4112,
+     2.4154
+    ],
+    [
+     1796961600000,
+     2.4293,
+     2.4471,
+     2.3594,
+     2.363
+    ],
+    [
+     1796976000000,
+     2.3623,
+     2.424,
+     2.3595,
+     2.4206
+    ],
+    [
+     1796990400000,
+     2.4192,
+     2.4439,
+     2.3339,
+     2.3763
+    ],
+    [
+     1797004800000,
+     2.375,
+     2.3924,
+     2.313,
+     2.3478
+    ],
+    [
+     1797019200000,
+     2.3471,
+     2.3863,
+     2.3438,
+     2.3827
+    ],
+    [
+     1797033600000,
+     2.3776,
+     2.4006,
+     2.3595,
+     2.3924
+    ],
+    [
+     1797048000000,
+     2.3926,
+     2.4098,
+     2.3717,
+     2.3739
+    ],
+    [
+     1797062400000,
+     2.3699,
+     2.3863,
+     2.3527,
+     2.3751
+    ],
+    [
+     1797076800000,
+     2.3764,
+     2.3764,
+     2.3297,
+     2.3527
+    ],
+    [
+     1797091200000,
+     2.3508,
+     2.3695,
+     2.3061,
+     2.3244
+    ],
+    [
+     1797105600000,
+     2.3235,
+     2.3394,
+     2.2859,
+     2.2948
+    ],
+    [
+     1797120000000,
+     2.2954,
+     2.3356,
+     2.2868,
+     2.295
+    ],
+    [
+     1797134400000,
+     2.296,
+     2.3622,
+     2.2958,
+     2.3567
+    ],
+    [
+     1797148800000,
+     2.3558,
+     2.3622,
+     2.3116,
+     2.3127
+    ],
+    [
+     1797163200000,
+     2.3102,
+     2.3502,
+     2.3088,
+     2.3452
+    ],
+    [
+     1797177600000,
+     2.3448,
+     2.3456,
+     2.3102,
+     2.3357
+    ],
+    [
+     1797192000000,
+     2.3368,
+     2.345,
+     2.3075,
+     2.3233
+    ],
+    [
+     1797206400000,
+     2.3252,
+     2.3777,
+     2.316,
+     2.3366
+    ],
+    [
+     1797220800000,
+     2.3375,
+     2.3558,
+     2.3166,
+     2.337
+    ],
+    [
+     1797235200000,
+     2.341,
+     2.3533,
+     2.3109,
+     2.3157
+    ],
+    [
+     1797249600000,
+     2.3156,
+     2.3426,
+     2.2747,
+     2.2811
+    ],
+    [
+     1797264000000,
+     2.2794,
+     2.2893,
+     2.194,
+     2.211
+    ],
+    [
+     1797278400000,
+     2.2147,
+     2.2178,
+     2.0918,
+     2.1383
+    ],
+    [
+     1797292800000,
+     2.1395,
+     2.1436,
+     2.0929,
+     2.114
+    ],
+    [
+     1797307200000,
+     2.1152,
+     2.1564,
+     2.1041,
+     2.1131
+    ],
+    [
+     1797321600000,
+     2.1146,
+     2.1723,
+     2.1031,
+     2.1464
+    ],
+    [
+     1797336000000,
+     2.149,
+     2.2025,
+     2.0705,
+     2.1127
+    ],
+    [
+     1797350400000,
+     2.1134,
+     2.2111,
+     2.0956,
+     2.195
+    ],
+    [
+     1797364800000,
+     2.1979,
+     2.2172,
+     2.1627,
+     2.1672
+    ],
+    [
+     1797379200000,
+     2.1652,
+     2.21,
+     2.1542,
+     2.1858
+    ],
+    [
+     1797393600000,
+     2.1905,
+     2.1986,
+     2.1159,
+     2.1342
+    ],
+    [
+     1797408000000,
+     2.1319,
+     2.1331,
+     2.065,
+     2.0783
+    ],
+    [
+     1797422400000,
+     2.0722,
+     2.0887,
+     2.0007,
+     2.0139
+    ],
+    [
+     1797436800000,
+     2.0099,
+     2.0579,
+     1.9854,
+     2.0553
+    ],
+    [
+     1797451200000,
+     2.054,
+     2.1183,
+     2.0539,
+     2.1134
+    ],
+    [
+     1797465600000,
+     2.12,
+     2.1495,
+     2.0947,
+     2.1405
+    ],
+    [
+     1797480000000,
+     2.1406,
+     2.1649,
+     2.1391,
+     2.1528
+    ],
+    [
+     1797494400000,
+     2.1517,
+     2.1883,
+     2.1471,
+     2.1834
+    ],
+    [
+     1797508800000,
+     2.1843,
+     2.1955,
+     2.1378,
+     2.1561
+    ],
+    [
+     1797523200000,
+     2.1577,
+     2.2103,
+     2.1576,
+     2.1708
+    ],
+    [
+     1797537600000,
+     2.1707,
+     2.1753,
+     2.0709,
+     2.0811
+    ],
+    [
+     1797552000000,
+     2.0739,
+     2.1158,
+     2.071,
+     2.0944
+    ],
+    [
+     1797566400000,
+     2.0936,
+     2.1252,
+     2.0816,
+     2.1122
+    ],
+    [
+     1797580800000,
+     2.1177,
+     2.1177,
+     2.0804,
+     2.0903
+    ],
+    [
+     1797595200000,
+     2.092,
+     2.1619,
+     2.0838,
+     2.1572
+    ],
+    [
+     1797609600000,
+     2.1546,
+     2.1948,
+     2.1454,
+     2.1941
+    ],
+    [
+     1797624000000,
+     2.1965,
+     2.2343,
+     2.1737,
+     2.2061
+    ],
+    [
+     1797638400000,
+     2.2051,
+     2.2966,
+     2.2035,
+     2.2797
+    ],
+    [
+     1797652800000,
+     2.2834,
+     2.3073,
+     2.2698,
+     2.2861
+    ],
+    [
+     1797667200000,
+     2.2851,
+     2.2972,
+     2.2553,
+     2.2705
+    ],
+    [
+     1797681600000,
+     2.2691,
+     2.2691,
+     2.2235,
+     2.2304
+    ],
+    [
+     1797696000000,
+     2.2286,
+     2.2426,
+     2.1865,
+     2.2361
+    ],
+    [
+     1797710400000,
+     2.2338,
+     2.294,
+     2.228,
+     2.2758
+    ],
+    [
+     1797724800000,
+     2.2659,
+     2.2888,
+     2.2123,
+     2.227
+    ],
+    [
+     1797739200000,
+     2.2337,
+     2.248,
+     2.2176,
+     2.237
+    ],
+    [
+     1797753600000,
+     2.2354,
+     2.2497,
+     2.1914,
+     2.212
+    ],
+    [
+     1797768000000,
+     2.211,
+     2.2723,
+     2.1656,
+     2.1731
+    ],
+    [
+     1797782400000,
+     2.171,
+     2.1806,
+     2.1595,
+     2.1688
     ]
    ]
   },
@@ -2031,9 +2097,9 @@
    "marche": "INIT-EUR",
    "groupe": "petite",
    "rang_volume": 27,
-   "prix": 0.30267,
-   "variation_24h": -6.57,
-   "volume_eur": 630779,
+   "prix": 0.303,
+   "variation_24h": -3.81,
+   "volume_eur": 626778,
    "paire_frais": "Bitvavo, paire EUR",
    "frais_ordre_pct": 0.25,
    "tendance_fond": "haussière",
@@ -2041,66 +2107,66 @@
    "verdict": "ATTENDRE",
    "seuil_achat": 80,
    "raisons": [
-    "Veto : écart acheteur-vendeur trop large (0,62 %)",
-    "Le prix est au-dessus de sa moyenne 200 jours (+292 %)",
-    "Les vendeurs à découvert paient cher (financement -65 %/an) : rebond brutal possible"
+    "Veto : écart acheteur-vendeur trop large (0,24 %)",
+    "Le prix est au-dessus de sa moyenne 200 jours (+293 %)",
+    "Les vendeurs à découvert paient cher (financement -54 %/an) : rebond brutal possible"
    ],
    "point_contraire": null,
    "veto": [
-    "écart acheteur-vendeur trop large (0,62 %)"
+    "écart acheteur-vendeur trop large (0,24 %)"
    ],
    "risque": {
-    "entree": 0.30267,
-    "stop": 0.259592050291427,
-    "objectif": 0.36728692456285944,
-    "gain_pct": 21.35,
+    "entree": 0.303,
+    "stop": 0.2598866931485699,
+    "objectif": 0.36766996027714516,
+    "gain_pct": 21.34,
     "stop_pct": 14.23,
-    "cout_pct": 1.118,
-    "seuil_pct": 3.354,
-    "taille_eur": 70.26,
+    "cout_pct": 0.741,
+    "seuil_pct": 2.223,
+    "taille_eur": 70.28,
     "perte_max_eur": 10.0
    },
-   "spread_pct": 0.618,
+   "spread_pct": 0.241,
    "poids_disponible": 75,
    "scenarios": {
     "5min": {
-     "mouvement_pct": 1.37,
-     "cout_pct": 1.118,
-     "bas_pct": -2.488,
-     "haut_pct": 0.252,
-     "central_pct": -0.855,
+     "mouvement_pct": 1.369,
+     "cout_pct": 0.741,
+     "bas_pct": -2.11,
+     "haut_pct": 0.628,
+     "central_pct": -0.478,
      "rentable": false
     },
     "1h": {
-     "mouvement_pct": 4.744,
-     "cout_pct": 1.118,
-     "bas_pct": -5.862,
-     "haut_pct": 3.626,
-     "central_pct": -0.207,
+     "mouvement_pct": 4.743,
+     "cout_pct": 0.741,
+     "bas_pct": -5.484,
+     "haut_pct": 4.002,
+     "central_pct": 0.17,
      "rentable": true
     },
     "4h": {
-     "mouvement_pct": 9.488,
-     "cout_pct": 1.118,
-     "bas_pct": -10.606,
-     "haut_pct": 8.37,
-     "central_pct": 0.704,
+     "mouvement_pct": 9.486,
+     "cout_pct": 0.741,
+     "bas_pct": -10.227,
+     "haut_pct": 8.745,
+     "central_pct": 1.08,
      "rentable": true
     },
     "12h": {
-     "mouvement_pct": 12.175,
-     "cout_pct": 1.118,
-     "bas_pct": -13.293,
-     "haut_pct": 11.057,
-     "central_pct": 1.22,
+     "mouvement_pct": 12.162,
+     "cout_pct": 0.741,
+     "bas_pct": -12.903,
+     "haut_pct": 11.421,
+     "central_pct": 1.594,
      "rentable": true
     },
     "24h": {
-     "mouvement_pct": 13.488,
-     "cout_pct": 1.118,
-     "bas_pct": -14.606,
-     "haut_pct": 12.37,
-     "central_pct": 1.472,
+     "mouvement_pct": 13.473,
+     "cout_pct": 0.741,
+     "bas_pct": -14.214,
+     "haut_pct": 12.732,
+     "central_pct": 1.846,
      "rentable": true
     }
    },
@@ -2115,7 +2181,7 @@
      "nom": "Dérivés",
      "poids": 15,
      "score": 2,
-     "detail": "Financement -65,4 %/an · open interest 4 M$ (Hyperliquid)"
+     "detail": "Financement -54,3 %/an · open interest 4 M$ (Hyperliquid)"
     },
     "flux": {
      "nom": "Flux (stablecoins)",
@@ -2157,10 +2223,10 @@
    "indicateurs": {
     "tendance_fond": "haussière",
     "adx_12h": 59.0,
-    "rsi_4h": 70.6,
+    "rsi_4h": 70.7,
     "compression_bollinger": false,
     "chandelier": "Marteau",
-    "atr_4h": 0.028719,
+    "atr_4h": 0.028742,
     "atr_12h": 0.036851,
     "atr_1d": 0.040824
    },
@@ -2581,9 +2647,9 @@
     [
      1797782400000,
      0.30064,
-     0.30267,
+     0.303,
      0.28478,
-     0.30267
+     0.303
     ]
    ]
   },
@@ -2592,9 +2658,9 @@
    "marche": "VVV-EUR",
    "groupe": "petite",
    "rang_volume": 19,
-   "prix": 30.11,
-   "variation_24h": 13.85,
-   "volume_eur": 984425,
+   "prix": 29.62,
+   "variation_24h": 12.04,
+   "volume_eur": 999627,
    "paire_frais": "Bitvavo, paire EUR",
    "frais_ordre_pct": 0.25,
    "tendance_fond": "haussière",
@@ -2603,63 +2669,63 @@
    "seuil_achat": 80,
    "raisons": [
     "Score 67/100 : ni assez haut pour acheter (80), ni assez bas pour vendre (30)",
-    "Le prix est au-dessus de sa moyenne 200 jours (+77 %)",
+    "Le prix est au-dessus de sa moyenne 200 jours (+73 %)",
     "Le marché est dans la peur (Fear & Greed 13), ce qui précède souvent les rebonds"
    ],
    "point_contraire": null,
    "veto": [],
    "risque": {
-    "entree": 30.11,
-    "stop": 28.644037199497394,
-    "objectif": 32.308944200753906,
-    "gain_pct": 7.3,
-    "stop_pct": 4.87,
-    "cout_pct": 0.693,
-    "seuil_pct": 2.078,
-    "taille_eur": 205.39,
+    "entree": 29.62,
+    "stop": 28.154037199497395,
+    "objectif": 31.81894420075391,
+    "gain_pct": 7.42,
+    "stop_pct": 4.95,
+    "cout_pct": 0.645,
+    "seuil_pct": 1.936,
+    "taille_eur": 202.05,
     "perte_max_eur": 10.0
    },
-   "spread_pct": 0.193,
+   "spread_pct": 0.145,
    "poids_disponible": 75,
    "scenarios": {
     "5min": {
-     "mouvement_pct": 0.468,
-     "cout_pct": 0.693,
-     "bas_pct": -1.161,
-     "haut_pct": -0.225,
-     "central_pct": -0.645,
+     "mouvement_pct": 0.476,
+     "cout_pct": 0.645,
+     "bas_pct": -1.121,
+     "haut_pct": -0.169,
+     "central_pct": -0.596,
      "rentable": false
     },
     "1h": {
-     "mouvement_pct": 1.623,
-     "cout_pct": 0.693,
-     "bas_pct": -2.316,
-     "haut_pct": 0.93,
-     "central_pct": -0.527,
+     "mouvement_pct": 1.65,
+     "cout_pct": 0.645,
+     "bas_pct": -2.295,
+     "haut_pct": 1.005,
+     "central_pct": -0.477,
      "rentable": false
     },
     "4h": {
-     "mouvement_pct": 3.246,
-     "cout_pct": 0.693,
-     "bas_pct": -3.939,
-     "haut_pct": 2.553,
-     "central_pct": -0.362,
+     "mouvement_pct": 3.299,
+     "cout_pct": 0.645,
+     "bas_pct": -3.944,
+     "haut_pct": 2.654,
+     "central_pct": -0.308,
      "rentable": true
     },
     "12h": {
-     "mouvement_pct": 5.576,
-     "cout_pct": 0.693,
-     "bas_pct": -6.269,
-     "haut_pct": 4.883,
-     "central_pct": -0.124,
+     "mouvement_pct": 5.668,
+     "cout_pct": 0.645,
+     "bas_pct": -6.313,
+     "haut_pct": 5.023,
+     "central_pct": -0.067,
      "rentable": true
     },
     "24h": {
-     "mouvement_pct": 8.174,
-     "cout_pct": 0.693,
-     "bas_pct": -8.867,
-     "haut_pct": 7.481,
-     "central_pct": 0.141,
+     "mouvement_pct": 8.309,
+     "cout_pct": 0.645,
+     "bas_pct": -8.954,
+     "haut_pct": 7.664,
+     "central_pct": 0.203,
      "rentable": true
     }
    },
@@ -2668,13 +2734,13 @@
      "nom": "Technique et tendance",
      "poids": 30,
      "score": 1.5,
-     "detail": "Fond : haussière (moyenne 200 jours 17,13) · 1 j : au-dessus l'EMA 50 · 12 h : EMA 9 > EMA 21, ADX 29 · 12 h : au-dessus du nuage Ichimoku · 4 h : MACD positif · 4 h : RSI 85 · 4 h : hausse soutenue par les volumes (OBV) · 4 h : prix au-dessus du VWAP"
+     "detail": "Fond : haussière (moyenne 200 jours 17,13) · 1 j : au-dessus l'EMA 50 · 12 h : EMA 9 > EMA 21, ADX 29 · 12 h : au-dessus du nuage Ichimoku · 4 h : MACD positif · 4 h : RSI 78 · 4 h : hausse soutenue par les volumes (OBV) · 4 h : prix au-dessus du VWAP"
     },
     "derives": {
      "nom": "Dérivés",
      "poids": 15,
      "score": 0,
-     "detail": "Financement +11,0 %/an · open interest 70 M$ (Hyperliquid)"
+     "detail": "Financement +11,0 %/an · open interest 68 M$ (Hyperliquid)"
     },
     "flux": {
      "nom": "Flux (stablecoins)",
@@ -2716,7 +2782,7 @@
    "indicateurs": {
     "tendance_fond": "haussière",
     "adx_12h": 29.4,
-    "rsi_4h": 85.2,
+    "rsi_4h": 78.4,
     "compression_bollinger": false,
     "atr_4h": 0.977309,
     "atr_12h": 1.678889,
@@ -3141,7 +3207,7 @@
      30.151,
      30.437,
      29.456,
-     30.27
+     29.63
     ]
    ]
   },
@@ -3150,9 +3216,9 @@
    "marche": "ENA-EUR",
    "groupe": "grande",
    "rang_volume": 7,
-   "prix": 0.117928,
-   "variation_24h": -0.23,
-   "volume_eur": 3255341,
+   "prix": 0.117906,
+   "variation_24h": -0.59,
+   "volume_eur": 3255166,
    "paire_frais": "Bitvavo, paire EUR",
    "frais_ordre_pct": 0.25,
    "tendance_fond": "haussière",
@@ -3167,57 +3233,57 @@
    "point_contraire": null,
    "veto": [],
    "risque": {
-    "entree": 0.117928,
-    "stop": 0.11175977184321595,
-    "objectif": 0.12718034223517607,
+    "entree": 0.117906,
+    "stop": 0.11173777184321596,
+    "objectif": 0.12715834223517608,
     "gain_pct": 7.85,
     "stop_pct": 5.23,
-    "cout_pct": 0.557,
-    "seuil_pct": 1.67,
-    "taille_eur": 191.19,
+    "cout_pct": 0.551,
+    "seuil_pct": 1.653,
+    "taille_eur": 191.15,
     "perte_max_eur": 10.0
    },
-   "spread_pct": 0.057,
+   "spread_pct": 0.051,
    "poids_disponible": 75,
    "scenarios": {
     "5min": {
      "mouvement_pct": 0.503,
-     "cout_pct": 0.557,
-     "bas_pct": -1.06,
-     "haut_pct": -0.054,
-     "central_pct": -0.512,
+     "cout_pct": 0.551,
+     "bas_pct": -1.054,
+     "haut_pct": -0.048,
+     "central_pct": -0.506,
      "rentable": false
     },
     "1h": {
      "mouvement_pct": 1.744,
-     "cout_pct": 0.557,
-     "bas_pct": -2.301,
-     "haut_pct": 1.187,
-     "central_pct": -0.4,
+     "cout_pct": 0.551,
+     "bas_pct": -2.295,
+     "haut_pct": 1.193,
+     "central_pct": -0.394,
      "rentable": true
     },
     "4h": {
-     "mouvement_pct": 3.487,
-     "cout_pct": 0.557,
-     "bas_pct": -4.044,
-     "haut_pct": 2.93,
-     "central_pct": -0.243,
+     "mouvement_pct": 3.488,
+     "cout_pct": 0.551,
+     "bas_pct": -4.039,
+     "haut_pct": 2.937,
+     "central_pct": -0.237,
      "rentable": true
     },
     "12h": {
-     "mouvement_pct": 6.124,
-     "cout_pct": 0.557,
-     "bas_pct": -6.681,
-     "haut_pct": 5.567,
-     "central_pct": -0.006,
+     "mouvement_pct": 6.125,
+     "cout_pct": 0.551,
+     "bas_pct": -6.676,
+     "haut_pct": 5.574,
+     "central_pct": 0.0,
      "rentable": true
     },
     "24h": {
-     "mouvement_pct": 9.099,
-     "cout_pct": 0.557,
-     "bas_pct": -9.656,
-     "haut_pct": 8.542,
-     "central_pct": 0.262,
+     "mouvement_pct": 9.101,
+     "cout_pct": 0.551,
+     "bas_pct": -9.652,
+     "haut_pct": 8.55,
+     "central_pct": 0.268,
      "rentable": true
     }
    },
@@ -3274,7 +3340,7 @@
    "indicateurs": {
     "tendance_fond": "haussière",
     "adx_12h": 37.5,
-    "rsi_4h": 63.6,
+    "rsi_4h": 63.5,
     "compression_bollinger": false,
     "chandelier": "Doji (indécision)",
     "atr_4h": 0.004112,
@@ -3700,83 +3766,83 @@
      0.117936,
      0.118384,
      0.116966,
-     0.117928
+     0.117906
     ]
    ]
   },
   {
    "symbole": "PEPE",
    "marche": "PEPE-EUR",
-   "groupe": "grande",
-   "rang_volume": 15,
-   "prix": 3.8096e-06,
-   "variation_24h": -2.19,
-   "volume_eur": 1695773,
+   "groupe": "petite",
+   "rang_volume": 16,
+   "prix": 3.8093e-06,
+   "variation_24h": -2.35,
+   "volume_eur": 1697983,
    "paire_frais": "Bitvavo, paire USDC",
    "frais_ordre_pct": 0.05,
    "tendance_fond": "haussière",
    "score": 65,
    "verdict": "ATTENDRE",
-   "seuil_achat": 70,
+   "seuil_achat": 80,
    "raisons": [
-    "Score 65/100 : ni assez haut pour acheter (70), ni assez bas pour vendre (30)",
+    "Score 65/100 : ni assez haut pour acheter (80), ni assez bas pour vendre (30)",
     "Le prix est au-dessus de sa moyenne 200 jours (+23 %)",
     "Le marché est dans la peur (Fear & Greed 13), ce qui précède souvent les rebonds"
    ],
    "point_contraire": null,
    "veto": [],
    "risque": {
-    "entree": 3.8096e-06,
-    "stop": 3.647643506282618e-06,
-    "objectif": 4.052534740576072e-06,
-    "gain_pct": 6.38,
-    "stop_pct": 4.25,
-    "cout_pct": 0.145,
-    "seuil_pct": 0.434,
-    "taille_eur": 235.22,
+    "entree": 3.8093e-06,
+    "stop": 3.6470756491397616e-06,
+    "objectif": 4.052636526290358e-06,
+    "gain_pct": 6.39,
+    "stop_pct": 4.26,
+    "cout_pct": 0.158,
+    "seuil_pct": 0.473,
+    "taille_eur": 234.82,
     "perte_max_eur": 10.0
    },
-   "spread_pct": 0.045,
+   "spread_pct": 0.058,
    "poids_disponible": 75,
    "scenarios": {
     "5min": {
-     "mouvement_pct": 0.409,
-     "cout_pct": 0.145,
-     "bas_pct": -0.554,
-     "haut_pct": 0.264,
-     "central_pct": -0.108,
+     "mouvement_pct": 0.41,
+     "cout_pct": 0.158,
+     "bas_pct": -0.568,
+     "haut_pct": 0.252,
+     "central_pct": -0.121,
      "rentable": false
     },
     "1h": {
-     "mouvement_pct": 1.417,
-     "cout_pct": 0.145,
-     "bas_pct": -1.562,
-     "haut_pct": 1.272,
-     "central_pct": -0.017,
+     "mouvement_pct": 1.42,
+     "cout_pct": 0.158,
+     "bas_pct": -1.578,
+     "haut_pct": 1.262,
+     "central_pct": -0.03,
      "rentable": true
     },
     "4h": {
-     "mouvement_pct": 2.834,
-     "cout_pct": 0.145,
-     "bas_pct": -2.979,
-     "haut_pct": 2.689,
-     "central_pct": 0.11,
+     "mouvement_pct": 2.839,
+     "cout_pct": 0.158,
+     "bas_pct": -2.997,
+     "haut_pct": 2.681,
+     "central_pct": 0.098,
      "rentable": true
     },
     "12h": {
-     "mouvement_pct": 4.698,
-     "cout_pct": 0.145,
-     "bas_pct": -4.843,
-     "haut_pct": 4.553,
-     "central_pct": 0.278,
+     "mouvement_pct": 4.699,
+     "cout_pct": 0.158,
+     "bas_pct": -4.857,
+     "haut_pct": 4.541,
+     "central_pct": 0.265,
      "rentable": true
     },
     "24h": {
-     "mouvement_pct": 7.192,
-     "cout_pct": 0.145,
-     "bas_pct": -7.337,
-     "haut_pct": 7.047,
-     "central_pct": 0.502,
+     "mouvement_pct": 7.193,
+     "cout_pct": 0.158,
+     "bas_pct": -7.351,
+     "haut_pct": 7.035,
+     "central_pct": 0.489,
      "rentable": true
     }
    },
@@ -3791,7 +3857,7 @@
      "nom": "Dérivés",
      "poids": 15,
      "score": 0,
-     "detail": "Financement -4,3 %/an · open interest 14 M$ (Hyperliquid)"
+     "detail": "Financement -3,7 %/an · open interest 14 M$ (Hyperliquid)"
     },
     "flux": {
      "nom": "Flux (stablecoins)",
@@ -3833,7 +3899,7 @@
    "indicateurs": {
     "tendance_fond": "haussière",
     "adx_12h": 20.3,
-    "rsi_4h": 60.1,
+    "rsi_4h": 60.0,
     "compression_bollinger": false,
     "atr_4h": 0.0,
     "atr_12h": 0.0,
@@ -4256,9 +4322,9 @@
     [
      1797782400000,
      3.794e-06,
-     3.8225e-06,
+     3.825e-06,
      3.7892e-06,
-     3.8096e-06
+     3.8093e-06
     ]
    ]
   },
@@ -4267,9 +4333,9 @@
    "marche": "LTC-EUR",
    "groupe": "petite",
    "rang_volume": 20,
-   "prix": 41.25,
-   "variation_24h": 1.63,
-   "volume_eur": 878579,
+   "prix": 41.247,
+   "variation_24h": 1.66,
+   "volume_eur": 879828,
    "paire_frais": "Bitvavo, paire EUR",
    "frais_ordre_pct": 0.25,
    "tendance_fond": "baissière",
@@ -4284,57 +4350,57 @@
    "point_contraire": null,
    "veto": [],
    "risque": {
-    "entree": 41.25,
-    "stop": 39.99592923892896,
-    "objectif": 43.131106141606566,
-    "gain_pct": 4.56,
-    "stop_pct": 3.04,
-    "cout_pct": 0.541,
-    "seuil_pct": 1.624,
-    "taille_eur": 328.93,
+    "entree": 41.247,
+    "stop": 39.98135781035753,
+    "objectif": 43.14546328446371,
+    "gain_pct": 4.6,
+    "stop_pct": 3.07,
+    "cout_pct": 0.536,
+    "seuil_pct": 1.609,
+    "taille_eur": 325.9,
     "perte_max_eur": 10.0
    },
-   "spread_pct": 0.041,
+   "spread_pct": 0.036,
    "poids_disponible": 75,
    "scenarios": {
     "5min": {
-     "mouvement_pct": 0.293,
-     "cout_pct": 0.541,
-     "bas_pct": -0.834,
-     "haut_pct": -0.248,
-     "central_pct": -0.52,
+     "mouvement_pct": 0.295,
+     "cout_pct": 0.536,
+     "bas_pct": -0.831,
+     "haut_pct": -0.241,
+     "central_pct": -0.515,
      "rentable": false
     },
     "1h": {
-     "mouvement_pct": 1.013,
-     "cout_pct": 0.541,
-     "bas_pct": -1.554,
-     "haut_pct": 0.472,
-     "central_pct": -0.468,
+     "mouvement_pct": 1.023,
+     "cout_pct": 0.536,
+     "bas_pct": -1.559,
+     "haut_pct": 0.487,
+     "central_pct": -0.462,
      "rentable": false
     },
     "4h": {
-     "mouvement_pct": 2.027,
-     "cout_pct": 0.541,
-     "bas_pct": -2.568,
-     "haut_pct": 1.486,
-     "central_pct": -0.395,
+     "mouvement_pct": 2.046,
+     "cout_pct": 0.536,
+     "bas_pct": -2.582,
+     "haut_pct": 1.51,
+     "central_pct": -0.389,
      "rentable": true
     },
     "12h": {
-     "mouvement_pct": 3.794,
-     "cout_pct": 0.541,
-     "bas_pct": -4.335,
-     "haut_pct": 3.253,
-     "central_pct": -0.268,
+     "mouvement_pct": 3.813,
+     "cout_pct": 0.536,
+     "bas_pct": -4.349,
+     "haut_pct": 3.277,
+     "central_pct": -0.261,
      "rentable": true
     },
     "24h": {
-     "mouvement_pct": 5.559,
-     "cout_pct": 0.541,
-     "bas_pct": -6.1,
-     "haut_pct": 5.018,
-     "central_pct": -0.141,
+     "mouvement_pct": 5.578,
+     "cout_pct": 0.536,
+     "bas_pct": -6.114,
+     "haut_pct": 5.042,
+     "central_pct": -0.134,
      "rentable": true
     }
    },
@@ -4393,9 +4459,9 @@
     "adx_12h": 32.7,
     "rsi_4h": 66.9,
     "compression_bollinger": false,
-    "atr_4h": 0.836047,
-    "atr_12h": 1.565022,
-    "atr_1d": 2.292881
+    "atr_4h": 0.843761,
+    "atr_12h": 1.572736,
+    "atr_1d": 2.300596
    },
    "bougies_4h": [
     [
@@ -4814,9 +4880,9 @@
     [
      1797782400000,
      41.029,
-     41.296,
+     41.404,
      40.934,
-     41.25
+     41.247
     ]
    ]
   },
@@ -4825,9 +4891,9 @@
    "marche": "VET-EUR",
    "groupe": "grande",
    "rang_volume": 14,
-   "prix": 0.0043674,
-   "variation_24h": 4.42,
-   "volume_eur": 1965898,
+   "prix": 0.0043616,
+   "variation_24h": 3.61,
+   "volume_eur": 1963973,
    "paire_frais": "Bitvavo, paire EUR",
    "frais_ordre_pct": 0.25,
    "tendance_fond": "baissière",
@@ -4842,57 +4908,57 @@
    "point_contraire": null,
    "veto": [],
    "risque": {
-    "entree": 0.0043674,
-    "stop": 0.004110889416842924,
-    "objectif": 0.004752165874735612,
-    "gain_pct": 8.81,
-    "stop_pct": 5.87,
-    "cout_pct": 0.589,
-    "seuil_pct": 1.768,
-    "taille_eur": 170.26,
+    "entree": 0.0043616,
+    "stop": 0.004105089416842925,
+    "objectif": 0.004746365874735613,
+    "gain_pct": 8.82,
+    "stop_pct": 5.88,
+    "cout_pct": 0.576,
+    "seuil_pct": 1.727,
+    "taille_eur": 170.04,
     "perte_max_eur": 10.0
    },
-   "spread_pct": 0.089,
+   "spread_pct": 0.076,
    "poids_disponible": 60,
    "scenarios": {
     "5min": {
-     "mouvement_pct": 0.565,
-     "cout_pct": 0.589,
-     "bas_pct": -1.154,
-     "haut_pct": -0.024,
-     "central_pct": -0.558,
+     "mouvement_pct": 0.566,
+     "cout_pct": 0.576,
+     "bas_pct": -1.142,
+     "haut_pct": -0.01,
+     "central_pct": -0.545,
      "rentable": false
     },
     "1h": {
-     "mouvement_pct": 1.958,
-     "cout_pct": 0.589,
-     "bas_pct": -2.547,
-     "haut_pct": 1.369,
-     "central_pct": -0.483,
+     "mouvement_pct": 1.96,
+     "cout_pct": 0.576,
+     "bas_pct": -2.536,
+     "haut_pct": 1.384,
+     "central_pct": -0.47,
      "rentable": true
     },
     "4h": {
-     "mouvement_pct": 3.916,
-     "cout_pct": 0.589,
-     "bas_pct": -4.505,
-     "haut_pct": 3.327,
-     "central_pct": -0.378,
+     "mouvement_pct": 3.921,
+     "cout_pct": 0.576,
+     "bas_pct": -4.497,
+     "haut_pct": 3.345,
+     "central_pct": -0.364,
      "rentable": true
     },
     "12h": {
-     "mouvement_pct": 4.938,
-     "cout_pct": 0.589,
-     "bas_pct": -5.527,
-     "haut_pct": 4.349,
-     "central_pct": -0.322,
+     "mouvement_pct": 4.944,
+     "cout_pct": 0.576,
+     "bas_pct": -5.52,
+     "haut_pct": 4.368,
+     "central_pct": -0.309,
      "rentable": true
     },
     "24h": {
-     "mouvement_pct": 6.774,
-     "cout_pct": 0.589,
-     "bas_pct": -7.363,
-     "haut_pct": 6.185,
-     "central_pct": -0.223,
+     "mouvement_pct": 6.783,
+     "cout_pct": 0.576,
+     "bas_pct": -7.359,
+     "haut_pct": 6.207,
+     "central_pct": -0.21,
      "rentable": true
     }
    },
@@ -4901,7 +4967,7 @@
      "nom": "Technique et tendance",
      "poids": 30,
      "score": 0.58,
-     "detail": "Fond : baissière (moyenne 200 semaines 0,0196) · 1 j : au-dessus l'EMA 50 · 12 h : EMA 9 > EMA 21, ADX 27 · 12 h : au-dessus du nuage Ichimoku · 4 h : MACD positif · 4 h : RSI 67 · 4 h : hausse soutenue par les volumes (OBV) · 4 h : prix au-dessus du VWAP · 4 h : figure « Étoile filante »"
+     "detail": "Fond : baissière (moyenne 200 semaines 0,0196) · 1 j : au-dessus l'EMA 50 · 12 h : EMA 9 > EMA 21, ADX 27 · 12 h : au-dessus du nuage Ichimoku · 4 h : MACD positif · 4 h : RSI 66 · 4 h : hausse soutenue par les volumes (OBV) · 4 h : prix au-dessus du VWAP · 4 h : figure « Étoile filante »"
     },
     "derives": {
      "nom": "Dérivés",
@@ -4949,7 +5015,7 @@
    "indicateurs": {
     "tendance_fond": "baissière",
     "adx_12h": 27.0,
-    "rsi_4h": 66.8,
+    "rsi_4h": 66.5,
     "compression_bollinger": false,
     "chandelier": "Étoile filante",
     "atr_4h": 0.000171,
@@ -5375,7 +5441,7 @@
      0.0043977,
      0.0044878,
      0.0043486,
-     0.0043674
+     0.0043616
     ]
    ]
   },
@@ -5384,9 +5450,9 @@
    "marche": "QNT-EUR",
    "groupe": "petite",
    "rang_volume": 26,
-   "prix": 116.11,
-   "variation_24h": 1.33,
-   "volume_eur": 669583,
+   "prix": 115.63,
+   "variation_24h": 0.87,
+   "volume_eur": 672198,
    "paire_frais": "Bitvavo, paire EUR",
    "frais_ordre_pct": 0.25,
    "tendance_fond": "haussière",
@@ -5401,57 +5467,57 @@
    "point_contraire": null,
    "veto": [],
    "risque": {
-    "entree": 116.11,
-    "stop": 112.24599736659569,
-    "objectif": 121.90600395010647,
-    "gain_pct": 4.99,
-    "stop_pct": 3.33,
-    "cout_pct": 0.569,
-    "seuil_pct": 1.707,
-    "taille_eur": 300.49,
+    "entree": 115.63,
+    "stop": 111.76599736659568,
+    "objectif": 121.42600395010646,
+    "gain_pct": 5.01,
+    "stop_pct": 3.34,
+    "cout_pct": 0.561,
+    "seuil_pct": 1.682,
+    "taille_eur": 299.25,
     "perte_max_eur": 10.0
    },
-   "spread_pct": 0.069,
+   "spread_pct": 0.061,
    "poids_disponible": 60,
    "scenarios": {
     "5min": {
-     "mouvement_pct": 0.32,
-     "cout_pct": 0.569,
-     "bas_pct": -0.889,
-     "haut_pct": -0.249,
-     "central_pct": -0.557,
+     "mouvement_pct": 0.322,
+     "cout_pct": 0.561,
+     "bas_pct": -0.883,
+     "haut_pct": -0.239,
+     "central_pct": -0.549,
      "rentable": false
     },
     "1h": {
-     "mouvement_pct": 1.109,
-     "cout_pct": 0.569,
-     "bas_pct": -1.678,
-     "haut_pct": 0.54,
-     "central_pct": -0.529,
+     "mouvement_pct": 1.114,
+     "cout_pct": 0.561,
+     "bas_pct": -1.675,
+     "haut_pct": 0.553,
+     "central_pct": -0.521,
      "rentable": false
     },
     "4h": {
-     "mouvement_pct": 2.219,
-     "cout_pct": 0.569,
-     "bas_pct": -2.788,
-     "haut_pct": 1.65,
-     "central_pct": -0.489,
+     "mouvement_pct": 2.228,
+     "cout_pct": 0.561,
+     "bas_pct": -2.789,
+     "haut_pct": 1.667,
+     "central_pct": -0.481,
      "rentable": true
     },
     "12h": {
-     "mouvement_pct": 4.684,
-     "cout_pct": 0.569,
-     "bas_pct": -5.253,
-     "haut_pct": 4.115,
-     "central_pct": -0.4,
+     "mouvement_pct": 4.703,
+     "cout_pct": 0.561,
+     "bas_pct": -5.264,
+     "haut_pct": 4.142,
+     "central_pct": -0.392,
      "rentable": true
     },
     "24h": {
-     "mouvement_pct": 7.997,
-     "cout_pct": 0.569,
-     "bas_pct": -8.566,
-     "haut_pct": 7.428,
-     "central_pct": -0.281,
+     "mouvement_pct": 8.03,
+     "cout_pct": 0.561,
+     "bas_pct": -8.591,
+     "haut_pct": 7.469,
+     "central_pct": -0.272,
      "rentable": true
     }
    },
@@ -5460,7 +5526,7 @@
      "nom": "Technique et tendance",
      "poids": 30,
      "score": 0.33,
-     "detail": "Fond : haussière (moyenne 200 semaines 88,32) · 1 j : sous l'EMA 50 · 12 h : pas de tendance nette (ADX 17) · 12 h : sous le nuage Ichimoku · 4 h : MACD positif · 4 h : RSI 61 · 4 h : hausse soutenue par les volumes (OBV) · 4 h : prix au-dessus du VWAP · 4 h : prix sur le retracement de Fibonacci 38,2 %"
+     "detail": "Fond : haussière (moyenne 200 semaines 88,32) · 1 j : sous l'EMA 50 · 12 h : pas de tendance nette (ADX 17) · 12 h : sous le nuage Ichimoku · 4 h : MACD positif · 4 h : RSI 60 · 4 h : hausse soutenue par les volumes (OBV) · 4 h : prix au-dessus du VWAP · 4 h : prix sur le retracement de Fibonacci 38,2 %"
     },
     "derives": {
      "nom": "Dérivés",
@@ -5508,7 +5574,7 @@
    "indicateurs": {
     "tendance_fond": "haussière",
     "adx_12h": 17.2,
-    "rsi_4h": 61.0,
+    "rsi_4h": 60.2,
     "compression_bollinger": false,
     "atr_4h": 2.576002,
     "atr_12h": 5.438117,
@@ -5933,7 +5999,7 @@
      115.22,
      116.41,
      115.2,
-     115.93
+     115.62
     ]
    ]
   },
@@ -5942,74 +6008,74 @@
    "marche": "USELESS-EUR",
    "groupe": "grande",
    "rang_volume": 8,
-   "prix": 0.122961,
-   "variation_24h": 24.37,
-   "volume_eur": 2878177,
+   "prix": 0.122123,
+   "variation_24h": 22.56,
+   "volume_eur": 2878606,
    "paire_frais": "Bitvavo, paire EUR",
    "frais_ordre_pct": 0.25,
    "tendance_fond": "haussière",
-   "score": 54,
+   "score": 53,
    "verdict": "ATTENDRE",
    "seuil_achat": 70,
    "raisons": [
-    "Score 54/100 : ni assez haut pour acheter (70), ni assez bas pour vendre (30)",
-    "Le prix est au-dessus de sa moyenne 200 jours (+19 %)",
-    "Les acheteurs à crédit sont en surnombre (financement 41 %/an) : risque de chute brutale"
+    "Score 53/100 : ni assez haut pour acheter (70), ni assez bas pour vendre (30)",
+    "Le prix est au-dessus de sa moyenne 200 jours (+18 %)",
+    "Les acheteurs à crédit sont en surnombre (financement 39 %/an) : risque de chute brutale"
    ],
    "point_contraire": null,
    "veto": [],
    "risque": {
-    "entree": 0.122961,
-    "stop": 0.11441457588695574,
-    "objectif": 0.1357806361695664,
-    "gain_pct": 10.43,
-    "stop_pct": 6.95,
-    "cout_pct": 0.662,
-    "seuil_pct": 1.986,
-    "taille_eur": 143.87,
+    "entree": 0.122123,
+    "stop": 0.11357657588695573,
+    "objectif": 0.1349426361695664,
+    "gain_pct": 10.5,
+    "stop_pct": 7.0,
+    "cout_pct": 0.597,
+    "seuil_pct": 1.79,
+    "taille_eur": 142.89,
     "perte_max_eur": 10.0
    },
-   "spread_pct": 0.162,
+   "spread_pct": 0.097,
    "poids_disponible": 75,
    "scenarios": {
     "5min": {
-     "mouvement_pct": 0.669,
-     "cout_pct": 0.662,
-     "bas_pct": -1.331,
-     "haut_pct": 0.007,
-     "central_pct": -0.646,
+     "mouvement_pct": 0.673,
+     "cout_pct": 0.597,
+     "bas_pct": -1.27,
+     "haut_pct": 0.076,
+     "central_pct": -0.585,
      "rentable": false
     },
     "1h": {
-     "mouvement_pct": 2.317,
-     "cout_pct": 0.662,
-     "bas_pct": -2.979,
-     "haut_pct": 1.655,
-     "central_pct": -0.606,
+     "mouvement_pct": 2.333,
+     "cout_pct": 0.597,
+     "bas_pct": -2.93,
+     "haut_pct": 1.736,
+     "central_pct": -0.555,
      "rentable": true
     },
     "4h": {
-     "mouvement_pct": 4.634,
-     "cout_pct": 0.662,
-     "bas_pct": -5.296,
-     "haut_pct": 3.972,
-     "central_pct": -0.551,
+     "mouvement_pct": 4.665,
+     "cout_pct": 0.597,
+     "bas_pct": -5.262,
+     "haut_pct": 4.068,
+     "central_pct": -0.513,
      "rentable": true
     },
     "12h": {
-     "mouvement_pct": 6.883,
-     "cout_pct": 0.662,
-     "bas_pct": -7.545,
-     "haut_pct": 6.221,
-     "central_pct": -0.497,
+     "mouvement_pct": 6.931,
+     "cout_pct": 0.597,
+     "bas_pct": -7.528,
+     "haut_pct": 6.334,
+     "central_pct": -0.472,
      "rentable": true
     },
     "24h": {
-     "mouvement_pct": 10.17,
-     "cout_pct": 0.662,
-     "bas_pct": -10.832,
-     "haut_pct": 9.508,
-     "central_pct": -0.418,
+     "mouvement_pct": 10.24,
+     "cout_pct": 0.597,
+     "bas_pct": -10.837,
+     "haut_pct": 9.643,
+     "central_pct": -0.413,
      "rentable": true
     }
    },
@@ -6017,14 +6083,14 @@
     "technique": {
      "nom": "Technique et tendance",
      "poids": 30,
-     "score": 1.25,
-     "detail": "Fond : haussière (moyenne 200 jours 0,103) · 1 j : au-dessus l'EMA 50 · 12 h : pas de tendance nette (ADX 20) · 12 h : au-dessus du nuage Ichimoku · 4 h : MACD positif · 4 h : RSI 84 · 4 h : hausse soutenue par les volumes (OBV) · 4 h : prix au-dessus du VWAP · 4 h : figure « Marteau »"
+     "score": 1.17,
+     "detail": "Fond : haussière (moyenne 200 jours 0,103) · 1 j : au-dessus l'EMA 50 · 12 h : pas de tendance nette (ADX 20) · 12 h : au-dessus du nuage Ichimoku · 4 h : MACD positif · 4 h : RSI 82 · 4 h : hausse soutenue par les volumes (OBV) · 4 h : prix au-dessus du VWAP"
     },
     "derives": {
      "nom": "Dérivés",
      "poids": 15,
      "score": -2,
-     "detail": "Financement +41,2 %/an · open interest 6 M$ (Hyperliquid)"
+     "detail": "Financement +38,5 %/an · open interest 6 M$ (Hyperliquid)"
     },
     "flux": {
      "nom": "Flux (stablecoins)",
@@ -6066,9 +6132,8 @@
    "indicateurs": {
     "tendance_fond": "haussière",
     "adx_12h": 19.6,
-    "rsi_4h": 83.8,
+    "rsi_4h": 82.2,
     "compression_bollinger": false,
-    "chandelier": "Marteau",
     "atr_4h": 0.005698,
     "atr_12h": 0.008464,
     "atr_1d": 0.012505
@@ -6492,7 +6557,7 @@
      0.124259,
      0.124259,
      0.119221,
-     0.122961
+     0.122124
     ]
    ]
   },
@@ -6501,9 +6566,9 @@
    "marche": "ALGO-EUR",
    "groupe": "petite",
    "rang_volume": 24,
-   "prix": 0.102346,
-   "variation_24h": 5.09,
-   "volume_eur": 689810,
+   "prix": 0.101813,
+   "variation_24h": 4.67,
+   "volume_eur": 696536,
    "paire_frais": "Bitvavo, paire EUR",
    "frais_ordre_pct": 0.25,
    "tendance_fond": "baissière",
@@ -6513,62 +6578,62 @@
    "raisons": [
     "Score 53/100 : ni assez haut pour acheter (80), ni assez bas pour vendre (30)",
     "Tendance haussière nette sur 12 h (ADX 26)",
-    "Les capitaux quittent le réseau Algorand (-23 % sur 30 j, corrigé du prix)"
+    "Les capitaux quittent le réseau Algorand (-22 % sur 30 j, corrigé du prix)"
    ],
    "point_contraire": null,
    "veto": [],
    "risque": {
-    "entree": 0.102346,
-    "stop": 0.09747944216664653,
-    "objectif": 0.10964583675003022,
-    "gain_pct": 7.13,
-    "stop_pct": 4.76,
+    "entree": 0.101813,
+    "stop": 0.09694644216664652,
+    "objectif": 0.10911283675003021,
+    "gain_pct": 7.17,
+    "stop_pct": 4.78,
     "cout_pct": 0.582,
-    "seuil_pct": 1.746,
-    "taille_eur": 210.3,
+    "seuil_pct": 1.745,
+    "taille_eur": 209.21,
     "perte_max_eur": 10.0
    },
    "spread_pct": 0.082,
    "poids_disponible": 85,
    "scenarios": {
     "5min": {
-     "mouvement_pct": 0.458,
+     "mouvement_pct": 0.46,
      "cout_pct": 0.582,
-     "bas_pct": -1.04,
-     "haut_pct": -0.124,
+     "bas_pct": -1.042,
+     "haut_pct": -0.122,
      "central_pct": -0.574,
      "rentable": false
     },
     "1h": {
-     "mouvement_pct": 1.585,
+     "mouvement_pct": 1.593,
      "cout_pct": 0.582,
-     "bas_pct": -2.167,
-     "haut_pct": 1.003,
+     "bas_pct": -2.175,
+     "haut_pct": 1.011,
      "central_pct": -0.553,
      "rentable": false
     },
     "4h": {
-     "mouvement_pct": 3.17,
+     "mouvement_pct": 3.187,
      "cout_pct": 0.582,
-     "bas_pct": -3.752,
-     "haut_pct": 2.588,
+     "bas_pct": -3.769,
+     "haut_pct": 2.605,
      "central_pct": -0.525,
      "rentable": true
     },
     "12h": {
-     "mouvement_pct": 6.177,
+     "mouvement_pct": 6.21,
      "cout_pct": 0.582,
-     "bas_pct": -6.759,
-     "haut_pct": 5.595,
-     "central_pct": -0.471,
+     "bas_pct": -6.792,
+     "haut_pct": 5.628,
+     "central_pct": -0.47,
      "rentable": true
     },
     "24h": {
-     "mouvement_pct": 9.18,
+     "mouvement_pct": 9.228,
      "cout_pct": 0.582,
-     "bas_pct": -9.762,
-     "haut_pct": 8.598,
-     "central_pct": -0.417,
+     "bas_pct": -9.81,
+     "haut_pct": 8.646,
+     "central_pct": -0.416,
      "rentable": true
     }
    },
@@ -6577,7 +6642,7 @@
      "nom": "Technique et tendance",
      "poids": 30,
      "score": 0.83,
-     "detail": "Fond : baissière (moyenne 200 semaines 0,152) · 1 j : au-dessus l'EMA 50 · 12 h : EMA 9 > EMA 21, ADX 26 · 12 h : dans le nuage Ichimoku (neutre) · 4 h : MACD positif · 4 h : RSI 64 · 4 h : hausse soutenue par les volumes (OBV) · 4 h : prix au-dessus du VWAP · 4 h : prix sur le retracement de Fibonacci 61,8 %"
+     "detail": "Fond : baissière (moyenne 200 semaines 0,152) · 1 j : au-dessus l'EMA 50 · 12 h : EMA 9 > EMA 21, ADX 26 · 12 h : dans le nuage Ichimoku (neutre) · 4 h : MACD positif · 4 h : RSI 63 · 4 h : hausse soutenue par les volumes (OBV) · 4 h : prix au-dessus du VWAP · 4 h : prix sur le retracement de Fibonacci 61,8 %"
     },
     "derives": {
      "nom": "Dérivés",
@@ -6595,7 +6660,7 @@
      "nom": "On-chain (DeFi)",
      "poids": 10,
      "score": -2,
-     "detail": "TVL Algorand +29,7 % sur 30 j, prix +53,1 % : flux net -23,4 %"
+     "detail": "TVL Algorand +29,9 % sur 30 j, prix +52,3 % : flux net -22,3 %"
     },
     "sentiment": {
      "nom": "Sentiment",
@@ -6625,7 +6690,7 @@
    "indicateurs": {
     "tendance_fond": "baissière",
     "adx_12h": 26.3,
-    "rsi_4h": 64.1,
+    "rsi_4h": 63.1,
     "compression_bollinger": false,
     "atr_4h": 0.003244,
     "atr_12h": 0.006322,
@@ -7050,7 +7115,7 @@
      0.101114,
      0.102766,
      0.100935,
-     0.102346
+     0.101813
     ]
    ]
   },
@@ -7059,9 +7124,9 @@
    "marche": "SUI-EUR",
    "groupe": "grande",
    "rang_volume": 12,
-   "prix": 0.55717,
-   "variation_24h": -1.06,
-   "volume_eur": 1986518,
+   "prix": 0.55651,
+   "variation_24h": -1.26,
+   "volume_eur": 1988043,
    "paire_frais": "Bitvavo, paire USDC",
    "frais_ordre_pct": 0.05,
    "tendance_fond": "baissière",
@@ -7076,57 +7141,57 @@
    "point_contraire": null,
    "veto": [],
    "risque": {
-    "entree": 0.55717,
-    "stop": 0.5386679342724162,
-    "objectif": 0.5849230985913758,
-    "gain_pct": 4.98,
-    "stop_pct": 3.32,
-    "cout_pct": 0.125,
-    "seuil_pct": 0.375,
-    "taille_eur": 301.14,
+    "entree": 0.55651,
+    "stop": 0.5378793628438447,
+    "objectif": 0.5844559557342328,
+    "gain_pct": 5.02,
+    "stop_pct": 3.35,
+    "cout_pct": 0.132,
+    "seuil_pct": 0.397,
+    "taille_eur": 298.71,
     "perte_max_eur": 10.0
    },
-   "spread_pct": 0.025,
+   "spread_pct": 0.032,
    "poids_disponible": 85,
    "scenarios": {
     "5min": {
-     "mouvement_pct": 0.32,
-     "cout_pct": 0.125,
-     "bas_pct": -0.445,
-     "haut_pct": 0.195,
-     "central_pct": -0.123,
+     "mouvement_pct": 0.322,
+     "cout_pct": 0.132,
+     "bas_pct": -0.454,
+     "haut_pct": 0.19,
+     "central_pct": -0.13,
      "rentable": false
     },
     "1h": {
-     "mouvement_pct": 1.107,
-     "cout_pct": 0.125,
-     "bas_pct": -1.232,
-     "haut_pct": 0.982,
-     "central_pct": -0.118,
+     "mouvement_pct": 1.116,
+     "cout_pct": 0.132,
+     "bas_pct": -1.248,
+     "haut_pct": 0.984,
+     "central_pct": -0.125,
      "rentable": true
     },
     "4h": {
-     "mouvement_pct": 2.214,
-     "cout_pct": 0.125,
-     "bas_pct": -2.339,
-     "haut_pct": 2.089,
-     "central_pct": -0.112,
+     "mouvement_pct": 2.232,
+     "cout_pct": 0.132,
+     "bas_pct": -2.364,
+     "haut_pct": 2.1,
+     "central_pct": -0.119,
      "rentable": true
     },
     "12h": {
-     "mouvement_pct": 4.291,
-     "cout_pct": 0.125,
-     "bas_pct": -4.416,
-     "haut_pct": 4.166,
-     "central_pct": -0.099,
+     "mouvement_pct": 4.297,
+     "cout_pct": 0.132,
+     "bas_pct": -4.429,
+     "haut_pct": 4.165,
+     "central_pct": -0.106,
      "rentable": true
     },
     "24h": {
-     "mouvement_pct": 6.582,
-     "cout_pct": 0.125,
-     "bas_pct": -6.707,
-     "haut_pct": 6.457,
-     "central_pct": -0.086,
+     "mouvement_pct": 6.59,
+     "cout_pct": 0.132,
+     "bas_pct": -6.722,
+     "haut_pct": 6.458,
+     "central_pct": -0.092,
      "rentable": true
     }
    },
@@ -7153,7 +7218,7 @@
      "nom": "On-chain (DeFi)",
      "poids": 10,
      "score": 1,
-     "detail": "TVL Sui +2,4 % sur 30 j, prix -6,1 % : flux net +8,6 %"
+     "detail": "TVL Sui +2,6 % sur 30 j, prix -6,3 % : flux net +8,9 %"
     },
     "sentiment": {
      "nom": "Sentiment",
@@ -7183,10 +7248,10 @@
    "indicateurs": {
     "tendance_fond": "baissière",
     "adx_12h": 29.7,
-    "rsi_4h": 57.3,
+    "rsi_4h": 56.9,
     "compression_bollinger": false,
     "chandelier": "Avalement haussier",
-    "atr_4h": 0.012335,
+    "atr_4h": 0.01242,
     "atr_12h": 0.023911,
     "atr_1d": 0.036675
    },
@@ -7607,9 +7672,9 @@
     [
      1797782400000,
      0.55555,
-     0.55832,
+     0.55952,
      0.55501,
-     0.55717
+     0.55651
     ]
    ]
   },
@@ -7618,74 +7683,74 @@
    "marche": "UNI-EUR",
    "groupe": "petite",
    "rang_volume": 18,
-   "prix": 4.1697,
-   "variation_24h": -1.13,
-   "volume_eur": 1159321,
+   "prix": 4.1737,
+   "variation_24h": -0.98,
+   "volume_eur": 1181966,
    "paire_frais": "Bitvavo, paire EUR",
    "frais_ordre_pct": 0.25,
    "tendance_fond": "baissière",
-   "score": 50,
+   "score": 51,
    "verdict": "ATTENDRE",
    "seuil_achat": 80,
    "raisons": [
-    "Score 50/100 : ni assez haut pour acheter (80), ni assez bas pour vendre (30)",
+    "Score 51/100 : ni assez haut pour acheter (80), ni assez bas pour vendre (30)",
     "Le marché est dans la peur (Fear & Greed 13), ce qui précède souvent les rebonds",
     "De l'argent sort de la crypto via les stablecoins (-0,7 % en 7 jours)"
    ],
    "point_contraire": null,
    "veto": [],
    "risque": {
-    "entree": 4.1697,
-    "stop": 4.025444298288281,
-    "objectif": 4.386083552567577,
+    "entree": 4.1737,
+    "stop": 4.029358584002568,
+    "objectif": 4.3902121239961485,
     "gain_pct": 5.19,
     "stop_pct": 3.46,
-    "cout_pct": 0.567,
-    "seuil_pct": 1.701,
-    "taille_eur": 289.05,
+    "cout_pct": 0.548,
+    "seuil_pct": 1.644,
+    "taille_eur": 289.15,
     "perte_max_eur": 10.0
    },
-   "spread_pct": 0.067,
+   "spread_pct": 0.048,
    "poids_disponible": 75,
    "scenarios": {
     "5min": {
      "mouvement_pct": 0.333,
-     "cout_pct": 0.567,
-     "bas_pct": -0.9,
-     "haut_pct": -0.234,
-     "central_pct": -0.567,
+     "cout_pct": 0.548,
+     "bas_pct": -0.881,
+     "haut_pct": -0.215,
+     "central_pct": -0.546,
      "rentable": false
     },
     "1h": {
      "mouvement_pct": 1.153,
-     "cout_pct": 0.567,
-     "bas_pct": -1.72,
-     "haut_pct": 0.586,
-     "central_pct": -0.567,
+     "cout_pct": 0.548,
+     "bas_pct": -1.701,
+     "haut_pct": 0.605,
+     "central_pct": -0.541,
      "rentable": false
     },
     "4h": {
      "mouvement_pct": 2.306,
-     "cout_pct": 0.567,
-     "bas_pct": -2.873,
-     "haut_pct": 1.739,
-     "central_pct": -0.567,
+     "cout_pct": 0.548,
+     "bas_pct": -2.854,
+     "haut_pct": 1.758,
+     "central_pct": -0.534,
      "rentable": true
     },
     "12h": {
-     "mouvement_pct": 4.422,
-     "cout_pct": 0.567,
-     "bas_pct": -4.989,
-     "haut_pct": 3.855,
-     "central_pct": -0.567,
+     "mouvement_pct": 4.418,
+     "cout_pct": 0.548,
+     "bas_pct": -4.966,
+     "haut_pct": 3.87,
+     "central_pct": -0.521,
      "rentable": true
     },
     "24h": {
-     "mouvement_pct": 7.278,
-     "cout_pct": 0.567,
-     "bas_pct": -7.845,
-     "haut_pct": 6.711,
-     "central_pct": -0.567,
+     "mouvement_pct": 7.271,
+     "cout_pct": 0.548,
+     "bas_pct": -7.819,
+     "haut_pct": 6.723,
+     "central_pct": -0.504,
      "rentable": true
     }
    },
@@ -7693,8 +7758,8 @@
     "technique": {
      "nom": "Technique et tendance",
      "poids": 30,
-     "score": -0.17,
-     "detail": "Fond : baissière (moyenne 200 semaines 6,15) · 1 j : sous l'EMA 50 · 12 h : EMA 9 > EMA 21, ADX 27 · 12 h : dans le nuage Ichimoku (neutre) · 4 h : MACD positif · 4 h : RSI 64 · 4 h : hausse soutenue par les volumes (OBV) · 4 h : prix au-dessus du VWAP"
+     "score": -0.08,
+     "detail": "Fond : baissière (moyenne 200 semaines 6,15) · 1 j : sous l'EMA 50 · 12 h : EMA 9 > EMA 21, ADX 27 · 12 h : dans le nuage Ichimoku (neutre) · 4 h : MACD positif · 4 h : RSI 65 · 4 h : hausse soutenue par les volumes (OBV) · 4 h : prix au-dessus du VWAP · 4 h : figure « Marteau »"
     },
     "derives": {
      "nom": "Dérivés",
@@ -7742,9 +7807,10 @@
    "indicateurs": {
     "tendance_fond": "baissière",
     "adx_12h": 26.5,
-    "rsi_4h": 64.5,
+    "rsi_4h": 64.9,
     "compression_bollinger": false,
-    "atr_4h": 0.09617,
+    "chandelier": "Marteau",
+    "atr_4h": 0.096228,
     "atr_12h": 0.184405,
     "atr_1d": 0.30345
    },
@@ -8165,9 +8231,9 @@
     [
      1797782400000,
      4.1808,
-     4.1826,
+     4.1834,
      4.1578,
-     4.1697
+     4.1737
     ]
    ]
   },
@@ -8176,9 +8242,9 @@
    "marche": "TAO-EUR",
    "groupe": "grande",
    "rang_volume": 10,
-   "prix": 160.56,
-   "variation_24h": -5.08,
-   "volume_eur": 2578752,
+   "prix": 160.77,
+   "variation_24h": -5.25,
+   "volume_eur": 2573815,
    "paire_frais": "Bitvavo, paire EUR",
    "frais_ordre_pct": 0.25,
    "tendance_fond": "baissière",
@@ -8193,57 +8259,57 @@
    "point_contraire": null,
    "veto": [],
    "risque": {
-    "entree": 160.56,
-    "stop": 154.04444768754055,
-    "objectif": 170.33332846868916,
-    "gain_pct": 6.09,
-    "stop_pct": 4.06,
-    "cout_pct": 0.55,
-    "seuil_pct": 1.649,
-    "taille_eur": 246.43,
+    "entree": 160.77,
+    "stop": 154.25444768754056,
+    "objectif": 170.54332846868917,
+    "gain_pct": 6.08,
+    "stop_pct": 4.05,
+    "cout_pct": 0.544,
+    "seuil_pct": 1.631,
+    "taille_eur": 246.75,
     "perte_max_eur": 10.0
    },
-   "spread_pct": 0.05,
+   "spread_pct": 0.044,
    "poids_disponible": 75,
    "scenarios": {
     "5min": {
      "mouvement_pct": 0.39,
-     "cout_pct": 0.55,
-     "bas_pct": -0.94,
-     "haut_pct": -0.16,
-     "central_pct": -0.555,
+     "cout_pct": 0.544,
+     "bas_pct": -0.934,
+     "haut_pct": -0.154,
+     "central_pct": -0.549,
      "rentable": false
     },
     "1h": {
-     "mouvement_pct": 1.353,
-     "cout_pct": 0.55,
-     "bas_pct": -1.903,
-     "haut_pct": 0.803,
-     "central_pct": -0.566,
+     "mouvement_pct": 1.351,
+     "cout_pct": 0.544,
+     "bas_pct": -1.895,
+     "haut_pct": 0.807,
+     "central_pct": -0.56,
      "rentable": false
     },
     "4h": {
-     "mouvement_pct": 2.705,
-     "cout_pct": 0.55,
-     "bas_pct": -3.255,
-     "haut_pct": 2.155,
-     "central_pct": -0.582,
+     "mouvement_pct": 2.702,
+     "cout_pct": 0.544,
+     "bas_pct": -3.246,
+     "haut_pct": 2.158,
+     "central_pct": -0.576,
      "rentable": true
     },
     "12h": {
-     "mouvement_pct": 4.915,
-     "cout_pct": 0.55,
-     "bas_pct": -5.465,
-     "haut_pct": 4.365,
-     "central_pct": -0.609,
+     "mouvement_pct": 4.908,
+     "cout_pct": 0.544,
+     "bas_pct": -5.452,
+     "haut_pct": 4.364,
+     "central_pct": -0.603,
      "rentable": true
     },
     "24h": {
-     "mouvement_pct": 7.194,
-     "cout_pct": 0.55,
-     "bas_pct": -7.744,
-     "haut_pct": 6.644,
-     "central_pct": -0.636,
+     "mouvement_pct": 7.185,
+     "cout_pct": 0.544,
+     "bas_pct": -7.729,
+     "haut_pct": 6.641,
+     "central_pct": -0.63,
      "rentable": true
     }
    },
@@ -8300,7 +8366,7 @@
    "indicateurs": {
     "tendance_fond": "baissière",
     "adx_12h": 32.9,
-    "rsi_4h": 58.2,
+    "rsi_4h": 58.0,
     "compression_bollinger": false,
     "atr_4h": 4.343702,
     "atr_12h": 7.890838,
@@ -8725,7 +8791,7 @@
      159.8,
      161.33,
      159.76,
-     160.89
+     160.8
     ]
    ]
   },
@@ -8734,9 +8800,9 @@
    "marche": "WLD-EUR",
    "groupe": "grande",
    "rang_volume": 11,
-   "prix": 0.23078,
-   "variation_24h": -5.23,
-   "volume_eur": 2497870,
+   "prix": 0.23153,
+   "variation_24h": -4.55,
+   "volume_eur": 2496271,
    "paire_frais": "Bitvavo, paire EUR",
    "frais_ordre_pct": 0.25,
    "tendance_fond": "baissière",
@@ -8751,57 +8817,57 @@
    "point_contraire": null,
    "veto": [],
    "risque": {
-    "entree": 0.23078,
-    "stop": 0.21702200462819315,
-    "objectif": 0.2514169930577103,
-    "gain_pct": 8.94,
-    "stop_pct": 5.96,
-    "cout_pct": 0.595,
-    "seuil_pct": 1.786,
-    "taille_eur": 167.74,
+    "entree": 0.23153,
+    "stop": 0.21777200462819313,
+    "objectif": 0.25216699305771034,
+    "gain_pct": 8.91,
+    "stop_pct": 5.94,
+    "cout_pct": 0.612,
+    "seuil_pct": 1.837,
+    "taille_eur": 168.29,
     "perte_max_eur": 10.0
    },
-   "spread_pct": 0.095,
+   "spread_pct": 0.112,
    "poids_disponible": 75,
    "scenarios": {
     "5min": {
-     "mouvement_pct": 0.574,
-     "cout_pct": 0.595,
-     "bas_pct": -1.169,
-     "haut_pct": -0.021,
-     "central_pct": -0.602,
+     "mouvement_pct": 0.572,
+     "cout_pct": 0.612,
+     "bas_pct": -1.184,
+     "haut_pct": -0.04,
+     "central_pct": -0.619,
      "rentable": false
     },
     "1h": {
-     "mouvement_pct": 1.987,
-     "cout_pct": 0.595,
-     "bas_pct": -2.582,
-     "haut_pct": 1.392,
-     "central_pct": -0.619,
+     "mouvement_pct": 1.981,
+     "cout_pct": 0.612,
+     "bas_pct": -2.593,
+     "haut_pct": 1.369,
+     "central_pct": -0.636,
      "rentable": true
     },
     "4h": {
-     "mouvement_pct": 3.974,
-     "cout_pct": 0.595,
-     "bas_pct": -4.569,
-     "haut_pct": 3.379,
-     "central_pct": -0.643,
+     "mouvement_pct": 3.961,
+     "cout_pct": 0.612,
+     "bas_pct": -4.573,
+     "haut_pct": 3.349,
+     "central_pct": -0.66,
      "rentable": true
     },
     "12h": {
-     "mouvement_pct": 6.315,
-     "cout_pct": 0.595,
-     "bas_pct": -6.91,
-     "haut_pct": 5.72,
-     "central_pct": -0.671,
+     "mouvement_pct": 6.294,
+     "cout_pct": 0.612,
+     "bas_pct": -6.906,
+     "haut_pct": 5.682,
+     "central_pct": -0.688,
      "rentable": true
     },
     "24h": {
-     "mouvement_pct": 8.848,
-     "cout_pct": 0.595,
-     "bas_pct": -9.443,
-     "haut_pct": 8.253,
-     "central_pct": -0.701,
+     "mouvement_pct": 8.819,
+     "cout_pct": 0.612,
+     "bas_pct": -9.431,
+     "haut_pct": 8.207,
+     "central_pct": -0.718,
      "rentable": true
     }
    },
@@ -8810,7 +8876,7 @@
      "nom": "Technique et tendance",
      "poids": 30,
      "score": -0.33,
-     "detail": "Fond : baissière (moyenne 200 jours 0,344) · 1 j : sous l'EMA 50 · 12 h : EMA 9 > EMA 21, ADX 37 · 12 h : au-dessus du nuage Ichimoku · 4 h : MACD négatif · 4 h : RSI 59 · 4 h : hausse soutenue par les volumes (OBV) · 4 h : prix au-dessus du VWAP"
+     "detail": "Fond : baissière (moyenne 200 jours 0,344) · 1 j : sous l'EMA 50 · 12 h : EMA 9 > EMA 21, ADX 37 · 12 h : au-dessus du nuage Ichimoku · 4 h : MACD négatif · 4 h : RSI 60 · 4 h : hausse soutenue par les volumes (OBV) · 4 h : prix au-dessus du VWAP · 4 h : figure « Doji (indécision) »"
     },
     "derives": {
      "nom": "Dérivés",
@@ -8858,8 +8924,9 @@
    "indicateurs": {
     "tendance_fond": "baissière",
     "adx_12h": 36.9,
-    "rsi_4h": 58.8,
+    "rsi_4h": 59.6,
     "compression_bollinger": false,
+    "chandelier": "Doji (indécision)",
     "atr_4h": 0.009172,
     "atr_12h": 0.014573,
     "atr_1d": 0.02042
@@ -9283,7 +9350,7 @@
      0.23149,
      0.2325,
      0.23012,
-     0.23078
+     0.23153
     ]
    ]
   },
@@ -9292,9 +9359,9 @@
    "marche": "DOGE-EUR",
    "groupe": "petite",
    "rang_volume": 25,
-   "prix": 0.046102,
-   "variation_24h": -2.02,
-   "volume_eur": 684403,
+   "prix": 0.04618,
+   "variation_24h": -1.71,
+   "volume_eur": 682126,
    "paire_frais": "Bitvavo, paire USDC",
    "frais_ordre_pct": 0.05,
    "tendance_fond": "baissière",
@@ -9309,57 +9376,57 @@
    "point_contraire": null,
    "veto": [],
    "risque": {
-    "entree": 0.046102,
-    "stop": 0.04461325919112148,
-    "objectif": 0.04833511121331777,
+    "entree": 0.04618,
+    "stop": 0.044691259191121484,
+    "objectif": 0.048413111213317775,
     "gain_pct": 4.84,
-    "stop_pct": 3.23,
-    "cout_pct": 0.133,
-    "seuil_pct": 0.398,
-    "taille_eur": 309.67,
+    "stop_pct": 3.22,
+    "cout_pct": 0.117,
+    "seuil_pct": 0.352,
+    "taille_eur": 310.2,
     "perte_max_eur": 10.0
    },
-   "spread_pct": 0.033,
+   "spread_pct": 0.017,
    "poids_disponible": 75,
    "scenarios": {
     "5min": {
-     "mouvement_pct": 0.311,
-     "cout_pct": 0.133,
-     "bas_pct": -0.444,
-     "haut_pct": 0.178,
-     "central_pct": -0.137,
+     "mouvement_pct": 0.31,
+     "cout_pct": 0.117,
+     "bas_pct": -0.427,
+     "haut_pct": 0.193,
+     "central_pct": -0.121,
      "rentable": false
     },
     "1h": {
-     "mouvement_pct": 1.076,
-     "cout_pct": 0.133,
-     "bas_pct": -1.209,
-     "haut_pct": 0.943,
-     "central_pct": -0.146,
+     "mouvement_pct": 1.075,
+     "cout_pct": 0.117,
+     "bas_pct": -1.192,
+     "haut_pct": 0.958,
+     "central_pct": -0.13,
      "rentable": true
     },
     "4h": {
-     "mouvement_pct": 2.153,
-     "cout_pct": 0.133,
-     "bas_pct": -2.286,
-     "haut_pct": 2.02,
-     "central_pct": -0.159,
+     "mouvement_pct": 2.149,
+     "cout_pct": 0.117,
+     "bas_pct": -2.266,
+     "haut_pct": 2.032,
+     "central_pct": -0.143,
      "rentable": true
     },
     "12h": {
-     "mouvement_pct": 4.076,
-     "cout_pct": 0.133,
-     "bas_pct": -4.209,
-     "haut_pct": 3.943,
-     "central_pct": -0.182,
+     "mouvement_pct": 4.069,
+     "cout_pct": 0.117,
+     "bas_pct": -4.186,
+     "haut_pct": 3.952,
+     "central_pct": -0.166,
      "rentable": true
     },
     "24h": {
-     "mouvement_pct": 6.346,
-     "cout_pct": 0.133,
-     "bas_pct": -6.479,
-     "haut_pct": 6.213,
-     "central_pct": -0.209,
+     "mouvement_pct": 6.336,
+     "cout_pct": 0.117,
+     "bas_pct": -6.453,
+     "haut_pct": 6.219,
+     "central_pct": -0.193,
      "rentable": true
     }
    },
@@ -9368,7 +9435,7 @@
      "nom": "Technique et tendance",
      "poids": 30,
      "score": -0.33,
-     "detail": "Fond : baissière (moyenne 200 semaines 0,124) · 1 j : sous l'EMA 50 · 12 h : EMA 9 > EMA 21, ADX 24 · 12 h : sous le nuage Ichimoku · 4 h : MACD positif · 4 h : RSI 58 · 4 h : hausse soutenue par les volumes (OBV) · 4 h : prix au-dessus du VWAP"
+     "detail": "Fond : baissière (moyenne 200 semaines 0,124) · 1 j : sous l'EMA 50 · 12 h : EMA 9 > EMA 21, ADX 24 · 12 h : sous le nuage Ichimoku · 4 h : MACD positif · 4 h : RSI 59 · 4 h : hausse soutenue par les volumes (OBV) · 4 h : prix au-dessus du VWAP · 4 h : figure « Doji (indécision) »"
     },
     "derives": {
      "nom": "Dérivés",
@@ -9416,8 +9483,9 @@
    "indicateurs": {
     "tendance_fond": "baissière",
     "adx_12h": 24.5,
-    "rsi_4h": 58.2,
+    "rsi_4h": 58.6,
     "compression_bollinger": false,
+    "chandelier": "Doji (indécision)",
     "atr_4h": 0.000992,
     "atr_12h": 0.001879,
     "atr_1d": 0.002926
@@ -9841,7 +9909,7 @@
      0.04615,
      0.046363,
      0.046051,
-     0.046102
+     0.04618
     ]
    ]
   },
@@ -9850,9 +9918,9 @@
    "marche": "EIGEN-EUR",
    "groupe": "petite",
    "rang_volume": 29,
-   "prix": 0.07672,
-   "variation_24h": 2.32,
-   "volume_eur": 575682,
+   "prix": 0.076984,
+   "variation_24h": 2.68,
+   "volume_eur": 576020,
    "paire_frais": "Bitvavo, paire EUR",
    "frais_ordre_pct": 0.25,
    "tendance_fond": "baissière",
@@ -9867,57 +9935,57 @@
    "point_contraire": null,
    "veto": [],
    "risque": {
-    "entree": 0.07672,
-    "stop": 0.07105221969138288,
-    "objectif": 0.08522167046292568,
-    "gain_pct": 11.08,
-    "stop_pct": 7.39,
-    "cout_pct": 0.663,
-    "seuil_pct": 1.989,
-    "taille_eur": 135.36,
+    "entree": 0.076984,
+    "stop": 0.07131621969138288,
+    "objectif": 0.08548567046292568,
+    "gain_pct": 11.04,
+    "stop_pct": 7.36,
+    "cout_pct": 0.643,
+    "seuil_pct": 1.929,
+    "taille_eur": 135.83,
     "perte_max_eur": 10.0
    },
-   "spread_pct": 0.163,
+   "spread_pct": 0.143,
    "poids_disponible": 75,
    "scenarios": {
     "5min": {
-     "mouvement_pct": 0.711,
-     "cout_pct": 0.663,
-     "bas_pct": -1.374,
-     "haut_pct": 0.048,
-     "central_pct": -0.672,
+     "mouvement_pct": 0.708,
+     "cout_pct": 0.643,
+     "bas_pct": -1.351,
+     "haut_pct": 0.065,
+     "central_pct": -0.652,
      "rentable": false
     },
     "1h": {
-     "mouvement_pct": 2.463,
-     "cout_pct": 0.663,
-     "bas_pct": -3.126,
-     "haut_pct": 1.8,
-     "central_pct": -0.693,
+     "mouvement_pct": 2.454,
+     "cout_pct": 0.643,
+     "bas_pct": -3.097,
+     "haut_pct": 1.811,
+     "central_pct": -0.672,
      "rentable": true
     },
     "4h": {
-     "mouvement_pct": 4.925,
-     "cout_pct": 0.663,
-     "bas_pct": -5.588,
-     "haut_pct": 4.262,
-     "central_pct": -0.722,
+     "mouvement_pct": 4.908,
+     "cout_pct": 0.643,
+     "bas_pct": -5.551,
+     "haut_pct": 4.265,
+     "central_pct": -0.702,
      "rentable": true
     },
     "12h": {
-     "mouvement_pct": 6.641,
-     "cout_pct": 0.663,
-     "bas_pct": -7.304,
-     "haut_pct": 5.978,
-     "central_pct": -0.743,
+     "mouvement_pct": 6.618,
+     "cout_pct": 0.643,
+     "bas_pct": -7.261,
+     "haut_pct": 5.975,
+     "central_pct": -0.722,
      "rentable": true
     },
     "24h": {
-     "mouvement_pct": 9.604,
-     "cout_pct": 0.663,
-     "bas_pct": -10.267,
-     "haut_pct": 8.941,
-     "central_pct": -0.778,
+     "mouvement_pct": 9.571,
+     "cout_pct": 0.643,
+     "bas_pct": -10.214,
+     "haut_pct": 8.928,
+     "central_pct": -0.758,
      "rentable": true
     }
    },
@@ -9974,7 +10042,7 @@
    "indicateurs": {
     "tendance_fond": "baissière",
     "adx_12h": 39.3,
-    "rsi_4h": 59.6,
+    "rsi_4h": 60.5,
     "compression_bollinger": false,
     "atr_4h": 0.003779,
     "atr_12h": 0.005095,
@@ -10399,7 +10467,7 @@
      0.079983,
      0.080427,
      0.076246,
-     0.07672
+     0.077091
     ]
    ]
   },
@@ -10408,9 +10476,9 @@
    "marche": "SOL-EUR",
    "groupe": "grande",
    "rang_volume": 3,
-   "prix": 56.151,
-   "variation_24h": -0.38,
-   "volume_eur": 14126416,
+   "prix": 56.185,
+   "variation_24h": -0.37,
+   "volume_eur": 14146404,
    "paire_frais": "Bitvavo, paire USDC",
    "frais_ordre_pct": 0.05,
    "tendance_fond": "baissière",
@@ -10425,57 +10493,57 @@
    "point_contraire": null,
    "veto": [],
    "risque": {
-    "entree": 56.151,
-    "stop": 54.47495774542988,
-    "objectif": 58.665063381855184,
-    "gain_pct": 4.48,
+    "entree": 56.185,
+    "stop": 54.50895774542988,
+    "objectif": 58.69906338185518,
+    "gain_pct": 4.47,
     "stop_pct": 2.98,
-    "cout_pct": 0.127,
-    "seuil_pct": 0.38,
-    "taille_eur": 335.02,
+    "cout_pct": 0.114,
+    "seuil_pct": 0.343,
+    "taille_eur": 335.22,
     "perte_max_eur": 10.0
    },
-   "spread_pct": 0.027,
+   "spread_pct": 0.014,
    "poids_disponible": 85,
    "scenarios": {
     "5min": {
      "mouvement_pct": 0.287,
-     "cout_pct": 0.127,
-     "bas_pct": -0.414,
-     "haut_pct": 0.16,
-     "central_pct": -0.134,
+     "cout_pct": 0.114,
+     "bas_pct": -0.401,
+     "haut_pct": 0.173,
+     "central_pct": -0.121,
      "rentable": false
     },
     "1h": {
-     "mouvement_pct": 0.995,
-     "cout_pct": 0.127,
-     "bas_pct": -1.122,
-     "haut_pct": 0.868,
-     "central_pct": -0.151,
+     "mouvement_pct": 0.994,
+     "cout_pct": 0.114,
+     "bas_pct": -1.108,
+     "haut_pct": 0.88,
+     "central_pct": -0.138,
      "rentable": true
     },
     "4h": {
-     "mouvement_pct": 1.99,
-     "cout_pct": 0.127,
-     "bas_pct": -2.117,
-     "haut_pct": 1.863,
-     "central_pct": -0.175,
+     "mouvement_pct": 1.989,
+     "cout_pct": 0.114,
+     "bas_pct": -2.103,
+     "haut_pct": 1.875,
+     "central_pct": -0.162,
      "rentable": true
     },
     "12h": {
-     "mouvement_pct": 4.067,
-     "cout_pct": 0.127,
-     "bas_pct": -4.194,
-     "haut_pct": 3.94,
-     "central_pct": -0.225,
+     "mouvement_pct": 4.065,
+     "cout_pct": 0.114,
+     "bas_pct": -4.179,
+     "haut_pct": 3.951,
+     "central_pct": -0.212,
      "rentable": true
     },
     "24h": {
-     "mouvement_pct": 6.5,
-     "cout_pct": 0.127,
-     "bas_pct": -6.627,
-     "haut_pct": 6.373,
-     "central_pct": -0.283,
+     "mouvement_pct": 6.496,
+     "cout_pct": 0.114,
+     "bas_pct": -6.61,
+     "haut_pct": 6.382,
+     "central_pct": -0.27,
      "rentable": true
     }
    },
@@ -10484,13 +10552,13 @@
      "nom": "Technique et tendance",
      "poids": 30,
      "score": -0.33,
-     "detail": "Fond : baissière (moyenne 200 semaines 103,45) · 1 j : sous l'EMA 50 · 12 h : EMA 9 > EMA 21, ADX 27 · 12 h : sous le nuage Ichimoku · 4 h : MACD positif · 4 h : RSI 62 · 4 h : hausse soutenue par les volumes (OBV) · 4 h : prix au-dessus du VWAP"
+     "detail": "Fond : baissière (moyenne 200 semaines 103,45) · 1 j : sous l'EMA 50 · 12 h : EMA 9 > EMA 21, ADX 27 · 12 h : sous le nuage Ichimoku · 4 h : MACD positif · 4 h : RSI 63 · 4 h : hausse soutenue par les volumes (OBV) · 4 h : prix au-dessus du VWAP · 4 h : figure « Doji (indécision) »"
     },
     "derives": {
      "nom": "Dérivés",
      "poids": 15,
      "score": 0,
-     "detail": "Financement +7,1 %/an · open interest 279 M$ (Hyperliquid)"
+     "detail": "Financement +6,6 %/an · open interest 280 M$ (Hyperliquid)"
     },
     "flux": {
      "nom": "Flux (stablecoins)",
@@ -10502,7 +10570,7 @@
      "nom": "On-chain (DeFi)",
      "poids": 10,
      "score": -1,
-     "detail": "TVL Solana -14,6 % sur 30 j, prix -10,5 % : flux net -4,2 %"
+     "detail": "TVL Solana -14,7 % sur 30 j, prix -10,4 % : flux net -4,3 %"
     },
     "sentiment": {
      "nom": "Sentiment",
@@ -10532,8 +10600,9 @@
    "indicateurs": {
     "tendance_fond": "baissière",
     "adx_12h": 26.6,
-    "rsi_4h": 62.5,
+    "rsi_4h": 62.9,
     "compression_bollinger": false,
+    "chandelier": "Doji (indécision)",
     "atr_4h": 1.117362,
     "atr_12h": 2.283864,
     "atr_1d": 3.649705
@@ -10957,7 +11026,7 @@
      56.227,
      56.323,
      56.023,
-     56.151
+     56.198
     ]
    ]
   },
@@ -10966,9 +11035,9 @@
    "marche": "HYPE-EUR",
    "groupe": "grande",
    "rang_volume": 5,
-   "prix": 61.701,
-   "variation_24h": -0.03,
-   "volume_eur": 11190861,
+   "prix": 61.864,
+   "variation_24h": 0.12,
+   "volume_eur": 11212282,
    "paire_frais": "Bitvavo, paire EUR",
    "frais_ordre_pct": 0.25,
    "tendance_fond": "baissière",
@@ -10983,57 +11052,57 @@
    "point_contraire": null,
    "veto": [],
    "risque": {
-    "entree": 61.701,
-    "stop": 59.71344252284641,
-    "objectif": 64.68233621573039,
-    "gain_pct": 4.83,
-    "stop_pct": 3.22,
-    "cout_pct": 0.519,
-    "seuil_pct": 1.558,
-    "taille_eur": 310.44,
+    "entree": 61.864,
+    "stop": 59.8764425228464,
+    "objectif": 64.84533621573038,
+    "gain_pct": 4.82,
+    "stop_pct": 3.21,
+    "cout_pct": 0.521,
+    "seuil_pct": 1.563,
+    "taille_eur": 311.26,
     "perte_max_eur": 10.0
    },
-   "spread_pct": 0.019,
+   "spread_pct": 0.021,
    "poids_disponible": 85,
    "scenarios": {
     "5min": {
-     "mouvement_pct": 0.31,
-     "cout_pct": 0.519,
-     "bas_pct": -0.829,
-     "haut_pct": -0.209,
-     "central_pct": -0.526,
+     "mouvement_pct": 0.309,
+     "cout_pct": 0.521,
+     "bas_pct": -0.83,
+     "haut_pct": -0.212,
+     "central_pct": -0.528,
      "rentable": false
     },
     "1h": {
-     "mouvement_pct": 1.074,
-     "cout_pct": 0.519,
-     "bas_pct": -1.593,
-     "haut_pct": 0.555,
-     "central_pct": -0.545,
+     "mouvement_pct": 1.071,
+     "cout_pct": 0.521,
+     "bas_pct": -1.592,
+     "haut_pct": 0.55,
+     "central_pct": -0.547,
      "rentable": false
     },
     "4h": {
-     "mouvement_pct": 2.148,
-     "cout_pct": 0.519,
-     "bas_pct": -2.667,
-     "haut_pct": 1.629,
-     "central_pct": -0.571,
+     "mouvement_pct": 2.142,
+     "cout_pct": 0.521,
+     "bas_pct": -2.663,
+     "haut_pct": 1.621,
+     "central_pct": -0.572,
      "rentable": true
     },
     "12h": {
-     "mouvement_pct": 4.361,
-     "cout_pct": 0.519,
-     "bas_pct": -4.88,
-     "haut_pct": 3.842,
-     "central_pct": -0.624,
+     "mouvement_pct": 4.349,
+     "cout_pct": 0.521,
+     "bas_pct": -4.87,
+     "haut_pct": 3.828,
+     "central_pct": -0.625,
      "rentable": true
     },
     "24h": {
-     "mouvement_pct": 6.689,
-     "cout_pct": 0.519,
-     "bas_pct": -7.208,
-     "haut_pct": 6.17,
-     "central_pct": -0.68,
+     "mouvement_pct": 6.672,
+     "cout_pct": 0.521,
+     "bas_pct": -7.193,
+     "haut_pct": 6.151,
+     "central_pct": -0.681,
      "rentable": true
     }
    },
@@ -11048,7 +11117,7 @@
      "nom": "Dérivés",
      "poids": 15,
      "score": 0,
-     "detail": "Financement +6,9 %/an · open interest 1 245 M$ (Hyperliquid)"
+     "detail": "Financement +6,9 %/an · open interest 1 246 M$ (Hyperliquid)"
     },
     "flux": {
      "nom": "Flux (stablecoins)",
@@ -11060,7 +11129,7 @@
      "nom": "On-chain (DeFi)",
      "poids": 10,
      "score": -2,
-     "detail": "TVL Hyperliquid L1 -0,4 % sur 30 j, prix +11,2 % : flux net -11,5 %"
+     "detail": "TVL Hyperliquid L1 -0,4 % sur 30 j, prix +11,2 % : flux net -11,6 %"
     },
     "sentiment": {
      "nom": "Sentiment",
@@ -11090,7 +11159,7 @@
    "indicateurs": {
     "tendance_fond": "baissière",
     "adx_12h": 19.1,
-    "rsi_4h": 57.1,
+    "rsi_4h": 57.2,
     "compression_bollinger": false,
     "atr_4h": 1.325038,
     "atr_12h": 2.69063,
@@ -11515,7 +11584,7 @@
      61.605,
      61.979,
      61.376,
-     61.835
+     61.864
     ]
    ]
   },
@@ -11524,9 +11593,9 @@
    "marche": "ADA-EUR",
    "groupe": "grande",
    "rang_volume": 6,
-   "prix": 0.12425,
-   "variation_24h": -0.8,
-   "volume_eur": 6082425,
+   "prix": 0.12414,
+   "variation_24h": -0.85,
+   "volume_eur": 6063568,
    "paire_frais": "Bitvavo, paire USDC",
    "frais_ordre_pct": 0.05,
    "tendance_fond": "baissière",
@@ -11541,56 +11610,56 @@
    "point_contraire": null,
    "veto": [],
    "risque": {
-    "entree": 0.12425,
-    "stop": 0.12066969253648857,
-    "objectif": 0.12962046119526713,
-    "gain_pct": 4.32,
-    "stop_pct": 2.88,
+    "entree": 0.12414,
+    "stop": 0.12055540682220287,
+    "objectif": 0.1295168897666957,
+    "gain_pct": 4.33,
+    "stop_pct": 2.89,
     "cout_pct": 0.116,
     "seuil_pct": 0.348,
-    "taille_eur": 347.04,
+    "taille_eur": 346.32,
     "perte_max_eur": 10.0
    },
    "spread_pct": 0.016,
    "poids_disponible": 85,
    "scenarios": {
     "5min": {
-     "mouvement_pct": 0.277,
+     "mouvement_pct": 0.278,
      "cout_pct": 0.116,
-     "bas_pct": -0.393,
-     "haut_pct": 0.161,
+     "bas_pct": -0.394,
+     "haut_pct": 0.162,
      "central_pct": -0.123,
      "rentable": false
     },
     "1h": {
-     "mouvement_pct": 0.961,
+     "mouvement_pct": 0.963,
      "cout_pct": 0.116,
-     "bas_pct": -1.077,
-     "haut_pct": 0.845,
+     "bas_pct": -1.079,
+     "haut_pct": 0.847,
      "central_pct": -0.139,
      "rentable": true
     },
     "4h": {
-     "mouvement_pct": 1.921,
+     "mouvement_pct": 1.925,
      "cout_pct": 0.116,
-     "bas_pct": -2.037,
-     "haut_pct": 1.805,
+     "bas_pct": -2.041,
+     "haut_pct": 1.809,
      "central_pct": -0.162,
      "rentable": true
     },
     "12h": {
-     "mouvement_pct": 3.818,
+     "mouvement_pct": 3.822,
      "cout_pct": 0.116,
-     "bas_pct": -3.934,
-     "haut_pct": 3.702,
+     "bas_pct": -3.938,
+     "haut_pct": 3.706,
      "central_pct": -0.208,
      "rentable": true
     },
     "24h": {
-     "mouvement_pct": 5.987,
+     "mouvement_pct": 5.993,
      "cout_pct": 0.116,
-     "bas_pct": -6.103,
-     "haut_pct": 5.871,
+     "bas_pct": -6.109,
+     "haut_pct": 5.877,
      "central_pct": -0.26,
      "rentable": true
     }
@@ -11600,13 +11669,13 @@
      "nom": "Technique et tendance",
      "poids": 30,
      "score": -0.42,
-     "detail": "Fond : baissière (moyenne 200 semaines 0,416) · 1 j : sous l'EMA 50 · 12 h : EMA 9 > EMA 21, ADX 28 · 12 h : dans le nuage Ichimoku (neutre) · 4 h : MACD négatif · 4 h : RSI 61 · 4 h : hausse soutenue par les volumes (OBV) · 4 h : prix au-dessus du VWAP · 4 h : figure « Avalement haussier »"
+     "detail": "Fond : baissière (moyenne 200 semaines 0,416) · 1 j : sous l'EMA 50 · 12 h : EMA 9 > EMA 21, ADX 28 · 12 h : dans le nuage Ichimoku (neutre) · 4 h : MACD négatif · 4 h : RSI 60 · 4 h : hausse soutenue par les volumes (OBV) · 4 h : prix au-dessus du VWAP · 4 h : figure « Avalement haussier »"
     },
     "derives": {
      "nom": "Dérivés",
      "poids": 15,
      "score": 1,
-     "detail": "Financement -7,7 %/an · open interest 18 M$ (Hyperliquid)"
+     "detail": "Financement -8,2 %/an · open interest 18 M$ (Hyperliquid)"
     },
     "flux": {
      "nom": "Flux (stablecoins)",
@@ -11618,7 +11687,7 @@
      "nom": "On-chain (DeFi)",
      "poids": 10,
      "score": -2,
-     "detail": "TVL Cardano -17,9 % sur 30 j, prix -4,7 % : flux net -13,2 %"
+     "detail": "TVL Cardano -17,8 % sur 30 j, prix -4,8 % : flux net -12,9 %"
     },
     "sentiment": {
      "nom": "Sentiment",
@@ -11648,10 +11717,10 @@
    "indicateurs": {
     "tendance_fond": "baissière",
     "adx_12h": 28.0,
-    "rsi_4h": 60.6,
+    "rsi_4h": 60.3,
     "compression_bollinger": false,
     "chandelier": "Avalement haussier",
-    "atr_4h": 0.002387,
+    "atr_4h": 0.00239,
     "atr_12h": 0.004744,
     "atr_1d": 0.007439
    },
@@ -12072,9 +12141,9 @@
     [
      1797782400000,
      0.12382,
-     0.12468,
+     0.12472,
      0.12382,
-     0.12425
+     0.12414
     ]
    ]
   },
@@ -12083,9 +12152,9 @@
    "marche": "LINK-EUR",
    "groupe": "petite",
    "rang_volume": 21,
-   "prix": 7.395,
-   "variation_24h": -1.01,
-   "volume_eur": 875347,
+   "prix": 7.4008,
+   "variation_24h": -0.94,
+   "volume_eur": 876695,
    "paire_frais": "Bitvavo, paire EUR",
    "frais_ordre_pct": 0.25,
    "tendance_fond": "baissière",
@@ -12100,57 +12169,57 @@
    "point_contraire": null,
    "veto": [],
    "risque": {
-    "entree": 7.395,
-    "stop": 7.185870496215707,
-    "objectif": 7.708694255676439,
+    "entree": 7.4008,
+    "stop": 7.191670496215708,
+    "objectif": 7.714494255676439,
     "gain_pct": 4.24,
     "stop_pct": 2.83,
-    "cout_pct": 0.543,
-    "seuil_pct": 1.63,
-    "taille_eur": 353.61,
+    "cout_pct": 0.523,
+    "seuil_pct": 1.569,
+    "taille_eur": 353.89,
     "perte_max_eur": 10.0
    },
-   "spread_pct": 0.043,
+   "spread_pct": 0.023,
    "poids_disponible": 75,
    "scenarios": {
     "5min": {
      "mouvement_pct": 0.272,
-     "cout_pct": 0.543,
-     "bas_pct": -0.815,
-     "haut_pct": -0.271,
-     "central_pct": -0.551,
+     "cout_pct": 0.523,
+     "bas_pct": -0.795,
+     "haut_pct": -0.251,
+     "central_pct": -0.531,
      "rentable": false
     },
     "1h": {
-     "mouvement_pct": 0.943,
-     "cout_pct": 0.543,
-     "bas_pct": -1.486,
-     "haut_pct": 0.4,
-     "central_pct": -0.571,
+     "mouvement_pct": 0.942,
+     "cout_pct": 0.523,
+     "bas_pct": -1.465,
+     "haut_pct": 0.419,
+     "central_pct": -0.551,
      "rentable": false
     },
     "4h": {
-     "mouvement_pct": 1.885,
-     "cout_pct": 0.543,
-     "bas_pct": -2.428,
-     "haut_pct": 1.342,
-     "central_pct": -0.6,
+     "mouvement_pct": 1.884,
+     "cout_pct": 0.523,
+     "bas_pct": -2.407,
+     "haut_pct": 1.361,
+     "central_pct": -0.58,
      "rentable": true
     },
     "12h": {
-     "mouvement_pct": 3.646,
-     "cout_pct": 0.543,
-     "bas_pct": -4.189,
-     "haut_pct": 3.103,
-     "central_pct": -0.652,
+     "mouvement_pct": 3.644,
+     "cout_pct": 0.523,
+     "bas_pct": -4.167,
+     "haut_pct": 3.121,
+     "central_pct": -0.632,
      "rentable": true
     },
     "24h": {
-     "mouvement_pct": 5.941,
-     "cout_pct": 0.543,
-     "bas_pct": -6.484,
-     "haut_pct": 5.398,
-     "central_pct": -0.721,
+     "mouvement_pct": 5.937,
+     "cout_pct": 0.523,
+     "bas_pct": -6.46,
+     "haut_pct": 5.414,
+     "central_pct": -0.701,
      "rentable": true
     }
    },
@@ -12159,7 +12228,7 @@
      "nom": "Technique et tendance",
      "poids": 30,
      "score": -0.67,
-     "detail": "Fond : baissière (moyenne 200 semaines 11,67) · 1 j : sous l'EMA 50 · 12 h : EMA 9 > EMA 21, ADX 28 · 12 h : sous le nuage Ichimoku · 4 h : MACD négatif · 4 h : RSI 64 · 4 h : hausse soutenue par les volumes (OBV) · 4 h : prix au-dessus du VWAP"
+     "detail": "Fond : baissière (moyenne 200 semaines 11,67) · 1 j : sous l'EMA 50 · 12 h : EMA 9 > EMA 21, ADX 28 · 12 h : sous le nuage Ichimoku · 4 h : MACD négatif · 4 h : RSI 63 · 4 h : hausse soutenue par les volumes (OBV) · 4 h : prix au-dessus du VWAP"
     },
     "derives": {
      "nom": "Dérivés",
@@ -12207,7 +12276,7 @@
    "indicateurs": {
     "tendance_fond": "baissière",
     "adx_12h": 28.5,
-    "rsi_4h": 63.8,
+    "rsi_4h": 63.1,
     "compression_bollinger": false,
     "atr_4h": 0.13942,
     "atr_12h": 0.269655,
@@ -12632,7 +12701,7 @@
      7.3958,
      7.4239,
      7.385,
-     7.4107
+     7.4008
     ]
    ]
   },
@@ -12641,9 +12710,9 @@
    "marche": "ETH-EUR",
    "groupe": "majeure",
    "rang_volume": 2,
-   "prix": 1445.61,
-   "variation_24h": -1.3,
-   "volume_eur": 16503560,
+   "prix": 1445.66,
+   "variation_24h": -1.27,
+   "volume_eur": 16731667,
    "paire_frais": "Bitvavo, paire USDC",
    "frais_ordre_pct": 0.05,
    "tendance_fond": "baissière",
@@ -12658,57 +12727,57 @@
    "point_contraire": null,
    "veto": [],
    "risque": {
-    "entree": 1445.61,
-    "stop": 1397.1535362607017,
-    "objectif": 1518.2946956089472,
-    "gain_pct": 5.03,
-    "stop_pct": 3.35,
-    "cout_pct": 0.106,
-    "seuil_pct": 0.317,
-    "taille_eur": 298.33,
+    "entree": 1445.66,
+    "stop": 1396.5649648321305,
+    "objectif": 1519.3025527518046,
+    "gain_pct": 5.09,
+    "stop_pct": 3.4,
+    "cout_pct": 0.101,
+    "seuil_pct": 0.302,
+    "taille_eur": 294.46,
     "perte_max_eur": 10.0
    },
-   "spread_pct": 0.006,
+   "spread_pct": 0.001,
    "poids_disponible": 85,
    "scenarios": {
     "5min": {
-     "mouvement_pct": 0.323,
-     "cout_pct": 0.106,
-     "bas_pct": -0.429,
-     "haut_pct": 0.217,
-     "central_pct": -0.118,
+     "mouvement_pct": 0.327,
+     "cout_pct": 0.101,
+     "bas_pct": -0.428,
+     "haut_pct": 0.226,
+     "central_pct": -0.113,
      "rentable": true
     },
     "1h": {
-     "mouvement_pct": 1.117,
-     "cout_pct": 0.106,
-     "bas_pct": -1.223,
-     "haut_pct": 1.011,
-     "central_pct": -0.146,
+     "mouvement_pct": 1.132,
+     "cout_pct": 0.101,
+     "bas_pct": -1.233,
+     "haut_pct": 1.031,
+     "central_pct": -0.142,
      "rentable": true
     },
     "4h": {
-     "mouvement_pct": 2.235,
-     "cout_pct": 0.106,
-     "bas_pct": -2.341,
-     "haut_pct": 2.129,
-     "central_pct": -0.186,
+     "mouvement_pct": 2.264,
+     "cout_pct": 0.101,
+     "bas_pct": -2.365,
+     "haut_pct": 2.163,
+     "central_pct": -0.183,
      "rentable": true
     },
     "12h": {
      "mouvement_pct": 4.113,
-     "cout_pct": 0.106,
-     "bas_pct": -4.219,
-     "haut_pct": 4.007,
-     "central_pct": -0.254,
+     "cout_pct": 0.101,
+     "bas_pct": -4.214,
+     "haut_pct": 4.012,
+     "central_pct": -0.249,
      "rentable": true
     },
     "24h": {
      "mouvement_pct": 6.321,
-     "cout_pct": 0.106,
-     "bas_pct": -6.427,
-     "haut_pct": 6.215,
-     "central_pct": -0.334,
+     "cout_pct": 0.101,
+     "bas_pct": -6.422,
+     "haut_pct": 6.22,
+     "central_pct": -0.329,
      "rentable": true
     }
    },
@@ -12723,7 +12792,7 @@
      "nom": "Dérivés",
      "poids": 15,
      "score": 0,
-     "detail": "Financement +11,0 %/an · open interest 1 143 M$ (Hyperliquid)"
+     "detail": "Financement +11,0 %/an · open interest 1 144 M$ (Hyperliquid)"
     },
     "flux": {
      "nom": "Flux (stablecoins)",
@@ -12735,7 +12804,7 @@
      "nom": "On-chain (DeFi)",
      "poids": 10,
      "score": -1,
-     "detail": "TVL Ethereum -10,3 % sur 30 j, prix -2,2 % : flux net -8,1 %"
+     "detail": "TVL Ethereum -10,1 % sur 30 j, prix -2,2 % : flux net -7,9 %"
     },
     "sentiment": {
      "nom": "Sentiment",
@@ -12765,9 +12834,9 @@
    "indicateurs": {
     "tendance_fond": "baissière",
     "adx_12h": 24.4,
-    "rsi_4h": 59.9,
+    "rsi_4h": 60.1,
     "compression_bollinger": false,
-    "atr_4h": 32.304309,
+    "atr_4h": 32.730023,
     "atr_12h": 59.459881,
     "atr_1d": 91.375346
    },
@@ -13188,9 +13257,9 @@
     [
      1797782400000,
      1436.25,
-     1445.61,
+     1451.57,
      1435.48,
-     1445.61
+     1446.67
     ]
    ]
   },
@@ -13199,9 +13268,9 @@
    "marche": "XRP-EUR",
    "groupe": "grande",
    "rang_volume": 4,
-   "prix": 0.734267,
-   "variation_24h": -1.72,
-   "volume_eur": 11958129,
+   "prix": 0.73381,
+   "variation_24h": -1.82,
+   "volume_eur": 11954069,
    "paire_frais": "Bitvavo, paire USDC",
    "frais_ordre_pct": 0.05,
    "tendance_fond": "baissière",
@@ -13216,57 +13285,57 @@
    "point_contraire": null,
    "veto": [],
    "risque": {
-    "entree": 0.734267,
-    "stop": 0.7148186123741477,
-    "objectif": 0.7634395814387784,
-    "gain_pct": 3.97,
-    "stop_pct": 2.65,
-    "cout_pct": 0.105,
-    "seuil_pct": 0.316,
-    "taille_eur": 377.55,
+    "entree": 0.73381,
+    "stop": 0.7141816123741477,
+    "objectif": 0.7632525814387784,
+    "gain_pct": 4.01,
+    "stop_pct": 2.67,
+    "cout_pct": 0.107,
+    "seuil_pct": 0.32,
+    "taille_eur": 373.85,
     "perte_max_eur": 10.0
    },
-   "spread_pct": 0.005,
+   "spread_pct": 0.007,
    "poids_disponible": 85,
    "scenarios": {
     "5min": {
-     "mouvement_pct": 0.255,
-     "cout_pct": 0.105,
-     "bas_pct": -0.36,
+     "mouvement_pct": 0.257,
+     "cout_pct": 0.107,
+     "bas_pct": -0.364,
      "haut_pct": 0.15,
-     "central_pct": -0.114,
+     "central_pct": -0.116,
      "rentable": false
     },
     "1h": {
-     "mouvement_pct": 0.883,
-     "cout_pct": 0.105,
-     "bas_pct": -0.988,
-     "haut_pct": 0.778,
-     "central_pct": -0.137,
+     "mouvement_pct": 0.892,
+     "cout_pct": 0.107,
+     "bas_pct": -0.999,
+     "haut_pct": 0.785,
+     "central_pct": -0.139,
      "rentable": true
     },
     "4h": {
-     "mouvement_pct": 1.766,
-     "cout_pct": 0.105,
-     "bas_pct": -1.871,
-     "haut_pct": 1.661,
-     "central_pct": -0.169,
+     "mouvement_pct": 1.783,
+     "cout_pct": 0.107,
+     "bas_pct": -1.89,
+     "haut_pct": 1.676,
+     "central_pct": -0.171,
      "rentable": true
     },
     "12h": {
-     "mouvement_pct": 3.508,
-     "cout_pct": 0.105,
-     "bas_pct": -3.613,
+     "mouvement_pct": 3.51,
+     "cout_pct": 0.107,
+     "bas_pct": -3.617,
      "haut_pct": 3.403,
-     "central_pct": -0.231,
+     "central_pct": -0.233,
      "rentable": true
     },
     "24h": {
-     "mouvement_pct": 5.745,
-     "cout_pct": 0.105,
-     "bas_pct": -5.85,
-     "haut_pct": 5.64,
-     "central_pct": -0.312,
+     "mouvement_pct": 5.748,
+     "cout_pct": 0.107,
+     "bas_pct": -5.855,
+     "haut_pct": 5.641,
+     "central_pct": -0.314,
      "rentable": true
     }
    },
@@ -13281,7 +13350,7 @@
      "nom": "Dérivés",
      "poids": 15,
      "score": 0,
-     "detail": "Financement +6,8 %/an · open interest 58 M$ (Hyperliquid)"
+     "detail": "Financement +6,4 %/an · open interest 58 M$ (Hyperliquid)"
     },
     "flux": {
      "nom": "Flux (stablecoins)",
@@ -13323,9 +13392,9 @@
    "indicateurs": {
     "tendance_fond": "baissière",
     "adx_12h": 22.4,
-    "rsi_4h": 55.9,
+    "rsi_4h": 55.6,
     "compression_bollinger": false,
-    "atr_4h": 0.012966,
+    "atr_4h": 0.013086,
     "atr_12h": 0.025758,
     "atr_1d": 0.042182
    },
@@ -13746,9 +13815,9 @@
     [
      1797782400000,
      0.731381,
-     0.73454,
+     0.73622,
      0.730284,
-     0.734288
+     0.73381
     ]
    ]
   },
@@ -13757,9 +13826,9 @@
    "marche": "BTC-EUR",
    "groupe": "majeure",
    "rang_volume": 1,
-   "prix": 43740.0,
-   "variation_24h": -1.07,
-   "volume_eur": 35258913,
+   "prix": 43785.0,
+   "variation_24h": -0.93,
+   "volume_eur": 35543441,
    "paire_frais": "Bitvavo, paire USDC",
    "frais_ordre_pct": 0.05,
    "tendance_fond": "baissière",
@@ -13774,57 +13843,57 @@
    "point_contraire": null,
    "veto": [],
    "risque": {
-    "entree": 43740.0,
-    "stop": 42514.05581706881,
-    "objectif": 45578.91627439679,
-    "gain_pct": 4.2,
-    "stop_pct": 2.8,
+    "entree": 43785.0,
+    "stop": 42541.16295992595,
+    "objectif": 45650.75556011107,
+    "gain_pct": 4.26,
+    "stop_pct": 2.84,
     "cout_pct": 0.102,
     "seuil_pct": 0.307,
-    "taille_eur": 356.79,
+    "taille_eur": 352.02,
     "perte_max_eur": 10.0
    },
    "spread_pct": 0.002,
    "poids_disponible": 75,
    "scenarios": {
     "5min": {
-     "mouvement_pct": 0.27,
+     "mouvement_pct": 0.273,
      "cout_pct": 0.102,
-     "bas_pct": -0.372,
-     "haut_pct": 0.168,
+     "bas_pct": -0.375,
+     "haut_pct": 0.171,
      "central_pct": -0.115,
      "rentable": false
     },
     "1h": {
-     "mouvement_pct": 0.934,
+     "mouvement_pct": 0.947,
      "cout_pct": 0.102,
-     "bas_pct": -1.036,
-     "haut_pct": 0.832,
+     "bas_pct": -1.049,
+     "haut_pct": 0.845,
      "central_pct": -0.147,
      "rentable": true
     },
     "4h": {
-     "mouvement_pct": 1.869,
+     "mouvement_pct": 1.894,
      "cout_pct": 0.102,
-     "bas_pct": -1.971,
-     "haut_pct": 1.767,
-     "central_pct": -0.192,
+     "bas_pct": -1.996,
+     "haut_pct": 1.792,
+     "central_pct": -0.193,
      "rentable": true
     },
     "12h": {
-     "mouvement_pct": 3.883,
+     "mouvement_pct": 3.879,
      "cout_pct": 0.102,
-     "bas_pct": -3.985,
-     "haut_pct": 3.781,
+     "bas_pct": -3.981,
+     "haut_pct": 3.777,
      "central_pct": -0.288,
      "rentable": true
     },
     "24h": {
-     "mouvement_pct": 6.034,
+     "mouvement_pct": 6.028,
      "cout_pct": 0.102,
-     "bas_pct": -6.136,
-     "haut_pct": 5.932,
-     "central_pct": -0.392,
+     "bas_pct": -6.13,
+     "haut_pct": 5.926,
+     "central_pct": -0.391,
      "rentable": true
     }
    },
@@ -13833,13 +13902,13 @@
      "nom": "Technique et tendance",
      "poids": 30,
      "score": -0.92,
-     "detail": "Fond : baissière (moyenne 200 semaines 61 511,97) · 1 j : sous l'EMA 50 · 12 h : EMA 9 < EMA 21, ADX 25 · 12 h : sous le nuage Ichimoku · 4 h : MACD positif · 4 h : RSI 56 · 4 h : hausse soutenue par les volumes (OBV) · 4 h : prix au-dessus du VWAP · 4 h : figure « Avalement haussier » · 4 h : prix sur le retracement de Fibonacci 38,2 %"
+     "detail": "Fond : baissière (moyenne 200 semaines 61 512,49) · 1 j : sous l'EMA 50 · 12 h : EMA 9 < EMA 21, ADX 25 · 12 h : sous le nuage Ichimoku · 4 h : MACD positif · 4 h : RSI 57 · 4 h : hausse soutenue par les volumes (OBV) · 4 h : prix au-dessus du VWAP · 4 h : figure « Avalement haussier » · 4 h : prix sur le retracement de Fibonacci 38,2 %"
     },
     "derives": {
      "nom": "Dérivés",
      "poids": 15,
      "score": 0,
-     "detail": "Financement +11,0 %/an · open interest 2 170 M$ (Hyperliquid)"
+     "detail": "Financement +11,0 %/an · open interest 2 178 M$ (Hyperliquid)"
     },
     "flux": {
      "nom": "Flux (stablecoins)",
@@ -13881,10 +13950,10 @@
    "indicateurs": {
     "tendance_fond": "baissière",
     "adx_12h": 25.3,
-    "rsi_4h": 56.5,
+    "rsi_4h": 57.1,
     "compression_bollinger": false,
     "chandelier": "Avalement haussier",
-    "atr_4h": 817.296122,
+    "atr_4h": 829.224693,
     "atr_12h": 1698.621665,
     "atr_1d": 2639.234112
    },
@@ -14305,20 +14374,20 @@
     [
      1797782400000,
      43465.0,
-     43752.0,
+     43919.0,
      43420.0,
-     43725.0
+     43785.0
     ]
    ]
   },
   {
    "symbole": "ONDO",
    "marche": "ONDO-EUR",
-   "groupe": "petite",
-   "rang_volume": 16,
-   "prix": 0.1892,
-   "variation_24h": -8.97,
-   "volume_eur": 1687336,
+   "groupe": "grande",
+   "rang_volume": 15,
+   "prix": 0.1876,
+   "variation_24h": -9.59,
+   "volume_eur": 1702386,
    "paire_frais": "Bitvavo, paire EUR",
    "frais_ordre_pct": 0.25,
    "tendance_fond": "baissière",
@@ -14328,62 +14397,62 @@
    "raisons": [
     "Score 38/100 : ni assez haut pour acheter (80), ni assez bas pour vendre (30)",
     "Le prix est en dessous de sa moyenne 200 jours (-41 %)",
-    "Les vendeurs à découvert paient cher (financement -226 %/an) : rebond brutal possible"
+    "Les vendeurs à découvert paient cher (financement -219 %/an) : rebond brutal possible"
    ],
    "point_contraire": null,
    "veto": [],
    "risque": {
-    "entree": 0.1892,
-    "stop": 0.18101392718581166,
-    "objectif": 0.20147910922128254,
-    "gain_pct": 6.49,
-    "stop_pct": 4.33,
-    "cout_pct": 0.637,
-    "seuil_pct": 1.912,
-    "taille_eur": 231.12,
+    "entree": 0.1876,
+    "stop": 0.1794096414715259,
+    "objectif": 0.1998855377927111,
+    "gain_pct": 6.55,
+    "stop_pct": 4.37,
+    "cout_pct": 0.585,
+    "seuil_pct": 1.756,
+    "taille_eur": 229.05,
     "perte_max_eur": 10.0
    },
-   "spread_pct": 0.137,
+   "spread_pct": 0.085,
    "poids_disponible": 75,
    "scenarios": {
     "5min": {
-     "mouvement_pct": 0.416,
-     "cout_pct": 0.637,
-     "bas_pct": -1.053,
-     "haut_pct": -0.221,
-     "central_pct": -0.667,
+     "mouvement_pct": 0.42,
+     "cout_pct": 0.585,
+     "bas_pct": -1.005,
+     "haut_pct": -0.165,
+     "central_pct": -0.615,
      "rentable": false
     },
     "1h": {
-     "mouvement_pct": 1.442,
-     "cout_pct": 0.637,
-     "bas_pct": -2.079,
-     "haut_pct": 0.805,
-     "central_pct": -0.741,
+     "mouvement_pct": 1.455,
+     "cout_pct": 0.585,
+     "bas_pct": -2.04,
+     "haut_pct": 0.87,
+     "central_pct": -0.69,
      "rentable": false
     },
     "4h": {
-     "mouvement_pct": 2.884,
-     "cout_pct": 0.637,
-     "bas_pct": -3.521,
-     "haut_pct": 2.247,
-     "central_pct": -0.845,
+     "mouvement_pct": 2.911,
+     "cout_pct": 0.585,
+     "bas_pct": -3.496,
+     "haut_pct": 2.326,
+     "central_pct": -0.795,
      "rentable": true
     },
     "12h": {
-     "mouvement_pct": 5.489,
-     "cout_pct": 0.637,
-     "bas_pct": -6.126,
-     "haut_pct": 4.852,
-     "central_pct": -1.032,
+     "mouvement_pct": 5.537,
+     "cout_pct": 0.585,
+     "bas_pct": -6.122,
+     "haut_pct": 4.952,
+     "central_pct": -0.984,
      "rentable": true
     },
     "24h": {
-     "mouvement_pct": 8.694,
-     "cout_pct": 0.637,
-     "bas_pct": -9.331,
-     "haut_pct": 8.057,
-     "central_pct": -1.263,
+     "mouvement_pct": 8.77,
+     "cout_pct": 0.585,
+     "bas_pct": -9.355,
+     "haut_pct": 8.185,
+     "central_pct": -1.216,
      "rentable": true
     }
    },
@@ -14392,13 +14461,13 @@
      "nom": "Technique et tendance",
      "poids": 30,
      "score": -1.83,
-     "detail": "Fond : baissière (moyenne 200 jours 0,318) · 1 j : sous l'EMA 50 · 12 h : EMA 9 < EMA 21, ADX 29 · 12 h : sous le nuage Ichimoku · 4 h : MACD négatif · 4 h : RSI 37 · 4 h : prix sous du VWAP"
+     "detail": "Fond : baissière (moyenne 200 jours 0,318) · 1 j : sous l'EMA 50 · 12 h : EMA 9 < EMA 21, ADX 29 · 12 h : sous le nuage Ichimoku · 4 h : MACD négatif · 4 h : RSI 35 · 4 h : prix sous du VWAP"
     },
     "derives": {
      "nom": "Dérivés",
      "poids": 15,
      "score": 2,
-     "detail": "Financement -226,4 %/an · open interest 12 M$ (Hyperliquid)"
+     "detail": "Financement -218,5 %/an · open interest 12 M$ (Hyperliquid)"
     },
     "flux": {
      "nom": "Flux (stablecoins)",
@@ -14440,11 +14509,11 @@
    "indicateurs": {
     "tendance_fond": "baissière",
     "adx_12h": 29.5,
-    "rsi_4h": 36.6,
+    "rsi_4h": 35.5,
     "compression_bollinger": false,
-    "atr_4h": 0.005457,
-    "atr_12h": 0.010385,
-    "atr_1d": 0.016449
+    "atr_4h": 0.00546,
+    "atr_12h": 0.010388,
+    "atr_1d": 0.016452
    },
    "bougies_4h": [
     [
@@ -14864,8 +14933,8 @@
      1797782400000,
      0.19117,
      0.1913,
-     0.18764,
-     0.18897
+     0.1876,
+     0.18763
     ]
    ]
   },
@@ -14874,9 +14943,9 @@
    "marche": "XLM-EUR",
    "groupe": "petite",
    "rang_volume": 30,
-   "prix": 0.10989,
+   "prix": 0.10996,
    "variation_24h": -2.1,
-   "volume_eur": 535390,
+   "volume_eur": 536102,
    "paire_frais": "Bitvavo, paire EUR",
    "frais_ordre_pct": 0.25,
    "tendance_fond": "baissière",
@@ -14891,57 +14960,57 @@
    "point_contraire": null,
    "veto": [],
    "risque": {
-    "entree": 0.10989,
-    "stop": 0.10671627521526257,
-    "objectif": 0.11465058717710615,
+    "entree": 0.10996,
+    "stop": 0.10678627521526257,
+    "objectif": 0.11472058717710615,
     "gain_pct": 4.33,
     "stop_pct": 2.89,
-    "cout_pct": 0.527,
-    "seuil_pct": 1.582,
-    "taille_eur": 346.25,
+    "cout_pct": 0.545,
+    "seuil_pct": 1.636,
+    "taille_eur": 346.47,
     "perte_max_eur": 10.0
    },
-   "spread_pct": 0.027,
+   "spread_pct": 0.045,
    "poids_disponible": 85,
    "scenarios": {
     "5min": {
      "mouvement_pct": 0.278,
-     "cout_pct": 0.527,
-     "bas_pct": -0.805,
-     "haut_pct": -0.249,
-     "central_pct": -0.547,
+     "cout_pct": 0.545,
+     "bas_pct": -0.823,
+     "haut_pct": -0.267,
+     "central_pct": -0.565,
      "rentable": false
     },
     "1h": {
-     "mouvement_pct": 0.963,
-     "cout_pct": 0.527,
-     "bas_pct": -1.49,
-     "haut_pct": 0.436,
-     "central_pct": -0.596,
+     "mouvement_pct": 0.962,
+     "cout_pct": 0.545,
+     "bas_pct": -1.507,
+     "haut_pct": 0.417,
+     "central_pct": -0.614,
      "rentable": false
     },
     "4h": {
-     "mouvement_pct": 1.925,
-     "cout_pct": 0.527,
-     "bas_pct": -2.452,
-     "haut_pct": 1.398,
-     "central_pct": -0.666,
+     "mouvement_pct": 1.924,
+     "cout_pct": 0.545,
+     "bas_pct": -2.469,
+     "haut_pct": 1.379,
+     "central_pct": -0.684,
      "rentable": true
     },
     "12h": {
-     "mouvement_pct": 3.807,
-     "cout_pct": 0.527,
-     "bas_pct": -4.334,
-     "haut_pct": 3.28,
-     "central_pct": -0.801,
+     "mouvement_pct": 3.805,
+     "cout_pct": 0.545,
+     "bas_pct": -4.35,
+     "haut_pct": 3.26,
+     "central_pct": -0.819,
      "rentable": true
     },
     "24h": {
-     "mouvement_pct": 5.898,
-     "cout_pct": 0.527,
-     "bas_pct": -6.425,
-     "haut_pct": 5.371,
-     "central_pct": -0.952,
+     "mouvement_pct": 5.895,
+     "cout_pct": 0.545,
+     "bas_pct": -6.44,
+     "haut_pct": 5.35,
+     "central_pct": -0.969,
      "rentable": true
     }
    },
@@ -14950,13 +15019,13 @@
      "nom": "Technique et tendance",
      "poids": 30,
      "score": -1.0,
-     "detail": "Fond : baissière (moyenne 200 semaines 0,172) · 1 j : sous l'EMA 50 · 12 h : pas de tendance nette (ADX 11) · 12 h : dans le nuage Ichimoku (neutre) · 4 h : MACD négatif · 4 h : RSI 46 · 4 h : hausse soutenue par les volumes (OBV) · 4 h : prix sous du VWAP · 4 h : prix sur le retracement de Fibonacci 50 %"
+     "detail": "Fond : baissière (moyenne 200 semaines 0,172) · 1 j : sous l'EMA 50 · 12 h : pas de tendance nette (ADX 11) · 12 h : dans le nuage Ichimoku (neutre) · 4 h : MACD négatif · 4 h : RSI 47 · 4 h : hausse soutenue par les volumes (OBV) · 4 h : prix au-dessus du VWAP · 4 h : prix sur le retracement de Fibonacci 50 %"
     },
     "derives": {
      "nom": "Dérivés",
      "poids": 15,
      "score": 0,
-     "detail": "Financement +1,7 %/an · open interest 3 M$ (Hyperliquid)"
+     "detail": "Financement +1,0 %/an · open interest 3 M$ (Hyperliquid)"
     },
     "flux": {
      "nom": "Flux (stablecoins)",
@@ -14968,7 +15037,7 @@
      "nom": "On-chain (DeFi)",
      "poids": 10,
      "score": 0,
-     "detail": "TVL Stellar -5,3 % sur 30 j, prix -5,4 % : flux net +0,1 %"
+     "detail": "TVL Stellar -5,3 % sur 30 j, prix -5,5 % : flux net +0,1 %"
     },
     "sentiment": {
      "nom": "Sentiment",
@@ -14998,7 +15067,7 @@
    "indicateurs": {
     "tendance_fond": "baissière",
     "adx_12h": 10.6,
-    "rsi_4h": 46.3,
+    "rsi_4h": 46.6,
     "compression_bollinger": false,
     "atr_4h": 0.002116,
     "atr_12h": 0.004184,
@@ -15423,7 +15492,566 @@
      0.10966,
      0.11013,
      0.10957,
-     0.10989
+     0.10996
+    ]
+   ]
+  },
+  {
+   "symbole": "WLFI",
+   "marche": "WLFI-EUR",
+   "groupe": "petite",
+   "rang_volume": 23,
+   "prix": 0.00641,
+   "variation_24h": -5.46,
+   "volume_eur": 722456,
+   "paire_frais": "Bitvavo, paire EUR",
+   "frais_ordre_pct": 0.25,
+   "tendance_fond": "baissière",
+   "score": 32,
+   "verdict": "ATTENDRE",
+   "seuil_achat": 80,
+   "raisons": [
+    "Score 32/100 : ni assez haut pour acheter (80), ni assez bas pour vendre (30)",
+    "Le prix est en dessous de sa moyenne 200 jours (-85 %)",
+    "De l'argent sort de la crypto via les stablecoins (-0,7 % en 7 jours)"
+   ],
+   "point_contraire": null,
+   "veto": [],
+   "risque": {
+    "entree": 0.00641,
+    "stop": 0.006104285197805232,
+    "objectif": 0.00686857220329215,
+    "gain_pct": 7.15,
+    "stop_pct": 4.77,
+    "cout_pct": 0.656,
+    "seuil_pct": 1.968,
+    "taille_eur": 209.67,
+    "perte_max_eur": 10.0
+   },
+   "spread_pct": 0.156,
+   "poids_disponible": 75,
+   "scenarios": {
+    "5min": {
+     "mouvement_pct": 0.459,
+     "cout_pct": 0.656,
+     "bas_pct": -1.115,
+     "haut_pct": -0.197,
+     "central_pct": -0.706,
+     "rentable": false
+    },
+    "1h": {
+     "mouvement_pct": 1.59,
+     "cout_pct": 0.656,
+     "bas_pct": -2.246,
+     "haut_pct": 0.934,
+     "central_pct": -0.828,
+     "rentable": false
+    },
+    "4h": {
+     "mouvement_pct": 3.18,
+     "cout_pct": 0.656,
+     "bas_pct": -3.836,
+     "haut_pct": 2.524,
+     "central_pct": -0.999,
+     "rentable": true
+    },
+    "12h": {
+     "mouvement_pct": 8.552,
+     "cout_pct": 0.656,
+     "bas_pct": -9.208,
+     "haut_pct": 7.896,
+     "central_pct": -1.58,
+     "rentable": true
+    },
+    "24h": {
+     "mouvement_pct": 20.775,
+     "cout_pct": 0.656,
+     "bas_pct": -21.431,
+     "haut_pct": 20.119,
+     "central_pct": -2.9,
+     "rentable": true
+    }
+   },
+   "couches": {
+    "technique": {
+     "nom": "Technique et tendance",
+     "poids": 30,
+     "score": -1.5,
+     "detail": "Fond : baissière (moyenne 200 jours 0,0437) · 1 j : sous l'EMA 50 · 12 h : EMA 9 < EMA 21, ADX 48 · 12 h : sous le nuage Ichimoku · 4 h : MACD négatif · 4 h : RSI 54 · 4 h : hausse soutenue par les volumes (OBV) · 4 h : prix au-dessus du VWAP · 4 h : figure « Doji (indécision) »"
+    },
+    "derives": {
+     "nom": "Dérivés",
+     "poids": 15,
+     "score": 0,
+     "detail": "Financement +11,0 %/an · open interest 6 M$ (Hyperliquid)"
+    },
+    "flux": {
+     "nom": "Flux (stablecoins)",
+     "poids": 15,
+     "score": -1,
+     "detail": "Stablecoins : 279 Md$, -0,74 % sur 7 j, -1,26 % sur 30 j"
+    },
+    "onchain": {
+     "nom": "On-chain (DeFi)",
+     "poids": 10,
+     "score": null,
+     "detail": "pas de réseau DeFi propre à cette crypto"
+    },
+    "sentiment": {
+     "nom": "Sentiment",
+     "poids": 10,
+     "score": 0.5,
+     "detail": "Fear & Greed 13 (Extreme Fear), veille 12"
+    },
+    "macro": {
+     "nom": "Macro",
+     "poids": 10,
+     "score": null,
+     "detail": "clé FRED non configurée"
+    },
+    "actualite": {
+     "nom": "Actualité",
+     "poids": 5,
+     "score": null,
+     "detail": "clé CryptoPanic non configurée"
+    },
+    "calendrier": {
+     "nom": "Calendrier",
+     "poids": 5,
+     "score": 0,
+     "detail": "aucun événement dans les 48 h ni déblocage sous 30 j"
+    }
+   },
+   "indicateurs": {
+    "tendance_fond": "baissière",
+    "adx_12h": 48.2,
+    "rsi_4h": 54.2,
+    "compression_bollinger": false,
+    "chandelier": "Doji (indécision)",
+    "atr_4h": 0.000204,
+    "atr_12h": 0.000548,
+    "atr_1d": 0.001332
+   },
+   "bougies_4h": [
+    [
+     1796932800000,
+     0.00663,
+     0.00666,
+     0.00629,
+     0.00634
+    ],
+    [
+     1796947200000,
+     0.00635,
+     0.00635,
+     0.00598,
+     0.0061
+    ],
+    [
+     1796961600000,
+     0.00609,
+     0.00618,
+     0.00588,
+     0.00593
+    ],
+    [
+     1796976000000,
+     0.00592,
+     0.0063,
+     0.00584,
+     0.00628
+    ],
+    [
+     1796990400000,
+     0.00626,
+     0.00634,
+     0.00607,
+     0.00607
+    ],
+    [
+     1797004800000,
+     0.00608,
+     0.00626,
+     0.00606,
+     0.00616
+    ],
+    [
+     1797019200000,
+     0.00616,
+     0.00627,
+     0.00614,
+     0.00617
+    ],
+    [
+     1797033600000,
+     0.00618,
+     0.00628,
+     0.00603,
+     0.00628
+    ],
+    [
+     1797048000000,
+     0.00628,
+     0.00638,
+     0.00623,
+     0.00623
+    ],
+    [
+     1797062400000,
+     0.00619,
+     0.00625,
+     0.00604,
+     0.00606
+    ],
+    [
+     1797076800000,
+     0.00604,
+     0.00611,
+     0.00603,
+     0.00605
+    ],
+    [
+     1797091200000,
+     0.00605,
+     0.00608,
+     0.00588,
+     0.00598
+    ],
+    [
+     1797105600000,
+     0.00598,
+     0.00599,
+     0.00582,
+     0.00588
+    ],
+    [
+     1797120000000,
+     0.00591,
+     0.00595,
+     0.0058,
+     0.00582
+    ],
+    [
+     1797134400000,
+     0.00581,
+     0.006,
+     0.00581,
+     0.00588
+    ],
+    [
+     1797148800000,
+     0.00586,
+     0.00608,
+     0.00578,
+     0.00598
+    ],
+    [
+     1797163200000,
+     0.00594,
+     0.00619,
+     0.00594,
+     0.006
+    ],
+    [
+     1797177600000,
+     0.00601,
+     0.00601,
+     0.00589,
+     0.00592
+    ],
+    [
+     1797192000000,
+     0.0059,
+     0.00596,
+     0.00586,
+     0.00589
+    ],
+    [
+     1797206400000,
+     0.00589,
+     0.00599,
+     0.00581,
+     0.00597
+    ],
+    [
+     1797220800000,
+     0.00597,
+     0.00615,
+     0.00597,
+     0.00608
+    ],
+    [
+     1797235200000,
+     0.00609,
+     0.00651,
+     0.00599,
+     0.00637
+    ],
+    [
+     1797249600000,
+     0.00634,
+     0.00649,
+     0.0062,
+     0.00636
+    ],
+    [
+     1797264000000,
+     0.00636,
+     0.00636,
+     0.00615,
+     0.0062
+    ],
+    [
+     1797278400000,
+     0.00619,
+     0.0062,
+     0.00586,
+     0.00593
+    ],
+    [
+     1797292800000,
+     0.0059,
+     0.00595,
+     0.00576,
+     0.0058
+    ],
+    [
+     1797307200000,
+     0.00575,
+     0.00575,
+     0.00564,
+     0.00572
+    ],
+    [
+     1797321600000,
+     0.00574,
+     0.00603,
+     0.00573,
+     0.00591
+    ],
+    [
+     1797336000000,
+     0.00591,
+     0.00593,
+     0.00558,
+     0.00572
+    ],
+    [
+     1797350400000,
+     0.00572,
+     0.00588,
+     0.00568,
+     0.00579
+    ],
+    [
+     1797364800000,
+     0.00579,
+     0.00582,
+     0.00568,
+     0.00568
+    ],
+    [
+     1797379200000,
+     0.00568,
+     0.00573,
+     0.0056,
+     0.0057
+    ],
+    [
+     1797393600000,
+     0.00572,
+     0.00583,
+     0.0057,
+     0.00577
+    ],
+    [
+     1797408000000,
+     0.00578,
+     0.00578,
+     0.00563,
+     0.00569
+    ],
+    [
+     1797422400000,
+     0.00568,
+     0.00587,
+     0.00565,
+     0.00573
+    ],
+    [
+     1797436800000,
+     0.00572,
+     0.00586,
+     0.00564,
+     0.00575
+    ],
+    [
+     1797451200000,
+     0.00576,
+     0.00589,
+     0.00574,
+     0.00586
+    ],
+    [
+     1797465600000,
+     0.00586,
+     0.00587,
+     0.00581,
+     0.00582
+    ],
+    [
+     1797480000000,
+     0.00583,
+     0.00595,
+     0.00583,
+     0.00593
+    ],
+    [
+     1797494400000,
+     0.00594,
+     0.00603,
+     0.00591,
+     0.00603
+    ],
+    [
+     1797508800000,
+     0.00605,
+     0.00622,
+     0.00597,
+     0.00617
+    ],
+    [
+     1797523200000,
+     0.0062,
+     0.00621,
+     0.00609,
+     0.0061
+    ],
+    [
+     1797537600000,
+     0.00607,
+     0.00612,
+     0.006,
+     0.00602
+    ],
+    [
+     1797552000000,
+     0.00602,
+     0.00611,
+     0.00597,
+     0.0061
+    ],
+    [
+     1797566400000,
+     0.00608,
+     0.00617,
+     0.00601,
+     0.0061
+    ],
+    [
+     1797580800000,
+     0.00613,
+     0.00638,
+     0.0061,
+     0.00611
+    ],
+    [
+     1797595200000,
+     0.00612,
+     0.00631,
+     0.00609,
+     0.00623
+    ],
+    [
+     1797609600000,
+     0.00622,
+     0.00632,
+     0.00619,
+     0.0063
+    ],
+    [
+     1797624000000,
+     0.0063,
+     0.00633,
+     0.00624,
+     0.00625
+    ],
+    [
+     1797638400000,
+     0.00624,
+     0.00642,
+     0.00624,
+     0.00636
+    ],
+    [
+     1797652800000,
+     0.00636,
+     0.00653,
+     0.00632,
+     0.00649
+    ],
+    [
+     1797667200000,
+     0.00649,
+     0.00676,
+     0.00648,
+     0.00675
+    ],
+    [
+     1797681600000,
+     0.00676,
+     0.00697,
+     0.00658,
+     0.00693
+    ],
+    [
+     1797696000000,
+     0.00694,
+     0.00707,
+     0.00658,
+     0.0066
+    ],
+    [
+     1797710400000,
+     0.00659,
+     0.00669,
+     0.00654,
+     0.00659
+    ],
+    [
+     1797724800000,
+     0.00657,
+     0.00662,
+     0.00641,
+     0.00645
+    ],
+    [
+     1797739200000,
+     0.00641,
+     0.00641,
+     0.00632,
+     0.00638
+    ],
+    [
+     1797753600000,
+     0.00635,
+     0.00659,
+     0.00632,
+     0.0064
+    ],
+    [
+     1797768000000,
+     0.00639,
+     0.00653,
+     0.00635,
+     0.00642
+    ],
+    [
+     1797782400000,
+     0.00641,
+     0.00648,
+     0.0064,
+     0.00641
     ]
    ]
   },
@@ -15432,9 +16060,9 @@
    "marche": "O-EUR",
    "groupe": "petite",
    "rang_volume": 17,
-   "prix": 0.398,
-   "variation_24h": -31.96,
-   "volume_eur": 1369286,
+   "prix": 0.40078,
+   "variation_24h": -29.81,
+   "volume_eur": 1360247,
    "paire_frais": "Bitvavo, paire EUR",
    "frais_ordre_pct": 0.25,
    "tendance_fond": null,
@@ -15449,57 +16077,57 @@
    "point_contraire": null,
    "veto": [],
    "risque": {
-    "entree": 0.398,
-    "stop": 0.257845397377488,
-    "objectif": 0.608231903933768,
-    "gain_pct": 52.82,
-    "stop_pct": 35.21,
-    "cout_pct": 0.606,
-    "seuil_pct": 1.817,
-    "taille_eur": 28.4,
+    "entree": 0.40078,
+    "stop": 0.260625397377488,
+    "objectif": 0.611011903933768,
+    "gain_pct": 52.46,
+    "stop_pct": 34.97,
+    "cout_pct": 0.672,
+    "seuil_pct": 2.016,
+    "taille_eur": 28.6,
     "perte_max_eur": 10.0
    },
-   "spread_pct": 0.106,
+   "spread_pct": 0.172,
    "poids_disponible": 60,
    "scenarios": {
     "5min": {
-     "mouvement_pct": 3.389,
-     "cout_pct": 0.606,
-     "bas_pct": -3.995,
-     "haut_pct": 2.783,
-     "central_pct": -0.992,
+     "mouvement_pct": 3.365,
+     "cout_pct": 0.672,
+     "bas_pct": -4.037,
+     "haut_pct": 2.693,
+     "central_pct": -1.056,
      "rentable": true
     },
     "1h": {
-     "mouvement_pct": 11.738,
-     "cout_pct": 0.606,
-     "bas_pct": -12.344,
-     "haut_pct": 11.132,
-     "central_pct": -1.944,
+     "mouvement_pct": 11.657,
+     "cout_pct": 0.672,
+     "bas_pct": -12.329,
+     "haut_pct": 10.985,
+     "central_pct": -2.001,
      "rentable": true
     },
     "4h": {
-     "mouvement_pct": 23.476,
-     "cout_pct": 0.606,
-     "bas_pct": -24.082,
-     "haut_pct": 22.87,
-     "central_pct": -3.282,
+     "mouvement_pct": 23.314,
+     "cout_pct": 0.672,
+     "bas_pct": -23.986,
+     "haut_pct": 22.642,
+     "central_pct": -3.33,
      "rentable": true
     },
     "12h": {
-     "mouvement_pct": 43.533,
-     "cout_pct": 0.606,
-     "bas_pct": -44.139,
-     "haut_pct": 42.927,
-     "central_pct": -5.569,
+     "mouvement_pct": 43.231,
+     "cout_pct": 0.672,
+     "bas_pct": -43.903,
+     "haut_pct": 42.559,
+     "central_pct": -5.6,
      "rentable": true
     },
     "24h": {
-     "mouvement_pct": 52.351,
-     "cout_pct": 0.606,
-     "bas_pct": -52.957,
-     "haut_pct": 51.745,
-     "central_pct": -6.574,
+     "mouvement_pct": 51.988,
+     "cout_pct": 0.672,
+     "bas_pct": -52.66,
+     "haut_pct": 51.316,
+     "central_pct": -6.599,
      "rentable": true
     }
    },
@@ -15555,7 +16183,7 @@
    },
    "indicateurs": {
     "adx_12h": 30.9,
-    "rsi_4h": 29.8,
+    "rsi_4h": 30.0,
     "compression_bollinger": false,
     "atr_4h": 0.093436,
     "atr_12h": 0.173259,
@@ -15980,568 +16608,7 @@
      0.4196,
      0.43869,
      0.395,
-     0.395
-    ]
-   ]
-  },
-  {
-   "symbole": "WLFI",
-   "marche": "WLFI-EUR",
-   "groupe": "petite",
-   "rang_volume": 23,
-   "prix": 0.00643,
-   "variation_24h": -5.58,
-   "volume_eur": 723849,
-   "paire_frais": "Bitvavo, paire EUR",
-   "frais_ordre_pct": 0.25,
-   "tendance_fond": "baissière",
-   "score": 31,
-   "verdict": "ATTENDRE",
-   "seuil_achat": 80,
-   "raisons": [
-    "Veto : écart acheteur-vendeur trop large (0,31 %)",
-    "Le prix est en dessous de sa moyenne 200 jours (-85 %)",
-    "De l'argent sort de la crypto via les stablecoins (-0,7 % en 7 jours)"
-   ],
-   "point_contraire": null,
-   "veto": [
-    "écart acheteur-vendeur trop large (0,31 %)"
-   ],
-   "risque": {
-    "entree": 0.00643,
-    "stop": 0.006124285197805232,
-    "objectif": 0.00688857220329215,
-    "gain_pct": 7.13,
-    "stop_pct": 4.75,
-    "cout_pct": 0.811,
-    "seuil_pct": 2.433,
-    "taille_eur": 210.33,
-    "perte_max_eur": 10.0
-   },
-   "spread_pct": 0.311,
-   "poids_disponible": 75,
-   "scenarios": {
-    "5min": {
-     "mouvement_pct": 0.458,
-     "cout_pct": 0.811,
-     "bas_pct": -1.269,
-     "haut_pct": -0.353,
-     "central_pct": -0.863,
-     "rentable": false
-    },
-    "1h": {
-     "mouvement_pct": 1.585,
-     "cout_pct": 0.811,
-     "bas_pct": -2.396,
-     "haut_pct": 0.774,
-     "central_pct": -0.992,
-     "rentable": false
-    },
-    "4h": {
-     "mouvement_pct": 3.17,
-     "cout_pct": 0.811,
-     "bas_pct": -3.981,
-     "haut_pct": 2.359,
-     "central_pct": -1.172,
-     "rentable": true
-    },
-    "12h": {
-     "mouvement_pct": 8.525,
-     "cout_pct": 0.811,
-     "bas_pct": -9.336,
-     "haut_pct": 7.714,
-     "central_pct": -1.783,
-     "rentable": true
-    },
-    "24h": {
-     "mouvement_pct": 20.71,
-     "cout_pct": 0.811,
-     "bas_pct": -21.521,
-     "haut_pct": 19.899,
-     "central_pct": -3.172,
-     "rentable": true
-    }
-   },
-   "couches": {
-    "technique": {
-     "nom": "Technique et tendance",
-     "poids": 30,
-     "score": -1.58,
-     "detail": "Fond : baissière (moyenne 200 jours 0,0437) · 1 j : sous l'EMA 50 · 12 h : EMA 9 < EMA 21, ADX 48 · 12 h : sous le nuage Ichimoku · 4 h : MACD négatif · 4 h : RSI 55 · 4 h : hausse soutenue par les volumes (OBV) · 4 h : prix au-dessus du VWAP · 4 h : figure « Étoile filante »"
-    },
-    "derives": {
-     "nom": "Dérivés",
-     "poids": 15,
-     "score": 0,
-     "detail": "Financement +11,0 %/an · open interest 6 M$ (Hyperliquid)"
-    },
-    "flux": {
-     "nom": "Flux (stablecoins)",
-     "poids": 15,
-     "score": -1,
-     "detail": "Stablecoins : 279 Md$, -0,74 % sur 7 j, -1,26 % sur 30 j"
-    },
-    "onchain": {
-     "nom": "On-chain (DeFi)",
-     "poids": 10,
-     "score": null,
-     "detail": "pas de réseau DeFi propre à cette crypto"
-    },
-    "sentiment": {
-     "nom": "Sentiment",
-     "poids": 10,
-     "score": 0.5,
-     "detail": "Fear & Greed 13 (Extreme Fear), veille 12"
-    },
-    "macro": {
-     "nom": "Macro",
-     "poids": 10,
-     "score": null,
-     "detail": "clé FRED non configurée"
-    },
-    "actualite": {
-     "nom": "Actualité",
-     "poids": 5,
-     "score": null,
-     "detail": "clé CryptoPanic non configurée"
-    },
-    "calendrier": {
-     "nom": "Calendrier",
-     "poids": 5,
-     "score": 0,
-     "detail": "aucun événement dans les 48 h ni déblocage sous 30 j"
-    }
-   },
-   "indicateurs": {
-    "tendance_fond": "baissière",
-    "adx_12h": 48.2,
-    "rsi_4h": 54.9,
-    "compression_bollinger": false,
-    "chandelier": "Étoile filante",
-    "atr_4h": 0.000204,
-    "atr_12h": 0.000548,
-    "atr_1d": 0.001332
-   },
-   "bougies_4h": [
-    [
-     1796932800000,
-     0.00663,
-     0.00666,
-     0.00629,
-     0.00634
-    ],
-    [
-     1796947200000,
-     0.00635,
-     0.00635,
-     0.00598,
-     0.0061
-    ],
-    [
-     1796961600000,
-     0.00609,
-     0.00618,
-     0.00588,
-     0.00593
-    ],
-    [
-     1796976000000,
-     0.00592,
-     0.0063,
-     0.00584,
-     0.00628
-    ],
-    [
-     1796990400000,
-     0.00626,
-     0.00634,
-     0.00607,
-     0.00607
-    ],
-    [
-     1797004800000,
-     0.00608,
-     0.00626,
-     0.00606,
-     0.00616
-    ],
-    [
-     1797019200000,
-     0.00616,
-     0.00627,
-     0.00614,
-     0.00617
-    ],
-    [
-     1797033600000,
-     0.00618,
-     0.00628,
-     0.00603,
-     0.00628
-    ],
-    [
-     1797048000000,
-     0.00628,
-     0.00638,
-     0.00623,
-     0.00623
-    ],
-    [
-     1797062400000,
-     0.00619,
-     0.00625,
-     0.00604,
-     0.00606
-    ],
-    [
-     1797076800000,
-     0.00604,
-     0.00611,
-     0.00603,
-     0.00605
-    ],
-    [
-     1797091200000,
-     0.00605,
-     0.00608,
-     0.00588,
-     0.00598
-    ],
-    [
-     1797105600000,
-     0.00598,
-     0.00599,
-     0.00582,
-     0.00588
-    ],
-    [
-     1797120000000,
-     0.00591,
-     0.00595,
-     0.0058,
-     0.00582
-    ],
-    [
-     1797134400000,
-     0.00581,
-     0.006,
-     0.00581,
-     0.00588
-    ],
-    [
-     1797148800000,
-     0.00586,
-     0.00608,
-     0.00578,
-     0.00598
-    ],
-    [
-     1797163200000,
-     0.00594,
-     0.00619,
-     0.00594,
-     0.006
-    ],
-    [
-     1797177600000,
-     0.00601,
-     0.00601,
-     0.00589,
-     0.00592
-    ],
-    [
-     1797192000000,
-     0.0059,
-     0.00596,
-     0.00586,
-     0.00589
-    ],
-    [
-     1797206400000,
-     0.00589,
-     0.00599,
-     0.00581,
-     0.00597
-    ],
-    [
-     1797220800000,
-     0.00597,
-     0.00615,
-     0.00597,
-     0.00608
-    ],
-    [
-     1797235200000,
-     0.00609,
-     0.00651,
-     0.00599,
-     0.00637
-    ],
-    [
-     1797249600000,
-     0.00634,
-     0.00649,
-     0.0062,
-     0.00636
-    ],
-    [
-     1797264000000,
-     0.00636,
-     0.00636,
-     0.00615,
-     0.0062
-    ],
-    [
-     1797278400000,
-     0.00619,
-     0.0062,
-     0.00586,
-     0.00593
-    ],
-    [
-     1797292800000,
-     0.0059,
-     0.00595,
-     0.00576,
-     0.0058
-    ],
-    [
-     1797307200000,
-     0.00575,
-     0.00575,
-     0.00564,
-     0.00572
-    ],
-    [
-     1797321600000,
-     0.00574,
-     0.00603,
-     0.00573,
-     0.00591
-    ],
-    [
-     1797336000000,
-     0.00591,
-     0.00593,
-     0.00558,
-     0.00572
-    ],
-    [
-     1797350400000,
-     0.00572,
-     0.00588,
-     0.00568,
-     0.00579
-    ],
-    [
-     1797364800000,
-     0.00579,
-     0.00582,
-     0.00568,
-     0.00568
-    ],
-    [
-     1797379200000,
-     0.00568,
-     0.00573,
-     0.0056,
-     0.0057
-    ],
-    [
-     1797393600000,
-     0.00572,
-     0.00583,
-     0.0057,
-     0.00577
-    ],
-    [
-     1797408000000,
-     0.00578,
-     0.00578,
-     0.00563,
-     0.00569
-    ],
-    [
-     1797422400000,
-     0.00568,
-     0.00587,
-     0.00565,
-     0.00573
-    ],
-    [
-     1797436800000,
-     0.00572,
-     0.00586,
-     0.00564,
-     0.00575
-    ],
-    [
-     1797451200000,
-     0.00576,
-     0.00589,
-     0.00574,
-     0.00586
-    ],
-    [
-     1797465600000,
-     0.00586,
-     0.00587,
-     0.00581,
-     0.00582
-    ],
-    [
-     1797480000000,
-     0.00583,
-     0.00595,
-     0.00583,
-     0.00593
-    ],
-    [
-     1797494400000,
-     0.00594,
-     0.00603,
-     0.00591,
-     0.00603
-    ],
-    [
-     1797508800000,
-     0.00605,
-     0.00622,
-     0.00597,
-     0.00617
-    ],
-    [
-     1797523200000,
-     0.0062,
-     0.00621,
-     0.00609,
-     0.0061
-    ],
-    [
-     1797537600000,
-     0.00607,
-     0.00612,
-     0.006,
-     0.00602
-    ],
-    [
-     1797552000000,
-     0.00602,
-     0.00611,
-     0.00597,
-     0.0061
-    ],
-    [
-     1797566400000,
-     0.00608,
-     0.00617,
-     0.00601,
-     0.0061
-    ],
-    [
-     1797580800000,
-     0.00613,
-     0.00638,
-     0.0061,
-     0.00611
-    ],
-    [
-     1797595200000,
-     0.00612,
-     0.00631,
-     0.00609,
-     0.00623
-    ],
-    [
-     1797609600000,
-     0.00622,
-     0.00632,
-     0.00619,
-     0.0063
-    ],
-    [
-     1797624000000,
-     0.0063,
-     0.00633,
-     0.00624,
-     0.00625
-    ],
-    [
-     1797638400000,
-     0.00624,
-     0.00642,
-     0.00624,
-     0.00636
-    ],
-    [
-     1797652800000,
-     0.00636,
-     0.00653,
-     0.00632,
-     0.00649
-    ],
-    [
-     1797667200000,
-     0.00649,
-     0.00676,
-     0.00648,
-     0.00675
-    ],
-    [
-     1797681600000,
-     0.00676,
-     0.00697,
-     0.00658,
-     0.00693
-    ],
-    [
-     1797696000000,
-     0.00694,
-     0.00707,
-     0.00658,
-     0.0066
-    ],
-    [
-     1797710400000,
-     0.00659,
-     0.00669,
-     0.00654,
-     0.00659
-    ],
-    [
-     1797724800000,
-     0.00657,
-     0.00662,
-     0.00641,
-     0.00645
-    ],
-    [
-     1797739200000,
-     0.00641,
-     0.00641,
-     0.00632,
-     0.00638
-    ],
-    [
-     1797753600000,
-     0.00635,
-     0.00659,
-     0.00632,
-     0.0064
-    ],
-    [
-     1797768000000,
-     0.00639,
-     0.00653,
-     0.00635,
-     0.00642
-    ],
-    [
-     1797782400000,
-     0.00641,
-     0.00648,
-     0.0064,
-     0.00643
+     0.4008
     ]
    ]
   },
@@ -16550,9 +16617,9 @@
    "marche": "MMT-EUR",
    "groupe": "petite",
    "rang_volume": 28,
-   "prix": 0.124823,
-   "variation_24h": -27.9,
-   "volume_eur": 619418,
+   "prix": 0.12459,
+   "variation_24h": -27.86,
+   "volume_eur": 615502,
    "paire_frais": "Bitvavo, paire EUR",
    "frais_ordre_pct": 0.25,
    "tendance_fond": "baissière",
@@ -16560,66 +16627,66 @@
    "verdict": "ATTENDRE",
    "seuil_achat": 80,
    "raisons": [
-    "Veto : écart acheteur-vendeur trop large (0,34 %)",
-    "Le prix est en dessous de sa moyenne 200 jours (-10 %)",
+    "Veto : écart acheteur-vendeur trop large (0,61 %)",
+    "Le prix est en dessous de sa moyenne 200 jours (-9 %)",
     "De l'argent sort de la crypto via les stablecoins (-0,7 % en 7 jours)"
    ],
    "point_contraire": null,
    "veto": [
-    "écart acheteur-vendeur trop large (0,34 %)"
+    "écart acheteur-vendeur trop large (0,61 %)"
    ],
    "risque": {
-    "entree": 0.124823,
-    "stop": 0.10305129384340986,
-    "objectif": 0.15748055923488521,
-    "gain_pct": 26.16,
-    "stop_pct": 17.44,
-    "cout_pct": 0.837,
-    "seuil_pct": 2.512,
-    "taille_eur": 57.33,
+    "entree": 0.12459,
+    "stop": 0.10278304384340986,
+    "objectif": 0.1573004342348852,
+    "gain_pct": 26.25,
+    "stop_pct": 17.5,
+    "cout_pct": 1.112,
+    "seuil_pct": 3.337,
+    "taille_eur": 57.13,
     "perte_max_eur": 10.0
    },
-   "spread_pct": 0.337,
+   "spread_pct": 0.612,
    "poids_disponible": 60,
    "scenarios": {
     "5min": {
-     "mouvement_pct": 1.678,
-     "cout_pct": 0.837,
-     "bas_pct": -2.515,
-     "haut_pct": 0.841,
-     "central_pct": -1.028,
+     "mouvement_pct": 1.684,
+     "cout_pct": 1.112,
+     "bas_pct": -2.796,
+     "haut_pct": 0.572,
+     "central_pct": -1.304,
      "rentable": false
     },
     "1h": {
-     "mouvement_pct": 5.814,
-     "cout_pct": 0.837,
-     "bas_pct": -6.651,
-     "haut_pct": 4.977,
-     "central_pct": -1.5,
+     "mouvement_pct": 5.834,
+     "cout_pct": 1.112,
+     "bas_pct": -6.946,
+     "haut_pct": 4.722,
+     "central_pct": -1.777,
      "rentable": true
     },
     "4h": {
-     "mouvement_pct": 11.628,
-     "cout_pct": 0.837,
-     "bas_pct": -12.465,
-     "haut_pct": 10.791,
-     "central_pct": -2.163,
+     "mouvement_pct": 11.669,
+     "cout_pct": 1.112,
+     "bas_pct": -12.781,
+     "haut_pct": 10.557,
+     "central_pct": -2.442,
      "rentable": true
     },
     "12h": {
-     "mouvement_pct": 15.539,
-     "cout_pct": 0.837,
-     "bas_pct": -16.376,
-     "haut_pct": 14.702,
-     "central_pct": -2.608,
+     "mouvement_pct": 15.568,
+     "cout_pct": 1.112,
+     "bas_pct": -16.68,
+     "haut_pct": 14.456,
+     "central_pct": -2.887,
      "rentable": true
     },
     "24h": {
-     "mouvement_pct": 21.964,
-     "cout_pct": 0.837,
-     "bas_pct": -22.801,
-     "haut_pct": 21.127,
-     "central_pct": -3.341,
+     "mouvement_pct": 22.005,
+     "cout_pct": 1.112,
+     "bas_pct": -23.117,
+     "haut_pct": 20.893,
+     "central_pct": -3.621,
      "rentable": true
     }
    },
@@ -16628,7 +16695,7 @@
      "nom": "Technique et tendance",
      "poids": 30,
      "score": -1.17,
-     "detail": "Fond : baissière (moyenne 200 jours 0,139) · 1 j : sous l'EMA 50 · 12 h : EMA 9 > EMA 21, ADX 37 · 12 h : sous le nuage Ichimoku · 4 h : MACD négatif · 4 h : RSI 44 · 4 h : prix sous du VWAP"
+     "detail": "Fond : baissière (moyenne 200 jours 0,139) · 1 j : sous l'EMA 50 · 12 h : EMA 9 > EMA 21, ADX 37 · 12 h : sous le nuage Ichimoku · 4 h : MACD négatif · 4 h : RSI 45 · 4 h : prix sous du VWAP"
     },
     "derives": {
      "nom": "Dérivés",
@@ -16676,9 +16743,9 @@
    "indicateurs": {
     "tendance_fond": "baissière",
     "adx_12h": 36.9,
-    "rsi_4h": 44.4,
+    "rsi_4h": 44.7,
     "compression_bollinger": false,
-    "atr_4h": 0.014514,
+    "atr_4h": 0.014538,
     "atr_12h": 0.019396,
     "atr_1d": 0.027417
    },
@@ -17100,8 +17167,8 @@
      1797782400000,
      0.128427,
      0.128487,
-     0.124487,
-     0.124824
+     0.124158,
+     0.125504
     ]
    ]
   }
