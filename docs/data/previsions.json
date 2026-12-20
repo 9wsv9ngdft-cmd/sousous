@@ -1,0 +1,112 @@
+{
+ "en_cours": [
+  {
+   "id": "1h-202612201651",
+   "horizon": "1h",
+   "debut": "2026-12-20T16:51:45+00:00",
+   "echeance": "2026-12-20T17:51:45+00:00",
+   "mise_eur": 10.0,
+   "symbole": "PEPE",
+   "conseille": false,
+   "prix_entree": 3.8096e-06,
+   "score": 65,
+   "central_pct": -0.017,
+   "bas_pct": -1.562,
+   "haut_pct": 1.272,
+   "cout_pct": 0.145,
+   "prevu_eur": -0.002
+  },
+  {
+   "id": "4h-202612201651",
+   "horizon": "4h",
+   "debut": "2026-12-20T16:51:45+00:00",
+   "echeance": "2026-12-20T20:51:45+00:00",
+   "mise_eur": 10.0,
+   "symbole": "PEPE",
+   "conseille": true,
+   "prix_entree": 3.8096e-06,
+   "score": 65,
+   "central_pct": 0.11,
+   "bas_pct": -2.979,
+   "haut_pct": 2.689,
+   "cout_pct": 0.145,
+   "prevu_eur": 0.011
+  },
+  {
+   "id": "12h-202612201651",
+   "horizon": "12h",
+   "debut": "2026-12-20T16:51:45+00:00",
+   "echeance": "2026-12-21T04:51:45+00:00",
+   "mise_eur": 10.0,
+   "symbole": "PEPE",
+   "conseille": true,
+   "prix_entree": 3.8096e-06,
+   "score": 65,
+   "central_pct": 0.278,
+   "bas_pct": -4.843,
+   "haut_pct": 4.553,
+   "cout_pct": 0.145,
+   "prevu_eur": 0.028
+  },
+  {
+   "id": "24h-202612201651",
+   "horizon": "24h",
+   "debut": "2026-12-20T16:51:45+00:00",
+   "echeance": "2026-12-21T16:51:45+00:00",
+   "mise_eur": 10.0,
+   "symbole": "PEPE",
+   "conseille": true,
+   "prix_entree": 3.8096e-06,
+   "score": 65,
+   "central_pct": 0.502,
+   "bas_pct": -7.337,
+   "haut_pct": 7.047,
+   "cout_pct": 0.145,
+   "prevu_eur": 0.05
+  }
+ ],
+ "terminees": [],
+ "bilan": {
+  "1h": {
+   "tests": 0,
+   "bon_sens_pct": null,
+   "fourchette_pct": null,
+   "gain_eur": 0,
+   "prevu_eur": 0,
+   "rien": 0,
+   "rien_raison_pct": null,
+   "rien_gain_evite_eur": 0
+  },
+  "4h": {
+   "tests": 0,
+   "bon_sens_pct": null,
+   "fourchette_pct": null,
+   "gain_eur": 0,
+   "prevu_eur": 0,
+   "rien": 0,
+   "rien_raison_pct": null,
+   "rien_gain_evite_eur": 0
+  },
+  "12h": {
+   "tests": 0,
+   "bon_sens_pct": null,
+   "fourchette_pct": null,
+   "gain_eur": 0,
+   "prevu_eur": 0,
+   "rien": 0,
+   "rien_raison_pct": null,
+   "rien_gain_evite_eur": 0
+  },
+  "24h": {
+   "tests": 0,
+   "bon_sens_pct": null,
+   "fourchette_pct": null,
+   "gain_eur": 0,
+   "prevu_eur": 0,
+   "rien": 0,
+   "rien_raison_pct": null,
+   "rien_gain_evite_eur": 0
+  }
+ },
+ "maj": "2026-12-20T16:51:45+00:00"
+}
