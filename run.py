@@ -20,7 +20,7 @@ import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from pulse import __version__, calendrier, engine, previsions, sources
+from pulse import __version__, bourse, calendrier, engine, previsions, sources
 from pulse.http import ErreurSource
 
 RACINE = Path(__file__).resolve().parent
@@ -103,7 +103,7 @@ def analyser(cfg, src, univers, marche, maintenant, params, demo_bougies=None):
         d["scenarios"] = engine.scenarios(a["prix"], d["score"], infos, a["frais_ordre_pct"], d["spread_pct"])
         b4 = bougies["4h"][-60:]
         resultats.append({
-            "symbole": a["symbole"], "marche": a["marche"], "groupe": a["groupe"], "rang_volume": a["rang_volume"],
+            "symbole": a["symbole"], "nom": a.get("nom", ""), "marche": a["marche"], "groupe": a["groupe"], "rang_volume": a["rang_volume"],
             "prix": a["prix"], "variation_24h": round(a["variation_24h"], 2) if a.get("variation_24h") is not None else None,
             "volume_eur": round(a["volume_eur"]), "paire_frais": a["paire_frais"], "frais_ordre_pct": a["frais_ordre_pct"],
             "tendance_fond": fond, **d,
@@ -127,9 +127,13 @@ def donnees_marche(cfg, univers, erreurs):
         "macro": essayer("Macro FRED", sources.macro_fred, cfg["cles"]["fred"], erreurs=erreurs) if cfg["cles"]["fred"] else None,
         "actualites": None, "tvl": {},
     }
+    rss = essayer("Actualités (flux RSS)", sources.actualites_rss, univers, sources.FLUX_CRYPTO, erreurs=erreurs)
+    if rss:
+        marche["actualites"], marche["nb_titres"] = rss
     if cfg["cles"]["cryptopanic"]:
-        marche["actualites"] = essayer("Actualités CryptoPanic", sources.actualites_cryptopanic,
-                                       cfg["cles"]["cryptopanic"], [a["symbole"] for a in univers], erreurs=erreurs)
+        cp = essayer("Actualités CryptoPanic", sources.actualites_cryptopanic,
+                     cfg["cles"]["cryptopanic"], [a["symbole"] for a in univers], erreurs=erreurs)
+        marche["actualites"] = sources.fusionner_actualites(marche["actualites"], cp)
     for a in univers:
         chaine = sources.CHAINES.get(a["symbole"])
         if chaine:
@@ -208,6 +212,29 @@ def journal_demo(propositions, maintenant):
     return previsions.mettre_a_jour(j, propositions, {}, maintenant)
 
 
+def bourse_a_rafraichir(chemin, maintenant):
+    try:
+        d = json.loads(chemin.read_text(encoding="utf-8"))
+        if d.get("demo"):
+            return True
+        return (maintenant - datetime.fromisoformat(d["genere_le"])) > timedelta(minutes=55)
+    except (OSError, json.JSONDecodeError, KeyError, ValueError):
+        return True
+
+
+def simuler_yahoo():
+    """Mode démo : remplace Yahoo Finance par des séries simulées."""
+    graines = {}
+
+    def fausses_bougies(ticker, intervalle="1d", periode="5y"):
+        g = graines.setdefault(ticker, len(graines) + 30)
+        b = bougies_simulees(100 + g * 7, g, (g % 5 - 2) * 0.4)
+        return (b["1d"][-1200:] if intervalle == "1d" else b["1w"]), {"currency": "EUR" if "." in ticker else "USD"}
+
+    sources.yahoo_bougies = fausses_bougies
+    sources.yahoo_actualites = lambda t: {"titres": [], "positif": 0, "negatif": 0, "grave": None}
+
+
 # --------------------------------------------------------------------------- Programme principal
 def main():
     ap = argparse.ArgumentParser(description="Pulse 2027, scan crypto")
@@ -216,6 +243,7 @@ def main():
     ap.add_argument("--horizon", choices=("4h", "12h"))
     ap.add_argument("--sortie", default=str(RACINE / "docs" / "data" / "signals.json"))
     ap.add_argument("--sans-telegram", action="store_true")
+    ap.add_argument("--bourse", action="store_true", help="forcer l'analyse bourse")
     args = ap.parse_args()
 
     cfg = charger_config()
@@ -257,6 +285,33 @@ def main():
         journal = journal_demo(propositions, maintenant)
     else:
         journal = previsions.mettre_a_jour(previsions.charger(chemin_journal), propositions, prix_actuels, maintenant)
+    # ---- Bourse (actions, ETF) : une fois par heure suffit, la Bourse bouge moins et ferme la nuit
+    chemin_bourse = Path(args.sortie).with_name("bourse.json")
+    if cfg.get("bourse", {}).get("actif") and (args.demo or args.bourse or bourse_a_rafraichir(chemin_bourse, maintenant)):
+        log("\nBourse…")
+        err_b = []
+        if args.demo:
+            simuler_yahoo()
+        try:
+            res_b, vix = bourse.analyser(cfg, marche.get("macro"), maintenant, err_b, log=log)
+        except Exception as e:  # noqa: BLE001 - la bourse ne doit jamais bloquer le scan crypto
+            log(f"  ! Bourse indisponible : {e}")
+            res_b, vix = [], None
+            err_b.append(f"Bourse : {e}")
+        if res_b:
+            props_b = engine.top3(res_b)
+            journal["bourse"] = previsions.mettre_a_jour(
+                journal.get("bourse") or {"en_cours": [], "terminees": [], "bilan": {}}, props_b,
+                {x["symbole"]: x["prix"] for x in res_b}, maintenant, durees=previsions.DUREES_BOURSE,
+                ouvrir=maintenant.weekday() < 5)
+        cb = cfg["bourse"]
+        chemin_bourse.write_text(json.dumps({
+            "version": __version__, "genere_le": maintenant.isoformat(timespec="seconds"), "demo": bool(args.demo),
+            "source_prix": "Yahoo Finance (souvent différé de 15 min)", "vix": vix,
+            "courtier": cb["courtier"], "courtiers": cb["courtiers"], "spread_pct": cb.get("spread_pct", 0.05),
+            "part_tendance": engine.PART_TENDANCE, "erreurs": err_b[:10], "actifs": res_b,
+            "avertissement": AVERTISSEMENT}, ensure_ascii=False, indent=1), encoding="utf-8")
+        log(f"{len(res_b)} titres de bourse analysés -> {chemin_bourse}")
     previsions.enregistrer(journal, chemin_journal)
     prochains = [{"date": e["date"].isoformat(), "titre": e["titre"]}
                  for e in sorted(macro_evts, key=lambda e: e["date"]) if e["date"] >= maintenant][:3]
@@ -269,7 +324,8 @@ def main():
             "prochains_evenements": prochains,
         },
         "seuils": {"achat": cfg["seuil_achat"], "achat_prudent": cfg["seuil_achat_prudent"], "vente": cfg["seuil_vente"]},
-        "erreurs": erreurs, "propositions": propositions,
+        "erreurs": erreurs, "propositions": propositions, "plus_proches": engine.plus_proches(resultats),
+        "nb_titres_actualites": marche.get("nb_titres"),
         "durees": {h: v[0] for h, v in engine.HORIZONS.items()},
         "actifs": resultats, "avertissement": AVERTISSEMENT,
     }

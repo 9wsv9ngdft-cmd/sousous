@@ -38,9 +38,22 @@ Le scan tourne tout seul toutes les 15 minutes (GitHub peut le décaler de quelq
 
 Tant que le premier scan n'a pas tourné, la page affiche des données de démonstration, signalées par un bandeau jaune.
 
+## Onglet Bourse (actions, ETF, indices, or)
+
+- 23 titres par défaut (indices CAC 40, S&P 500, Nasdaq 100, or ; ETF éligibles PEA ; grandes actions françaises, européennes et américaines), modifiables dans `config.json` (section `bourse`).
+- Prix : Yahoo Finance, gratuit, souvent différé de 15 minutes et figé quand la Bourse est fermée. Analyse journalière et hebdomadaire, une fois par heure.
+- Couches utilisées : technique, sentiment (VIX), macro (si clé FRED), actualités du titre (flux Yahoo Finance), calendrier de la Fed.
+- Frais : choisis ton courtier dans l'onglet (XTB 0 € par ordre, Trade Republic 1 €, Interactive Brokers 3 €, grilles 2026 à vérifier, hors frais de change). Avec une petite mise, les frais fixes peuvent tout manger : l'appli l'affiche.
+- Un indice ne s'achète pas directement : le bot renvoie vers un ETF qui le suit.
+
+## Actualités
+
+Sans aucune clé, le bot lit les flux de CoinDesk, Cointelegraph, Decrypt et The Block, repère les titres de chaque crypto et les mots graves (piratage, retrait d'une plateforme, plainte…). Une clé CryptoPanic gratuite ajoute une source de plus.
+
 ## Onglets Test et Journal
 
-- **Test** : choisis ta mise et une durée (5 min, 1 h, 4 h, 12 h, 1 jour, 3 jours, 1 semaine). Le bot propose son top 3, ou dit qu'il ne mettrait rien et propose quand même 3 options « hors conseil ». Lance un test sans argent réel : à la fin de la durée, l'appli compare le prévu et le réel (prix en direct Bitvavo si ton téléphone y accède, sinon prix du dernier scan). Tes tests restent sur ton appareil.
+- **Test (Prévisions)** : choisis ta mise et une durée (5 min, 1 h, 4 h, 12 h, 1 jour, 3 jours, 1 semaine). Le bot affiche tout de suite son estimation (« sur 4 h, entre −0,46 € et +0,43 €, le plus probable +0,01 € ») pour son top 3, ou dit qu'il ne mettrait rien et montre quand même ses prévisions « hors conseil ». En mode Expert, tu peux en plus suivre un test en vrai sur ton appareil.
+- **Règle commune** : une crypto n'est en « Acheter » que si le gain probable après frais est positif ; le top 3 conseillé du Test applique exactement la même règle.
 - **Journal** : à chaque scan, jour et nuit, le bot teste lui-même sa meilleure option pour 1 h, 4 h, 12 h, 1 jour, 3 jours et 1 semaine avec 10 € fictifs, puis note le résultat dans `docs/data/previsions.json`. Le bilan montre, par durée, le pourcentage de bon sens, le pourcentage de résultats dans la fourchette, et le gain réel comparé au gain prévu.
 - **Mise à jour de l'appli** : la page se recharge seule quand une nouvelle version est publiée, et rafraîchit les signaux chaque fois que tu reviens dessus.
 

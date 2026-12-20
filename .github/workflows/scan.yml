@@ -33,7 +33,7 @@ jobs:
         run: |
           git config user.name "pulse-bot"
           git config user.email "pulse-bot@users.noreply.github.com"
-          git add docs/data/signals.json docs/data/previsions.json
+          git add docs/data/*.json
           git diff --cached --quiet && exit 0
           git commit -m "Signaux du $(date -u '+%Y-%m-%d %H:%M') UTC"
           git pull --rebase origin main

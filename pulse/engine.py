@@ -43,8 +43,9 @@ def _colonnes(bougies):
 
 
 # --------------------------------------------------------------------------- 1. Technique
-def couche_technique(bougies):
-    """bougies : {"4h": [...], "12h": [...], "1d": [...], "1w": [...]}"""
+def couche_technique(bougies, court="4 h", moyen="12 h"):
+    """bougies : {"4h": [...], "12h": [...], "1d": [...], "1w": [...]}.
+    Pour la bourse, "4h" et "12h" reçoivent des bougies journalières et de 3 jours (étiquettes court/moyen)."""
     b4, b12, b1d, b1w = bougies.get("4h", []), bougies.get("12h", []), bougies.get("1d", []), bougies.get("1w", [])
     if len(b4) < 60 or len(b12) < 60 or len(b1d) < 60:
         return indispo("historique trop court"), {}, None
@@ -179,6 +180,9 @@ def couche_technique(bougies):
     infos["atr_12h"] = _dernier(ind.atr(h12, l12, c12))
     infos["atr_1d"] = _dernier(ind.atr([b[2] for b in b1d], [b[3] for b in b1d], c1d))
     score = borne(brut / 3)
+    if (court, moyen) != ("4 h", "12 h"):
+        ren = lambda t: t.replace("12 h", moyen).replace("4 h", court)
+        details, pos, neg = [ren(x) for x in details], [ren(x) for x in pos], [ren(x) for x in neg]
     phrase_pos = pos[0] if pos else ""
     phrase_neg = neg[0] if neg else ""
     return ({"score": score, "detail": " · ".join(details), "phrase": phrase_pos if score >= 0 else phrase_neg,
@@ -279,18 +283,18 @@ def couche_sentiment(fg, technique_score):
 # --------------------------------------------------------------------------- 6. Actualité
 def couche_actualite(news):
     if news is None:
-        return indispo("clé CryptoPanic non configurée")
+        return indispo("aucune source d'actualités joignable")
     if news.get("grave"):
         return {"score": -2, "detail": f"Alerte : {news['grave']}", "phrase": f"actualité grave : « {news['grave'][:90]} »",
                 "grave": news["grave"]}
     p, n = news.get("positif", 0), news.get("negatif", 0)
     total = p + n
     s = 0
-    if total >= 5:
+    if total >= 2:
         ratio = (p - n) / total
         s = 1 if ratio > 0.4 else -1 if ratio < -0.4 else 0
     titre = news["titres"][0] if news.get("titres") else "aucune actualité récente"
-    phrase = "" if s == 0 else f"les actualités récentes sont jugées {'positives' if s > 0 else 'négatives'}"
+    phrase = "" if s == 0 else f"les titres récents sont plutôt {'positifs' if s > 0 else 'négatifs'} ({p} positifs, {n} négatifs)"
     return {"score": s, "detail": f"{len(news.get('titres', []))} titres · dernier : {titre}", "phrase": phrase}
 
 
@@ -374,12 +378,15 @@ def decider(actif, couches, fond, infos, params):
     r = risque(actif["prix"], atr, actif["frais_ordre_pct"], spread_pct, params["capital_eur"], params["risque_pct"])
 
     veto_donnees, veto_achat = [], []
-    if couches["technique"]["score"] is None or poids_dispo < 60:
+    if couches["technique"]["score"] is None or poids_dispo < params.get("poids_min", 60):
         veto_donnees.append("données insuffisantes")
     if spread_pct > params["spread_max_pct"]:
         veto_achat.append(f"écart acheteur-vendeur trop large ({fr(spread_pct, 2)} %)")
     if r and r["gain_pct"] < r["seuil_pct"]:
         veto_achat.append(f"frais trop élevés : objectif {fr(r['gain_pct'], 2)} % pour un seuil de {fr(r['seuil_pct'], 2)} %")
+    sc = scenarios(actif["prix"], score, infos, actif["frais_ordre_pct"], spread_pct).get(params["horizon"]) if score is not None else None
+    if sc and sc["central_pct"] <= 0 and not any(v.startswith("frais trop") for v in veto_achat):
+        veto_achat.append("gain probable inférieur aux frais sur " + HORIZONS[params["horizon"]][0])
     veto_achat += couches["calendrier"].get("veto", [])
     if couches["actualite"].get("grave"):
         veto_achat.append("actualité grave en cours")
@@ -464,9 +471,13 @@ def scenarios(prix, score, infos, frais_ordre_pct, spread_pct):
     return res
 
 
+BLOQUANTS = ("données", "écart", "gros déblocage", "actualité", "Décision", "Inflation", "un indice")
+
+
 def top3(resultats):
-    """Par durée : « conseil » = jusqu'à 3 options que le bot retiendrait (vide = il ne mettrait rien) ;
-    « test » = les 3 options les moins mauvaises, pour tester quand même (hors conseil si conseil est vide)."""
+    """Par durée : « conseil » = jusqu'à 3 options qui passent la même règle que le signal ACHETER
+    (score au seuil d'achat, gain probable positif après frais, aucun veto bloquant) ;
+    « test » = les 3 meilleures prévisions, à lire même quand le bot ne conseille rien."""
     props = {}
     for h in HORIZONS:
         conseil, test = [], []
@@ -474,15 +485,33 @@ def top3(resultats):
             sc = (r.get("scenarios") or {}).get(h)
             if not sc or r["score"] is None or r["verdict"] == "VENDRE" or "données insuffisantes" in r["veto"]:
                 continue
-            if any(v.startswith("écart") for v in r["veto"]):
-                continue
-            fiche = {"symbole": r["symbole"], "marche": r["marche"], "prix": r["prix"], "score": r["score"],
-                     "verdict": r["verdict"], "raisons": r["raisons"][:2], **sc}
+            fiche = {"symbole": r["symbole"], "nom": r.get("nom"), "marche": r["marche"], "prix": r["prix"],
+                     "score": r["score"], "verdict": r["verdict"], "raisons": r["raisons"][:2], **sc}
             test.append(fiche)
-            bloque = any(v.startswith(("gros déblocage", "actualité")) for v in r["veto"])
-            if r["score"] >= SCORE_MIN_TEST and sc["rentable"] and sc["central_pct"] > 0 and not bloque:
+            bloque = any(v.startswith(BLOQUANTS) or " dans moins de 12 h" in v for v in r["veto"])
+            if r["score"] >= r["seuil_achat"] and sc["rentable"] and sc["central_pct"] > 0 and not bloque:
                 conseil.append(fiche)
         conseil.sort(key=lambda f: f["central_pct"], reverse=True)
         test.sort(key=lambda f: (f["central_pct"], f["score"]), reverse=True)
         props[h] = {"conseil": conseil[:3], "test": conseil[:3] if conseil else test[:3]}
     return props
+
+
+def plus_proches(resultats, n=3):
+    """Les cryptos en ATTENDRE les plus proches d'un achat, avec ce qui leur manque."""
+    res = []
+    for r in resultats:
+        if r["verdict"] != "ATTENDRE" or r["score"] is None or "données insuffisantes" in r["veto"]:
+            continue
+        manque = max(0, r["seuil_achat"] - r["score"])
+        if r["score"] < 50:
+            continue
+        frein = r["veto"][0] if r["veto"] else None
+        if not frein:
+            negatifs = sorted(((c["score"] * c["poids"], c) for c in r["couches"].values()
+                               if c["score"] is not None and c["score"] < 0), key=lambda x: x[0])
+            frein = f"{negatifs[0][1]['nom'].lower()} défavorable" if negatifs else None
+        res.append({"symbole": r["symbole"], "score": r["score"], "seuil": r["seuil_achat"], "manque": manque,
+                    "frein": frein})
+    res.sort(key=lambda x: (x["manque"], -x["score"]))
+    return res[:n]

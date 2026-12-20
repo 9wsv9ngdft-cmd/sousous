@@ -168,7 +168,25 @@ class Journal(unittest.TestCase):
 
     def test_top3(self):
         r = {"symbole": "SOL", "marche": "SOL-EUR", "prix": 100.0, "score": 80, "verdict": "ACHETER", "raisons": ["a"],
-             "veto": [], "scenarios": engine.scenarios(100.0, 80, {"atr_4h": 3.0, "atr_12h": 5.0, "atr_1d": 8.0}, 0.05, 0.02)}
+             "veto": [], "seuil_achat": 70, "scenarios": engine.scenarios(100.0, 80, {"atr_4h": 3.0, "atr_12h": 5.0, "atr_1d": 8.0}, 0.05, 0.02)}
         p = engine.top3([r])
         self.assertEqual(p["24h"]["conseil"][0]["symbole"], "SOL")
         self.assertTrue(p["5min"]["test"])
+
+
+class Coherence(unittest.TestCase):
+    def test_achat_bloque_si_gain_probable_negatif(self):
+        c = {k: {"score": 1.2, "detail": "", "phrase": f"raison {k}"} for k in engine.POIDS}
+        c["calendrier"]["veto"] = []
+        # score ~80 mais frais lourds (1 % par ordre) face à un petit mouvement : pas d'achat
+        d = engine.decider(actif(frais=1.0), c, "haussière", {"atr_4h": 3.0}, PARAMS)
+        self.assertEqual(d["verdict"], "ATTENDRE")
+        self.assertTrue(any("frais" in v for v in d["veto"]))
+
+    def test_plus_proches(self):
+        base = {"verdict": "ATTENDRE", "veto": [], "seuil_achat": 70, "couches": {
+            "technique": {"nom": "Technique et tendance", "score": -1, "poids": 30}}}
+        r = [dict(base, symbole="A", score=66), dict(base, symbole="B", score=55), dict(base, symbole="C", score=40)]
+        p = engine.plus_proches(r)
+        self.assertEqual([x["symbole"] for x in p], ["A", "B"])
+        self.assertEqual(p[0]["manque"], 4)

@@ -27,9 +27,16 @@ class Bitvavo:
                              if m.get("status") == "trading"}
         return self._marches
 
+    def noms(self):
+        try:
+            return {x["symbol"]: x.get("name", "") for x in get_json(f"{self.base}/assets")}
+        except ErreurSource:
+            return {}
+
     def univers(self):
         """Liste des cryptos tradables contre l'euro, avec prix, volume et spread."""
         marches = self.marches()
+        noms = self.noms()
         res = []
         for t in get_json(f"{self.base}/ticker/24h"):
             m = t.get("market", "")
@@ -48,7 +55,7 @@ class Bitvavo:
             if dernier <= 0:
                 continue
             res.append({
-                "symbole": base, "marche": m, "prix": dernier, "volume_eur": vol_eur, "bid": bid, "ask": ask,
+                "symbole": base, "nom": noms.get(base, ""), "marche": m, "prix": dernier, "volume_eur": vol_eur, "bid": bid, "ask": ask,
                 "variation_24h": (dernier / ouverture - 1) * 100 if ouverture else None,
                 "paire_usdc": f"{base}-USDC" in marches,
             })
@@ -68,6 +75,9 @@ class Bitvavo:
 
 # --------------------------------------------------------------------------- Kraken (secours)
 KRAKEN_ALIAS = {"XBT": "BTC", "XDG": "DOGE"}
+NOMS_CONNUS = {"BTC": "Bitcoin", "ETH": "Ethereum", "SOL": "Solana", "XRP": "XRP", "ADA": "Cardano", "DOGE": "Dogecoin",
+               "LINK": "Chainlink", "AVAX": "Avalanche", "DOT": "Polkadot", "LTC": "Litecoin", "SUI": "Sui",
+               "PEPE": "Pepe", "TRX": "Tron", "XLM": "Stellar", "UNI": "Uniswap", "NEAR": "Near", "HYPE": "Hyperliquid"}
 
 
 class Kraken:
@@ -107,7 +117,7 @@ class Kraken:
             dernier = float(t["c"][0])
             ouverture = float(t["o"])
             res.append({
-                "symbole": base, "marche": cle, "prix": dernier, "volume_eur": float(t["v"][1]) * dernier,
+                "symbole": base, "nom": NOMS_CONNUS.get(base, ""), "marche": cle, "prix": dernier, "volume_eur": float(t["v"][1]) * dernier,
                 "bid": float(t["b"][0]), "ask": float(t["a"][0]),
                 "variation_24h": (dernier / ouverture - 1) * 100 if ouverture else None,
                 "paire_usdc": False,
@@ -239,3 +249,129 @@ def envoyer_telegram(jeton, chat_id, texte):
 
 def maintenant():
     return datetime.now(timezone.utc)
+
+
+# --------------------------------------------------------------------------- Actualités sans clé (flux RSS)
+import re
+import urllib.request
+import xml.etree.ElementTree as ET
+
+FLUX_CRYPTO = [
+    "https://www.coindesk.com/arc/outboundfeeds/rss/",
+    "https://cointelegraph.com/rss",
+    "https://decrypt.co/feed",
+    "https://www.theblock.co/rss.xml",
+]
+NAVIGATEUR = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
+                            "Chrome/131.0 Safari/537.36", "Accept": "*/*"}
+MOTS_POSITIFS = ("surge", "soar", "rally", "jump", "record high", "all-time high", "approval", "approved", "upgrade",
+                 "partnership", "adopt", "inflow", "beats", "raises guidance", "bullish")
+MOTS_NEGATIFS = ("plunge", "crash", "tumble", "slump", "sell-off", "selloff", "outflow", "downgrade", "warning",
+                 "bearish", "misses", "cuts guidance", "probe", "investigation")
+
+
+def lire_rss(url, timeout=15):
+    """Renvoie la liste des titres (et dates) d'un flux RSS ou Atom."""
+    try:
+        req = urllib.request.Request(url, headers=NAVIGATEUR)
+        with urllib.request.urlopen(req, timeout=timeout) as rep:
+            racine = ET.fromstring(rep.read())
+    except Exception as e:  # noqa: BLE001 - un flux en panne ne doit rien casser
+        raise ErreurSource(f"flux {url.split('/')[2]} : {e}")
+    titres = []
+    for item in racine.iter():
+        if item.tag.endswith("item") or item.tag.endswith("entry"):
+            t = next((c.text for c in item if c.tag.endswith("title") and c.text), None)
+            if t:
+                titres.append(t.strip())
+    return titres
+
+
+def _ton(titre):
+    bas = titre.lower()
+    p = sum(m in bas for m in MOTS_POSITIFS)
+    n = sum(m in bas for m in MOTS_NEGATIFS)
+    return p, n
+
+
+def actualites_rss(actifs, flux=FLUX_CRYPTO, erreurs=None):
+    """Associe les titres des flux aux cryptos (symbole en majuscules ou nom), avec ton et alerte grave."""
+    titres = []
+    for url in flux:
+        try:
+            titres += lire_rss(url)
+        except ErreurSource as e:
+            if erreurs is not None:
+                erreurs.append(str(e))
+    if not titres:
+        raise ErreurSource("aucun flux d'actualités joignable")
+    res = {}
+    for a in actifs:
+        motifs = []
+        if len(a["symbole"]) >= 3:
+            motifs.append(re.compile(rf"(?<![A-Za-z0-9$]){re.escape(a['symbole'])}(?![A-Za-z0-9])"))
+        nom = (a.get("nom") or "").strip()
+        if len(nom) >= 4 and nom.upper() != a["symbole"]:
+            motifs.append(re.compile(rf"\b{re.escape(nom)}\b"))
+        r = {"titres": [], "positif": 0, "negatif": 0, "grave": None}
+        for t in titres:
+            if any(m.search(t) for m in motifs):
+                if len(r["titres"]) < 5:
+                    r["titres"].append(t)
+                p, n = _ton(t)
+                r["positif"] += p
+                r["negatif"] += n
+                if r["grave"] is None and any(m in t.lower() for m in MOTS_GRAVES):
+                    r["grave"] = t
+        res[a["symbole"]] = r
+    return res, len(titres)
+
+
+def fusionner_actualites(a, b):
+    """Combine deux dictionnaires {symbole: actualités}."""
+    if a is None:
+        return b
+    if b is None:
+        return a
+    res = {}
+    for s in set(a) | set(b):
+        x, y = a.get(s) or {}, b.get(s) or {}
+        res[s] = {"titres": (x.get("titres", []) + y.get("titres", []))[:5],
+                  "positif": x.get("positif", 0) + y.get("positif", 0),
+                  "negatif": x.get("negatif", 0) + y.get("negatif", 0),
+                  "grave": x.get("grave") or y.get("grave")}
+    return res
+
+
+# --------------------------------------------------------------------------- Bourse : Yahoo Finance
+def yahoo_bougies(ticker, intervalle="1d", periode="5y"):
+    """Bougies (t, o, h, l, c, v) et métadonnées d'un titre, d'un ETF ou d'un indice."""
+    import urllib.parse
+    rep = get_json(f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(ticker)}",
+                   {"interval": intervalle, "range": periode, "includePrePost": "false"}, headers=NAVIGATEUR)
+    res = (rep.get("chart") or {}).get("result")
+    if not res:
+        raise ErreurSource(f"Yahoo {ticker} : pas de données")
+    r = res[0]
+    q = r["indicators"]["quote"][0]
+    bougies = []
+    for i, t in enumerate(r.get("timestamp") or []):
+        o, h, l, c = q["open"][i], q["high"][i], q["low"][i], q["close"][i]
+        if None in (o, h, l, c):
+            continue
+        bougies.append((t * 1000, float(o), float(h), float(l), float(c), float(q["volume"][i] or 0)))
+    if not bougies:
+        raise ErreurSource(f"Yahoo {ticker} : série vide")
+    return bougies, r.get("meta", {})
+
+
+def yahoo_actualites(ticker):
+    titres = lire_rss(f"https://feeds.finance.yahoo.com/rss/2.0/headline?s={ticker}&region=US&lang=en-US")
+    r = {"titres": titres[:5], "positif": 0, "negatif": 0, "grave": None}
+    for t in titres[:15]:
+        p, n = _ton(t)
+        r["positif"] += p
+        r["negatif"] += n
+        if r["grave"] is None and any(m in t.lower() for m in ("fraud", "bankrupt", "investigation", "halted", "recall", "sues", "charged")):
+            r["grave"] = t
+    return r

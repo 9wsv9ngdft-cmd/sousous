@@ -12,8 +12,8 @@
   "frais_pct": {
     "bitvavo_usdc": 0.05,
     "bitvavo_eur_taker": 0.25,
-    "coinbase": 0.50,
-    "kraken": 0.80,
+    "coinbase": 0.5,
+    "kraken": 0.8,
     "trustwallet": 1.05
   },
   "cles": {
@@ -21,5 +21,164 @@
     "fred": "",
     "telegram_jeton": "",
     "telegram_chat": ""
+  },
+  "bourse": {
+    "_aide": "Titres analysés dans l'onglet Bourse (symboles Yahoo Finance). type : action, etf ou indice. pea : éligible au PEA. Frais : grilles 2026 relevées, à vérifier chez ton courtier (hors frais de change éventuels).",
+    "actif": true,
+    "courtier": "xtb",
+    "courtiers": {
+      "xtb": {
+        "nom": "XTB",
+        "fixe_eur": 0,
+        "pct": 0
+      },
+      "trade_republic": {
+        "nom": "Trade Republic",
+        "fixe_eur": 1,
+        "pct": 0
+      },
+      "interactive_brokers": {
+        "nom": "Interactive Brokers",
+        "fixe_eur": 3,
+        "pct": 0
+      }
+    },
+    "spread_pct": 0.05,
+    "titres": [
+      {
+        "ticker": "^FCHI",
+        "nom": "CAC 40",
+        "type": "indice"
+      },
+      {
+        "ticker": "^GSPC",
+        "nom": "S&P 500",
+        "type": "indice"
+      },
+      {
+        "ticker": "^NDX",
+        "nom": "Nasdaq 100",
+        "type": "indice"
+      },
+      {
+        "ticker": "GC=F",
+        "nom": "Or (cours de référence)",
+        "type": "indice"
+      },
+      {
+        "ticker": "CW8.PA",
+        "nom": "ETF MSCI World (Amundi)",
+        "type": "etf",
+        "pea": true
+      },
+      {
+        "ticker": "ESE.PA",
+        "nom": "ETF S&P 500 (BNP Easy)",
+        "type": "etf",
+        "pea": true
+      },
+      {
+        "ticker": "PUST.PA",
+        "nom": "ETF Nasdaq 100 (Amundi)",
+        "type": "etf",
+        "pea": true
+      },
+      {
+        "ticker": "CAC.PA",
+        "nom": "ETF CAC 40 (Amundi)",
+        "type": "etf",
+        "pea": true
+      },
+      {
+        "ticker": "4GLD.DE",
+        "nom": "Or physique (ETC Xetra-Gold)",
+        "type": "etf",
+        "pea": false
+      },
+      {
+        "ticker": "NVDA",
+        "nom": "Nvidia",
+        "type": "action",
+        "pea": false
+      },
+      {
+        "ticker": "AAPL",
+        "nom": "Apple",
+        "type": "action",
+        "pea": false
+      },
+      {
+        "ticker": "MSFT",
+        "nom": "Microsoft",
+        "type": "action",
+        "pea": false
+      },
+      {
+        "ticker": "AMZN",
+        "nom": "Amazon",
+        "type": "action",
+        "pea": false
+      },
+      {
+        "ticker": "GOOGL",
+        "nom": "Alphabet (Google)",
+        "type": "action",
+        "pea": false
+      },
+      {
+        "ticker": "META",
+        "nom": "Meta",
+        "type": "action",
+        "pea": false
+      },
+      {
+        "ticker": "TSLA",
+        "nom": "Tesla",
+        "type": "action",
+        "pea": false
+      },
+      {
+        "ticker": "MC.PA",
+        "nom": "LVMH",
+        "type": "action",
+        "pea": true
+      },
+      {
+        "ticker": "TTE.PA",
+        "nom": "TotalEnergies",
+        "type": "action",
+        "pea": true
+      },
+      {
+        "ticker": "AIR.PA",
+        "nom": "Airbus",
+        "type": "action",
+        "pea": true
+      },
+      {
+        "ticker": "SU.PA",
+        "nom": "Schneider Electric",
+        "type": "action",
+        "pea": true
+      },
+      {
+        "ticker": "OR.PA",
+        "nom": "L'Oréal",
+        "type": "action",
+        "pea": true
+      },
+      {
+        "ticker": "SAN.PA",
+        "nom": "Sanofi",
+        "type": "action",
+        "pea": true
+      },
+      {
+        "ticker": "ASML.AS",
+        "nom": "ASML",
+        "type": "action",
+        "pea": true
+      }
+    ]
   }
 }

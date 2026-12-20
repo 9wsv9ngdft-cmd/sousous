@@ -10,6 +10,7 @@ from pathlib import Path
 from .engine import HORIZONS
 
 DUREES_BOT = ("1h", "4h", "12h", "24h", "3j", "1s")  # 5 min : trop court pour un scan toutes les 15 min
+DUREES_BOURSE = ("24h", "1s")
 MISE_EUR = 10.0
 MAX_TERMINEES = 800
 
@@ -28,8 +29,8 @@ def charger(chemin):
     return {"en_cours": [], "terminees": [], "bilan": {}}
 
 
-def mettre_a_jour(journal, propositions, prix_actuels, maintenant):
-    """Vérifie les tests arrivés à échéance, puis en ouvre un par durée libre."""
+def mettre_a_jour(journal, propositions, prix_actuels, maintenant, durees=DUREES_BOT, ouvrir=True):
+    """Vérifie les tests arrivés à échéance, puis en ouvre un par durée libre (si ouvrir)."""
     encore = []
     for t in journal["en_cours"]:
         if _date(t["echeance"]) > maintenant:
@@ -56,7 +57,7 @@ def mettre_a_jour(journal, propositions, prix_actuels, maintenant):
     journal["en_cours"] = encore
 
     occupees = {t["horizon"] for t in encore}
-    for h in DUREES_BOT:
+    for h in (durees if ouvrir else ()):
         if h in occupees:
             continue
         minutes = HORIZONS[h][1]
@@ -73,16 +74,16 @@ def mettre_a_jour(journal, propositions, prix_actuels, maintenant):
                            "haut_pct": choix["haut_pct"], "cout_pct": choix["cout_pct"],
                            "prevu_eur": round(MISE_EUR * choix["central_pct"] / 100, 3)})
     journal["terminees"] = journal["terminees"][:MAX_TERMINEES]
-    journal["bilan"] = bilan(journal["terminees"])
+    journal["bilan"] = bilan(journal["terminees"], durees)
     journal["maj"] = maintenant.isoformat(timespec="seconds")
     return journal
 
 
-def bilan(terminees):
+def bilan(terminees, durees=DUREES_BOT):
     """Par durée : bilan des tests conseillés, et vérification des « je ne mettrais rien »
     (testés quand même : le bot avait raison si le test a perdu)."""
     res = {}
-    for h in DUREES_BOT:
+    for h in durees:
         tests = [t for t in terminees if t["horizon"] == h and t.get("resultat") == "terminé"]
         cons = [t for t in tests if t.get("conseille", True)]
         hors = [t for t in tests if not t.get("conseille", True)]
