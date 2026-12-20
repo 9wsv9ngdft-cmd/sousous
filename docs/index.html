@@ -84,6 +84,9 @@ nav.onglets button[aria-selected=true]{color:var(--ink);background:var(--panel)}
 .barre i{display:block;height:100%;border-radius:3px}
 .carte .r1{grid-column:1/-1;color:var(--mute);font-size:14px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .vide{color:var(--mute);padding:20px 0}
+.carte .obj{grid-column:1/-1;font-family:var(--disp);font-size:24px;font-weight:700;line-height:1.15}
+.objF{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0 6px}
+.objF b{font-family:var(--disp);font-size:30px;line-height:1.1}.objF span{color:var(--mute);font-size:14px}
 </style>
 <section id="vSignaux">
   <section class="marche" id="marche" aria-label="Contexte de marché"></section>
@@ -119,6 +122,18 @@ nav.onglets button[aria-selected=true]{color:var(--ink);background:var(--panel)}
 .test .t1{font-weight:600}
 .test .t2{grid-column:1/-1;color:var(--mute);font-size:14px}
 .test .verdictTest{font-family:var(--disp);font-weight:700;font-size:18px;text-align:right}
+.opt-s{grid-template-columns:1fr auto;align-items:center}
+.opt-s .sym{font-size:24px}
+.opt-s .pm{display:flex;flex-direction:column}
+.opt-s .pm span{font-family:var(--disp);font-size:26px;font-weight:700;line-height:1.1}
+.opt-s .pm small{color:var(--mute);font-size:13px}
+.enc{display:flex;flex-direction:column;align-items:flex-end;background:#0b2a3a;border:1px solid #155e75;border-radius:10px;padding:6px 10px}
+.enc b{font-family:var(--disp);font-size:20px}.enc small{color:var(--mute);font-size:12px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));background:var(--ink);color:var(--bg);font-weight:600;border-radius:999px;padding:10px 18px;z-index:20;max-width:92vw}
+.gains{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.gain{display:grid;grid-template-columns:auto 1fr;gap:0 10px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.gain .gd{grid-row:span 2;align-self:center;color:var(--mute);font-weight:600;min-width:3.2em}
+.gain span:not(.gd){font-family:var(--disp);font-size:20px;font-weight:700;text-align:right}
 .petit{border:1px solid var(--line);background:none;border-radius:8px;min-height:36px;padding:4px 10px;color:var(--mute);font-size:13px}
 </style>
 <section id="vTest" hidden>
@@ -128,6 +143,7 @@ nav.onglets button[aria-selected=true]{color:var(--ink);background:var(--panel)}
   <div id="reponse"></div>
   <h3>Mes tests en cours</h3>
   <div id="enCours"></div>
+  <div id="toast" class="toast" role="status" hidden></div>
   <h3>Mes tests terminés</h3>
   <div id="termines"></div>
 </section>
@@ -213,7 +229,7 @@ footer p{margin:4px 0}
 
 <script>
 {
-const VERSION = "1.1.0"; // à garder identique à pulse/__init__.py : l'appli se recharge seule quand ils diffèrent
+const VERSION = "1.2.0"; // à garder identique à pulse/__init__.py : l'appli se recharge seule quand ils diffèrent
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const nf = (x, d = 2) => x == null ? "—" : Number(x).toLocaleString("fr-FR", {maximumFractionDigits: d, minimumFractionDigits: 0});
@@ -264,16 +280,31 @@ function rendreMarche() {
   if (e) t.push(tuile("Prochain événement", new Date(e.date).toLocaleDateString("fr-FR", {day: "numeric", month: "short"}), e.titre));
   $("marche").innerHTML = t.join("");
 }
+function objectif(a) {
+  const m = mise(), rq = a.risque, sc = (a.scenarios || {})[data.horizon], h = data.horizon;
+  if (a.verdict === "ACHETER" && rq) {
+    const gain = m * (rq.gain_pct - rq.cout_pct) / 100, perte = m * (rq.stop_pct + rq.cout_pct) / 100;
+    return {gros: `Objectif ${eur(gain)}`, cl: "plus", petit: `en ~${h} avec ${eur(m, false)} · si ça tourne mal : ${eur(-perte)}`};
+  }
+  if (a.verdict === "VENDRE") {
+    return {gros: sc ? `Risque ${eur(m * sc.bas_pct / 100)}` : "Baisse probable", cl: "moins", petit: `Si tu en as, mieux vaut sortir (vers l'USDC). Ne pas acheter.`};
+  }
+  return {gros: "Rien à faire", cl: "", petit: a.veto.length ? a.veto[0][0].toUpperCase() + a.veto[0].slice(1) :
+    (sc ? `Pas de signal clair · en ${h} : entre ${eur(m * sc.bas_pct / 100)} et ${eur(m * sc.haut_pct / 100)}` : "Pas de signal clair")};
+}
+const MOT = {ACHETER: "Acheter", VENDRE: "Vendre", ATTENDRE: "Attendre"};
 function rendreListe() {
-  const q = $("cherche").value.trim().toUpperCase();
+  const q = $("cherche").value.trim().toUpperCase(), simple = mode === "simple";
   const liste = data.actifs.filter(a => (filtre === "tous" || a.verdict === filtre) && (!q || a.symbole.includes(q)));
-  $("liste").innerHTML = liste.length ? liste.map(a => `
-    <button class="carte" data-s="${esc(a.symbole)}">
+  $("liste").innerHTML = liste.length ? liste.map(a => {
+    const o = objectif(a);
+    return `<button class="carte" data-s="${esc(a.symbole)}">
       <span><span class="sym">${esc(a.symbole)}</span> <span class="px">${prix(a.prix)} €${a.variation_24h != null ? ` · ${a.variation_24h >= 0 ? "+" : ""}${nf(a.variation_24h)} %` : ""}</span></span>
-      <span class="pill ${a.verdict}">${a.verdict}</span>
-      <span class="barre"><i style="width:${a.score ?? 0}%;background:${couleur(a.verdict)}"></i></span>
-      <span class="r1">${a.score ?? "—"}/100 · ${esc(a.raisons[0] || "")}</span>
-    </button>`).join("") : `<p class="vide">Aucune crypto ne correspond.</p>`;
+      <span class="pill ${a.verdict}">${simple ? MOT[a.verdict] : a.verdict}</span>
+      ${simple ? `<span class="obj ${o.cl}">${esc(o.gros)}</span><span class="r1">${esc(o.petit)}</span>` :
+      `<span class="barre"><i style="width:${a.score ?? 0}%;background:${couleur(a.verdict)}"></i></span><span class="r1">${a.score ?? "—"}/100 · ${esc(a.raisons[0] || "")}</span>`}
+    </button>`;
+  }).join("") : `<p class="vide">Aucune crypto ne correspond.</p>`;
 }
 
 /* ---------- Graphiques ---------- */
@@ -303,12 +334,18 @@ function bougies(b, rq) {
 
 /* ---------- Fiche d'une crypto ---------- */
 function avecMise(a) {
-  const m = mise(), sc = a.scenarios || {};
-  const lignes = DUREES.filter(([h]) => sc[h]).map(([h, lib]) => {
+  const m = mise(), sc = a.scenarios || {}, dispo = DUREES.filter(([h]) => sc[h]);
+  if (!dispo.length) return "";
+  if (mode === "simple") {
+    return `<h3>Avec ${eur(m, false)}, en général</h3><div class="gains">${dispo.map(([h, lib]) => { const s = sc[h];
+      return `<div class="gain"><span class="gd">${lib}</span><span class="${cls(s.haut_pct)}">${eur(m * s.haut_pct / 100)}</span><span class="${cls(s.bas_pct)}">${eur(m * s.bas_pct / 100)}</span></div>`; }).join("")}</div>
+      <p class="mute" style="font-size:13px">Ce que ${eur(m, false)} gagnent ou perdent en général sur chaque durée (hausse normale en haut, baisse normale en bas), frais déduits.${a.verdict === "ACHETER" ? " L'objectif plus haut vise un mouvement plus fort que la normale." : ""}</p>`;
+  }
+  const lignes = dispo.map(([h, lib]) => {
     const s = sc[h];
     return `<tr><td data-l="Durée">${lib}</td><td class="n" data-l="Fourchette">${eur(m * s.bas_pct / 100)} à ${eur(m * s.haut_pct / 100)}</td><td class="n ${cls(s.central_pct)}" data-l="Scénario central">${eur(m * s.central_pct / 100)}</td><td class="n" data-l="Frais">${eur(-m * s.cout_pct / 100)}</td><td data-l="Avis">${s.rentable ? "jouable" : "frais trop lourds"}</td></tr>`;
   }).join("");
-  return lignes ? `<h3>Avec ${eur(m, false)} : ce qui peut arriver</h3><div class="scroll"><table class="tab stack"><thead><tr><th>Durée</th><th>Fourchette habituelle</th><th>Scénario central</th><th>Frais</th><th>Avis</th></tr></thead><tbody>${lignes}</tbody></table></div><p class="mute" style="font-size:13px">Fourchette = mouvement habituel de cette crypto sur la durée, frais déduits. Ce n'est pas une promesse.</p>` : "";
+  return `<h3>Avec ${eur(m, false)} : ce qui peut arriver</h3><div class="scroll"><table class="tab stack"><thead><tr><th>Durée</th><th>Fourchette habituelle</th><th>Scénario central</th><th>Frais</th><th>Avis</th></tr></thead><tbody>${lignes}</tbody></table></div><p class="mute" style="font-size:13px">Fourchette = mouvement habituel de cette crypto sur la durée, frais déduits. Ce n'est pas une promesse.</p>`;
 }
 function calcul(a) {
   const rq = a.risque;
@@ -347,9 +384,9 @@ function rendreFiche() {
   $("fiche").innerHTML = `
     <div class="haut"><h2 id="ficheTitre">${esc(a.symbole)} <span style="font-size:16px;color:var(--mute)">${prix(a.prix)} €</span></h2><button class="fermer" id="fermer" aria-label="Fermer">×</button></div>
     <div class="verdict ${a.verdict}">${a.verdict}</div>
-    <div class="score"><b>${a.score ?? "—"}</b>/100 · horizon ${esc(data.horizon)}</div>
+    ${mode === "simple" ? (() => { const o = objectif(a); return `<div class="objF"><b class="${o.cl}">${esc(o.gros)}</b><span>${esc(o.petit)}</span></div>`; })() : `<div class="score"><b>${a.score ?? "—"}</b>/100 · horizon ${esc(data.horizon)}</div>`}
     ${a.veto.length ? `<div class="veto">${a.veto.map(esc).join("<br>")}</div>` : ""}
-    <ol class="raisons">${a.raisons.map(r => `<li>${esc(r)}</li>`).join("")}</ol>
+    ${mode === "simple" ? `<h3>Pourquoi</h3>` : ""}<ol class="raisons">${a.raisons.map(r => `<li>${esc(r)}</li>`).join("")}</ol>
     ${a.point_contraire ? `<div class="contre">À l'inverse : ${esc(a.point_contraire)}</div>` : ""}
     ${mode === "expert" ? bougies(a.bougies_4h, a.risque) : sparkline(a.bougies_4h, a.risque)}
     ${avecMise(a)}
@@ -366,11 +403,32 @@ function fermer() { ouvert = null; $("fond").classList.remove("ouvert"); }
 function rendreDurees() {
   $("durees").innerHTML = DUREES.map(([h, lib]) => `<button data-d="${h}" aria-pressed="${h === duree}">${lib}</button>`).join("");
 }
+const enCoursDe = (sym, h) => mesTests.find(t => !t.fin && t.symbole === sym && t.duree === h);
+const gainActuel = t => t.dernier_prix ? t.mise * ((t.dernier_prix / t.prix_entree - 1) * 100 - t.cout_pct) / 100 : null;
+function resteTxt(t) {
+  const reste = t.echeance - Date.now(), mn = Math.ceil(reste / 60000);
+  if (reste <= 0) return "résultat dans un instant";
+  return mn >= 60 ? `encore ${Math.floor(mn / 60)} h ${String(mn % 60).padStart(2, "0")}` : `encore ${mn} min`;
+}
+function etatOuBouton(o, horsConseil) {
+  const t = enCoursDe(o.symbole, duree);
+  if (!t) return `<button class="lancer" data-lancer="${esc(o.symbole)}" data-hors="${horsConseil ? 1 : 0}">Tester</button>`;
+  const g = gainActuel(t);
+  return `<div class="enc"><b class="${cls(g)}">${g == null ? "lancé" : eur(g)}</b><small>${resteTxt(t)}</small></div>`;
+}
 function option(o, horsConseil) {
   const m = mise();
+  if (mode === "simple") {
+    return `<div class="option opt-s">
+      <div class="sym">${esc(o.symbole)}${horsConseil ? `<span class="hors">hors conseil</span>` : ""}</div>
+      ${etatOuBouton(o, horsConseil)}
+      <div class="pm"><span class="${cls(o.haut_pct)}">${eur(m * o.haut_pct / 100)}</span><small>si ça monte</small></div>
+      <div class="pm"><span class="${cls(o.bas_pct)}">${eur(m * o.bas_pct / 100)}</span><small>si ça baisse</small></div>
+    </div>`;
+  }
   return `<div class="option">
     <div><span class="sym">${esc(o.symbole)}</span>${horsConseil ? `<span class="hors">hors conseil</span>` : ""}<div class="mute" style="font-size:14px">${prix(o.prix)} € · score ${o.score}/100</div></div>
-    <button class="lancer" data-lancer="${esc(o.symbole)}" data-hors="${horsConseil ? 1 : 0}">Lancer le test</button>
+    ${etatOuBouton(o, horsConseil)}
     <div class="chiffres">
       <div><small>Prévu (central)</small><b class="${cls(o.central_pct)}">${eur(m * o.central_pct / 100)}</b></div>
       <div><small>Fourchette</small><b>${eur(m * o.bas_pct / 100)}</b><small>à ${eur(m * o.haut_pct / 100)}</small></div>
@@ -382,68 +440,75 @@ function option(o, horsConseil) {
 function rendreReponse() {
   if (!data) return;
   const p = data.propositions?.[duree] || {conseil: [], test: []}, m = mise(), lib = LIB[duree];
-  const court = duree === "5min" || duree === "1h";
-  let html = court ? `<div class="avert">Durée très courte : c'est un test pour voir. Les frais pèsent lourd et le bot dira souvent de ne rien faire. Pour un usage réel, vise 4 h à 12 h.</div>` : "";
-  if (duree === "5min" && directOK === false) html += `<div class="avert">Prix en direct indisponible sur cet appareil : le test de 5 min sera vérifié avec les prix du scan (toutes les 15 min), donc en retard.</div>`;
+  const court = duree === "5min" || duree === "1h", simple = mode === "simple";
+  let html = "";
   if (p.conseil.length) {
-    html += `<div class="reponse"><p class="dit">Pour ${lib}, je mettrais tes ${eur(m, false)} sur :</p>${p.conseil.map(o => option(o, false)).join("")}</div>`;
+    html += `<div class="reponse"><p class="dit">${lib} : je mettrais tes ${eur(m, false)} sur</p>${p.conseil.map(o => option(o, false)).join("")}</div>`;
   } else {
-    const t0 = p.test[0];
-    html += `<div class="reponse"><p class="dit">Pour ${lib}, je ne mettrais rien.</p><p class="mute">${t0 ? `Aucune option n'a un gain attendu supérieur aux frais (${eur(-m * t0.cout_pct / 100)} pour ${eur(m, false)} sur la meilleure), ou la tendance n'est pas assez favorable.` : "Aucune crypto ne remplit les conditions."}</p>
-      ${p.test.length ? `<p style="margin:10px 0 0">Pour tester quand même :</p>${p.test.map(o => option(o, true)).join("")}` : ""}</div>`;
+    html += `<div class="reponse"><p class="dit">${lib} : je ne mettrais rien</p>
+      <p class="mute" style="margin:0 0 6px">${simple ? "Les frais mangeraient le gain probable." : (p.test[0] ? `Aucune option n'a un gain attendu supérieur aux frais (${eur(-m * p.test[0].cout_pct / 100)} pour ${eur(m, false)} sur la meilleure), ou la tendance n'est pas assez favorable.` : "Aucune crypto ne remplit les conditions.")}</p>
+      ${p.test.length ? `<p style="margin:10px 0 0">Tester quand même :</p>${p.test.map(o => option(o, true)).join("")}` : ""}</div>`;
   }
+  if (court) html += `<p class="mute" style="font-size:13px">Durée très courte : simple test, les frais pèsent lourd. Pour du réel, vise 4 h à 12 h.</p>`;
+  if (duree === "5min" && directOK === false) html += `<p class="mute" style="font-size:13px">Prix en direct indisponible ici : le résultat sera vérifié avec le prix du scan suivant (jusqu'à 15 min de retard).</p>`;
   $("reponse").innerHTML = html;
 }
+let toastT;
+function toast(txt) { const el = $("toast"); el.textContent = txt; el.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => el.hidden = true, 2500); }
 async function lancer(sym, hors) {
   const p = data.propositions[duree], o = [...p.conseil, ...p.test].find(x => x.symbole === sym);
-  if (!o) return;
+  if (!o || enCoursDe(sym, duree)) return;
   const direct = await prixDirect(o.marche);
-  const maintenant = Date.now();
+  const maintenant = Date.now(), entree = direct ?? o.prix;
   mesTests.unshift({
     id: maintenant + sym, symbole: sym, marche: o.marche, duree, mise: mise(), hors,
     debut: maintenant, echeance: maintenant + MIN[duree] * 60000,
-    prix_entree: direct ?? o.prix, source_entree: direct ? "direct" : "scan",
+    prix_entree: entree, source_entree: direct ? "direct" : "scan", dernier_prix: entree,
     central_pct: o.central_pct, bas_pct: o.bas_pct, haut_pct: o.haut_pct, cout_pct: o.cout_pct,
   });
-  sauverTests(); rendreTests();
-  $("enCours").scrollIntoView({behavior: "smooth", block: "start"});
+  sauverTests(); rendreReponse(); rendreTests();
+  toast(`Test lancé : ${sym}, ${LIB[duree]}, ${eur(mise(), false)}`);
 }
 async function verifierTests() {
   let change = false;
   for (const t of mesTests) {
-    if (t.fin || Date.now() < t.echeance) continue;
-    let p = await prixDirect(t.marche), source = "direct";
+    if (t.fin) continue;
+    const du = Date.now() >= t.echeance;
+    let p = directOK === false && !du ? null : await prixDirect(t.marche), source = "direct";
     if (p == null) {
-      if (data && new Date(data.genere_le).getTime() >= t.echeance) { p = prixScan(t.symbole); source = "scan"; }
-      else continue; // on attend le prochain scan
+      const ps = prixScan(t.symbole), scanApres = data && new Date(data.genere_le).getTime() >= t.echeance;
+      if (!du) { if (ps && data && new Date(data.genere_le).getTime() > t.debut) { t.dernier_prix = ps; change = true; } continue; }
+      if (!scanApres) continue; // on attend le prochain scan
+      p = ps; source = "scan";
     }
     if (p == null) continue;
+    if (!du) { t.dernier_prix = p; change = true; continue; }
     const reel = (p / t.prix_entree - 1) * 100 - t.cout_pct;
-    Object.assign(t, {fin: Date.now(), prix_sortie: p, source_sortie: source, reel_pct: reel,
+    Object.assign(t, {fin: Date.now(), prix_sortie: p, dernier_prix: p, source_sortie: source, reel_pct: reel,
       bon_sens: (reel > 0) === (t.central_pct > 0), dans_fourchette: reel >= t.bas_pct && reel <= t.haut_pct});
     change = true;
   }
   if (change) sauverTests();
   rendreTests();
+  if (onglet === "test") rendreReponse();
 }
 function rendreTests() {
-  const enCours = mesTests.filter(t => !t.fin), finis = mesTests.filter(t => t.fin);
+  const enCours = mesTests.filter(t => !t.fin), finis = mesTests.filter(t => t.fin), simple = mode === "simple";
   $("enCours").innerHTML = enCours.length ? enCours.map(t => {
-    const reste = Math.max(0, t.echeance - Date.now()), mn = Math.ceil(reste / 60000);
-    const rest = reste <= 0 ? "vérification au prochain prix…" : mn >= 60 ? `encore ${Math.floor(mn / 60)} h ${mn % 60} min` : `encore ${mn} min`;
-    return `<div class="test"><span class="t1">${esc(t.symbole)} · ${LIB[t.duree]} · ${eur(t.mise, false)}${t.hors ? `<span class="hors">hors conseil</span>` : ""}</span><span class="mute">${rest}</span>
-      <span class="t2">Entrée ${prix(t.prix_entree)} € (${t.source_entree === "direct" ? "prix en direct" : "prix du scan"}) · prévu ${eur(t.mise * t.central_pct / 100)}, fourchette ${eur(t.mise * t.bas_pct / 100)} à ${eur(t.mise * t.haut_pct / 100)}</span>
+    const g = gainActuel(t);
+    return `<div class="test"><span class="t1">${esc(t.symbole)} · ${LIB[t.duree]} · ${eur(t.mise, false)}</span><span class="verdictTest ${cls(g)}">${g == null ? "—" : eur(g)}</span>
+      <span class="t2">${resteTxt(t)}${simple ? "" : ` · entrée ${prix(t.prix_entree)} € (${t.source_entree === "direct" ? "prix en direct" : "prix du scan"}) · prévu ${eur(t.mise * t.central_pct / 100)}, fourchette ${eur(t.mise * t.bas_pct / 100)} à ${eur(t.mise * t.haut_pct / 100)}`}</span>
       <span class="t2"><button class="petit" data-suppr="${esc(t.id)}">Annuler</button></span></div>`;
-  }).join("") : `<p class="mute">Aucun test en cours. Choisis une durée et lance un test.</p>`;
+  }).join("") : `<p class="mute">Aucun test en cours. Appuie sur « Tester » sous une crypto.</p>`;
   if (!finis.length) { $("termines").innerHTML = `<p class="mute">Les résultats apparaîtront ici à la fin de chaque test.</p>`; return; }
   const tot = finis.reduce((s, t) => s + t.mise * t.reel_pct / 100, 0), prevu = finis.reduce((s, t) => s + t.mise * t.central_pct / 100, 0);
   const bons = finis.filter(t => t.bon_sens).length;
-  $("termines").innerHTML = `<div class="bilan">${tuile("Mes tests", finis.length, `${Math.round(100 * bons / finis.length)} % dans le bon sens`)}${tuile("Prévu au total", eur(prevu))}${tuile("Réel au total", eur(tot), "frais compris")}</div>` +
+  $("termines").innerHTML = `<div class="bilan">${tuile("Total de mes tests", eur(tot), `${finis.length} tests · ${bons} gagnés dans le bon sens`)}${simple ? "" : tuile("Prévu au total", eur(prevu))}</div>` +
     finis.slice(0, 40).map(t => {
       const r = t.mise * t.reel_pct / 100;
       return `<div class="test"><span class="t1">${esc(t.symbole)} · ${LIB[t.duree]} · ${eur(t.mise, false)}${t.hors ? `<span class="hors">hors conseil</span>` : ""}</span><span class="verdictTest ${cls(r)}">${eur(r)}</span>
-        <span class="t2">Prévu ${eur(t.mise * t.central_pct / 100)} · réel ${eur(r)} · ${t.dans_fourchette ? "dans la fourchette" : "hors fourchette"} · ${t.bon_sens ? "bon sens" : "mauvais sens"}</span>
-        <span class="t2">${heure(t.debut)} → ${heure(t.fin)} · ${prix(t.prix_entree)} → ${prix(t.prix_sortie)} €</span></div>`;
+        <span class="t2">${simple ? `${t.dans_fourchette ? "Comme prévu" : "Hors de la fourchette prévue"} (entre ${eur(t.mise * t.bas_pct / 100)} et ${eur(t.mise * t.haut_pct / 100)})` : `Prévu ${eur(t.mise * t.central_pct / 100)} · réel ${eur(r)} · ${t.dans_fourchette ? "dans la fourchette" : "hors fourchette"} · ${t.bon_sens ? "bon sens" : "mauvais sens"}`}</span>
+        <span class="t2">${heure(t.debut)} → ${heure(t.fin)}${simple ? "" : ` · ${prix(t.prix_entree)} → ${prix(t.prix_sortie)} €`}</span></div>`;
     }).join("") + `<button class="petit" id="effacer">Effacer mes tests terminés</button>`;
 }
 
@@ -506,8 +571,9 @@ async function charger() {
   } catch (e) { $("maj").textContent = "Impossible de charger les signaux. Réessaie dans un instant."; }
 }
 
-$("mSimple").addEventListener("click", () => { mode = "simple"; ecrire("pulse_mode", mode); majModes(); if (ouvert) rendreFiche(); });
-$("mExpert").addEventListener("click", () => { mode = "expert"; ecrire("pulse_mode", mode); majModes(); if (ouvert) rendreFiche(); });
+const changerMode = m => { mode = m; ecrire("pulse_mode", mode); majModes(); if (data) rendreListe(); if (ouvert) rendreFiche(); if (onglet === "test") { rendreReponse(); rendreTests(); } };
+$("mSimple").addEventListener("click", () => changerMode("simple"));
+$("mExpert").addEventListener("click", () => changerMode("expert"));
 document.querySelectorAll(".filtres button").forEach(b => b.addEventListener("click", () => {
   filtre = b.dataset.f;
   document.querySelectorAll(".filtres button").forEach(x => x.setAttribute("aria-pressed", x === b));
@@ -521,13 +587,13 @@ $("tSignaux").addEventListener("click", () => montrer("signaux"));
 $("tTest").addEventListener("click", () => montrer("test"));
 $("tJournal").addEventListener("click", () => montrer("journal"));
 $("durees").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; duree = b.dataset.d; ecrire("pulse_duree", duree); rendreDurees(); rendreReponse(); });
-$("reponse").addEventListener("click", e => { const b = e.target.closest("[data-lancer]"); if (b) { b.disabled = true; lancer(b.dataset.lancer, b.dataset.hors === "1"); } });
+$("reponse").addEventListener("click", e => { const b = e.target.closest("[data-lancer]"); if (b) { b.disabled = true; b.textContent = "…"; lancer(b.dataset.lancer, b.dataset.hors === "1"); } });
 $("vTest").addEventListener("click", e => {
   const s = e.target.closest("[data-suppr]");
   if (s) { mesTests = mesTests.filter(t => t.id !== s.dataset.suppr); sauverTests(); rendreTests(); }
   if (e.target.id === "effacer") { mesTests = mesTests.filter(t => !t.fin); sauverTests(); rendreTests(); }
 });
-const majMise = v => { ecrire("pulse_mise", v); $("mise").value = v; if (onglet === "test") { rendreReponse(); rendreTests(); } if (onglet === "journal") rendreJournal(); if (ouvert) rendreFiche(); };
+const majMise = v => { ecrire("pulse_mise", v); $("mise").value = v; if (data) rendreListe(); if (onglet === "test") { rendreReponse(); rendreTests(); } if (onglet === "journal") rendreJournal(); if (ouvert) rendreFiche(); };
 $("mise").value = mise();
 $("mise").addEventListener("change", e => majMise(Math.max(1, parseFloat(e.target.value) || 10)));
 document.querySelectorAll(".rap button").forEach(b => b.addEventListener("click", () => majMise(b.dataset.m)));
