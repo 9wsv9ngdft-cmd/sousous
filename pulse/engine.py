@@ -70,7 +70,7 @@ def couche_technique(bougies):
         ecart = (prix / ref - 1) * 100
         brut += 1.5 if prix > ref else -1.5
         (pos if prix > ref else neg).append(f"le prix est {'au-dessus' if prix > ref else 'en dessous'} de sa {nom_ref} ({ecart:+.0f} %)")
-        details.append(f"Fond : {fond} ({nom_ref} {fr(ref, 4 if ref < 1 else 2)})")
+        details.append(f"Fond : {fond} ({nom_ref} {fr(ref, 2) if ref >= 1 else f'{ref:.3g}'.replace('.', ',')})")
         infos["tendance_fond"] = fond
 
     # b) Journalier : EMA 50
@@ -218,16 +218,20 @@ def couche_flux(stable):
         s = -1
     else:
         s = 0
-    sens = "entre" if v7 > 0 else "sort"
-    p = f"de l'argent {sens} dans la crypto via les stablecoins ({fr(v7, 1, True)} % en 7 jours)" if s else ""
+    sens = "entre dans" if v7 > 0 else "sort de"
+    p = f"de l'argent {sens} la crypto via les stablecoins ({fr(v7, 1, True)} % en 7 jours)" if s else ""
     return {"score": s, "detail": f"Stablecoins : {fr(stable['total_usd'] / 1e9, 0)} Md$, {fr(v7, 2, True)} % sur 7 j, "
                                   f"{fr(stable['variation_30j_pct'], 2, True)} % sur 30 j", "phrase": p}
 
 
 # --------------------------------------------------------------------------- 4. On-chain (DeFi)
-def couche_onchain(tvl_30j, prix_30j, chaine):
+def couche_onchain(tvl_30j, prix_30j, chaine, symbole=""):
+    if symbole == "BTC":
+        return indispo("on-chain du bitcoin : source payante nécessaire (CryptoQuant, Glassnode)")
+    if not chaine:
+        return indispo("pas de réseau DeFi propre à cette crypto")
     if tvl_30j is None or prix_30j is None:
-        return indispo("pas de réseau DeFi associé (BTC : clé on-chain payante nécessaire)")
+        return indispo(f"données DeFi du réseau {chaine} indisponibles")
     net = tvl_30j - prix_30j
     if net > 10:
         s = 2

@@ -93,7 +93,7 @@ def analyser(cfg, src, univers, marche, maintenant, params, demo_bougies=None):
             "derives": engine.couche_derives((marche.get("derives") or {}).get(a["symbole"])) if marche.get("derives") is not None
             else engine.indispo("Hyperliquid indisponible"),
             "flux": engine.couche_flux(marche.get("stablecoins")),
-            "onchain": engine.couche_onchain(tvl, prix_30j, chaine),
+            "onchain": engine.couche_onchain(tvl, prix_30j, chaine, a["symbole"]),
             "sentiment": engine.couche_sentiment(marche.get("fear_greed"), tech.get("score")),
             "macro": engine.couche_macro(marche.get("macro")),
             "actualite": engine.couche_actualite(actualites.get(a["symbole"]) if actualites is not None else None),
