@@ -1,0 +1,25 @@
+{
+  "plateforme": "bitvavo",
+  "horizon": "4h",
+  "top": 30,
+  "volume_min_eur": 250000,
+  "capital_eur": 1000,
+  "risque_pct": 1.0,
+  "seuil_achat": 70,
+  "seuil_achat_prudent": 80,
+  "seuil_vente": 30,
+  "spread_max_pct": 0.2,
+  "frais_pct": {
+    "bitvavo_usdc": 0.05,
+    "bitvavo_eur_taker": 0.25,
+    "coinbase": 0.50,
+    "kraken": 0.80,
+    "trustwallet": 1.05
+  },
+  "cles": {
+    "cryptopanic": "",
+    "fred": "",
+    "telegram_jeton": "",
+    "telegram_chat": ""
+  }
+}

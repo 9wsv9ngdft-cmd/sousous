@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a1220">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pulse 2027">
+<title>Pulse 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--disp:"Space Grotesk",Inter,system-ui,sans-serif;--bg:#0a1220;--panel:#111c30;--line:#1f2d47;--ink:#e8eef8;--mute:#8fa0bd;--buy:#22c55e;--sell:#f43f5e;--wait:#f5b301;--accent:#38bdf8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+h1,h2,h3,.num{font-family:var(--disp)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin-bottom:14px}
+header h1{font-size:34px;line-height:1.05;margin:0}
+header p{margin:2px 0 0;color:var(--mute);font-size:14px}
+.modes{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:3px}
+.modes button{border:0;background:none;padding:10px 16px;border-radius:9px;min-height:44px;color:var(--mute);font-weight:600}
+.modes button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.demo{background:#3b2a00;color:#ffd666;border:1px solid #6b4e00;border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:14px}
+.marche{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:16px}
+.tuile{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.tuile small{display:block;color:var(--mute);font-size:13px}
+.tuile b{font-family:var(--disp);font-size:20px}
+</style>
+<div class="wrap">
+<header>
+  <div>
+    <h1>Pulse 2027</h1>
+    <p id="maj">Chargement des signaux…</p>
+  </div>
+  <div class="modes" role="group" aria-label="Mode d'affichage">
+    <button id="mSimple" aria-pressed="true">Simple</button>
+    <button id="mExpert" aria-pressed="false">Expert</button>
+  </div>
+</header>
+<div id="demo" class="demo" hidden>Données simulées (mode démo). Les vrais signaux apparaîtront après le premier scan automatique.</div>
+<section class="marche" id="marche" aria-label="Contexte de marché"></section>
+
+<style>
+.filtres{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.filtres button{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:8px 14px;min-height:44px;color:var(--mute)}
+.filtres button[aria-pressed=true]{border-color:var(--ink);color:var(--ink)}
+.filtres input{flex:1 1 140px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:44px;font-size:16px}
+.liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.carte{display:grid;grid-template-columns:1fr auto;gap:4px 10px;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;min-height:44px}
+.carte:hover{border-color:#36507d}
+.carte .sym{font-family:var(--disp);font-size:22px;font-weight:700}
+.carte .px{color:var(--mute);font-size:14px}
+.pill{justify-self:end;align-self:start;font-weight:700;font-size:13px;padding:4px 10px;border-radius:999px;color:#06101e}
+.ACHETER{background:var(--buy)}.VENDRE{background:var(--sell)}.ATTENDRE{background:var(--wait)}
+.barre{grid-column:1/-1;height:6px;background:#1b2840;border-radius:3px;overflow:hidden}
+.barre i{display:block;height:100%;border-radius:3px}
+.carte .r1{grid-column:1/-1;color:var(--mute);font-size:14px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.vide{color:var(--mute);padding:20px 0}
+</style>
+<div class="filtres" role="group" aria-label="Filtrer">
+  <button data-f="tous" aria-pressed="true">Tous</button>
+  <button data-f="ACHETER" aria-pressed="false">Acheter</button>
+  <button data-f="VENDRE" aria-pressed="false">Vendre</button>
+  <button data-f="ATTENDRE" aria-pressed="false">Attendre</button>
+  <input id="cherche" type="search" placeholder="Chercher une crypto" aria-label="Chercher une crypto">
+</div>
+<section class="liste" id="liste" aria-live="polite"></section>
+
+<style>
+.fond{position:fixed;inset:0;background:rgba(3,7,15,.7);display:none;align-items:flex-end;justify-content:center;z-index:10}
+.fond.ouvert{display:flex}
+.fiche{background:var(--bg);border:1px solid var(--line);border-radius:18px 18px 0 0;width:min(760px,100%);max-height:92vh;overflow-y:auto;padding:18px 18px calc(18px + env(safe-area-inset-bottom))}
+@media(min-width:800px){.fond{align-items:center}.fiche{border-radius:18px}}
+.fiche .haut{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.fiche .haut h2{margin:0;font-size:26px}
+.fermer{border:1px solid var(--line);background:var(--panel);border-radius:10px;min-width:44px;min-height:44px;font-size:20px}
+.verdict{font-family:var(--disp);font-size:52px;font-weight:700;line-height:1;margin:16px 0 4px}
+.verdict.ACHETER,.verdict.VENDRE,.verdict.ATTENDRE{background:none}
+.verdict.ACHETER{color:var(--buy)}.verdict.VENDRE{color:var(--sell)}.verdict.ATTENDRE{color:var(--wait)}
+.score{color:var(--mute);margin-bottom:12px}
+.score b{color:var(--ink);font-size:22px;font-family:var(--disp)}
+.raisons{margin:0 0 14px;padding-left:20px}
+.raisons li{margin-bottom:6px}
+.contre{color:var(--mute);font-size:14px;border-left:3px solid var(--line);padding-left:10px;margin-bottom:14px}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:12px 0}
+.calc div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.calc small{display:block;color:var(--mute);font-size:13px}
+.calc b{font-family:var(--disp);font-size:18px}
+.capital{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--mute);font-size:14px}
+.capital input{width:110px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px;font-size:16px;min-height:44px}
+svg.graph{width:100%;height:auto;display:block;margin:10px 0}
+.matrice{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+.matrice td{border-top:1px solid var(--line);padding:8px 4px;vertical-align:top}
+.matrice .nom{font-weight:600;white-space:nowrap}
+.jauge{position:relative;height:8px;background:#1b2840;border-radius:4px;width:110px;margin-top:6px}
+.jauge::after{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:var(--mute)}
+.jauge i{position:absolute;top:0;bottom:0;border-radius:4px}
+.det{color:var(--mute)}
+.veto{background:#2a1d00;border:1px solid #5c4300;color:#ffd666;border-radius:10px;padding:8px 12px;margin:10px 0;font-size:14px}
+.ind{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.ind span{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:4px 8px;font-size:13px;color:var(--mute)}
+@media(max-width:600px){.matrice .det{display:block}.matrice td{display:block;border:0;padding:2px 0}.matrice tr{display:block;border-top:1px solid var(--line);padding:8px 0}}
+</style>
+<div class="fond" id="fond" role="dialog" aria-modal="true" aria-labelledby="ficheTitre">
+  <div class="fiche" id="fiche"></div>
+</div>
+
+<style>
+footer{color:var(--mute);font-size:13px;margin:28px 0 10px;border-top:1px solid var(--line);padding-top:12px}
+footer p{margin:4px 0}
+</style>
+<footer>
+  <p id="avert">Outil d'aide à la décision : analyses techniques et indicateurs, pas un conseil en investissement. Aucun gain n'est garanti. Le bot ne passe aucun ordre.</p>
+  <p id="erreurs"></p>
+</footer>
+</div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const nf = (x, d = 2) => x == null ? "—" : Number(x).toLocaleString("fr-FR", {maximumFractionDigits: d, minimumFractionDigits: 0});
+const prix = x => x == null ? "—" : Number(x).toLocaleString("fr-FR", {maximumSignificantDigits: x >= 1 ? 6 : 4});
+const couleur = v => v === "ACHETER" ? "var(--buy)" : v === "VENDRE" ? "var(--sell)" : "var(--wait)";
+const lire = (k, d) => { try { return localStorage.getItem(k) ?? d; } catch { return d; } };
+const ecrire = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+
+let data = null, mode = lire("pulse_mode", "simple"), filtre = "tous", ouvert = null;
+
+function majModes() {
+  $("mSimple").setAttribute("aria-pressed", mode === "simple");
+  $("mExpert").setAttribute("aria-pressed", mode === "expert");
+}
+
+function tuile(titre, valeur, sous = "") {
+  return `<div class="tuile"><small>${esc(titre)}</small><b>${esc(valeur)}</b>${sous ? `<small>${esc(sous)}</small>` : ""}</div>`;
+}
+
+function rendreMarche() {
+  const m = data.marche, t = [];
+  if (m.fear_greed) t.push(tuile("Fear & Greed", m.fear_greed.valeur, m.fear_greed.libelle));
+  if (m.stablecoins) t.push(tuile("Stablecoins, 7 jours", (m.stablecoins.variation_7j_pct >= 0 ? "+" : "") + nf(m.stablecoins.variation_7j_pct) + " %", nf(m.stablecoins.total_usd / 1e9, 0) + " Md$ en circulation"));
+  const n = data.actifs.reduce((a, x) => (a[x.verdict] = (a[x.verdict] || 0) + 1, a), {});
+  t.push(tuile("Signaux", `${n.ACHETER || 0} achat · ${n.VENDRE || 0} vente`, `${data.actifs.length} cryptos analysées`));
+  const e = m.prochains_evenements?.[0];
+  if (e) t.push(tuile("Prochain événement", new Date(e.date).toLocaleDateString("fr-FR", {day: "numeric", month: "short"}), e.titre));
+  $("marche").innerHTML = t.join("");
+}
+
+function rendreListe() {
+  const q = $("cherche").value.trim().toUpperCase();
+  const liste = data.actifs.filter(a => (filtre === "tous" || a.verdict === filtre) && (!q || a.symbole.includes(q)));
+  $("liste").innerHTML = liste.length ? liste.map(a => `
+    <button class="carte" data-s="${esc(a.symbole)}">
+      <span><span class="sym">${esc(a.symbole)}</span> <span class="px">${prix(a.prix)} €${a.variation_24h != null ? ` · ${a.variation_24h >= 0 ? "+" : ""}${nf(a.variation_24h)} %` : ""}</span></span>
+      <span class="pill ${a.verdict}">${a.verdict}</span>
+      <span class="barre"><i style="width:${a.score ?? 0}%;background:${couleur(a.verdict)}"></i></span>
+      <span class="r1">${a.score ?? "—"}/100 · ${esc(a.raisons[0] || "")}</span>
+    </button>`).join("") : `<p class="vide">Aucune crypto ne correspond.</p>`;
+}
+
+function sparkline(b, rq) {
+  const W = 640, H = 120, c = b.map(x => x[4]);
+  let lo = Math.min(...c), hi = Math.max(...c);
+  if (rq) { lo = Math.min(lo, rq.stop); hi = Math.max(hi, rq.objectif); }
+  const y = v => H - 8 - (v - lo) / (hi - lo || 1) * (H - 16), x = i => i / (c.length - 1) * W;
+  const pts = c.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(" ");
+  const lignes = rq ? `<line x1="0" x2="${W}" y1="${y(rq.objectif)}" y2="${y(rq.objectif)}" stroke="var(--buy)" stroke-dasharray="5 5"/><line x1="0" x2="${W}" y1="${y(rq.stop)}" y2="${y(rq.stop)}" stroke="var(--sell)" stroke-dasharray="5 5"/>` : "";
+  return `<svg class="graph" viewBox="0 0 ${W} ${H}" role="img" aria-label="Évolution du prix sur les 60 dernières bougies de 4 heures">${lignes}<polyline points="${pts}" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round"/></svg>`;
+}
+
+function bougies(b, rq) {
+  const W = 680, H = 260, pad = 4;
+  let lo = Math.min(...b.map(x => x[3])), hi = Math.max(...b.map(x => x[2]));
+  if (rq) { lo = Math.min(lo, rq.stop); hi = Math.max(hi, rq.objectif); }
+  const y = v => pad + (hi - v) / (hi - lo || 1) * (H - 2 * pad - 18), pas = W / b.length;
+  const corps = b.map((k, i) => {
+    const [, o, h, l, c] = k, cx = i * pas + pas / 2, col = c >= o ? "var(--buy)" : "var(--sell)";
+    return `<line x1="${cx}" x2="${cx}" y1="${y(h)}" y2="${y(l)}" stroke="${col}"/><rect x="${cx - pas * .35}" y="${Math.min(y(o), y(c))}" width="${pas * .7}" height="${Math.max(1, Math.abs(y(o) - y(c)))}" fill="${col}"/>`;
+  }).join("");
+  const niv = rq ? [["Objectif", rq.objectif, "var(--buy)"], ["Entrée", rq.entree, "var(--ink)"], ["Stop", rq.stop, "var(--sell)"]].map(([n, v, c]) =>
+    `<line x1="0" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="${c}" stroke-dasharray="4 4" opacity=".8"/><text x="${W - 4}" y="${y(v) - 4}" fill="${c}" font-size="13" text-anchor="end">${n} ${prix(v)}</text>`).join("") : "";
+  const d0 = new Date(b[0][0]).toLocaleDateString("fr-FR", {day: "numeric", month: "short"}), d1 = new Date(b[b.length - 1][0]).toLocaleDateString("fr-FR", {day: "numeric", month: "short"});
+  return `<svg class="graph" viewBox="0 0 ${W} ${H}" role="img" aria-label="Graphique en bougies de 4 heures">${corps}${niv}<text x="0" y="${H - 2}" fill="var(--mute)" font-size="13">${d0}</text><text x="${W}" y="${H - 2}" fill="var(--mute)" font-size="13" text-anchor="end">${d1}</text></svg>`;
+}
+
+function calcul(a) {
+  const rq = a.risque;
+  if (!rq) return "";
+  const cap = parseFloat(lire("pulse_capital", "1000")) || 1000, rp = parseFloat(lire("pulse_risque", "1")) || 1;
+  const taille = Math.min(cap, cap * rp / 100 / (rq.stop_pct / 100));
+  const net = taille * (rq.gain_pct - rq.cout_pct) / 100, perte = taille * (rq.stop_pct + rq.cout_pct) / 100;
+  return `
+    <div class="calc">
+      <div><small>Objectif</small><b>${prix(rq.objectif)}</b><small>+${nf(rq.gain_pct)} %</small></div>
+      <div><small>Stop-loss</small><b>${prix(rq.stop)}</b><small>−${nf(rq.stop_pct)} %</small></div>
+      <div><small>Frais aller-retour</small><b>${nf(rq.cout_pct)} %</b><small>${esc(a.paire_frais)}</small></div>
+      <div><small>Gain net si objectif</small><b>+${nf(net)} €</b><small>sur ${nf(taille, 0)} € engagés</small></div>
+      <div><small>Perte si stop</small><b>−${nf(perte)} €</b><small>frais compris</small></div>
+    </div>
+    <div class="capital">
+      <label for="cap">Capital (€)</label><input id="cap" type="number" inputmode="decimal" min="10" step="10" value="${cap}">
+      <label for="rsk">Risque par trade (%)</label><input id="rsk" type="number" inputmode="decimal" min="0.1" max="10" step="0.1" value="${rp}">
+    </div>`;
+}
+
+function matrice(a) {
+  return `<table class="matrice"><tbody>${Object.entries(a.couches).map(([k, c]) => {
+    const s = c.score, larg = s == null ? 0 : Math.abs(s) / 2 * 50, gauche = s == null ? 50 : s >= 0 ? 50 : 50 - larg;
+    const col = s == null ? "transparent" : s > 0 ? "var(--buy)" : s < 0 ? "var(--sell)" : "var(--mute)";
+    return `<tr><td class="nom">${esc(c.nom)}<br><small class="det">${c.poids} pts · ${s == null ? "indisponible" : (s > 0 ? "+" : "") + nf(s)}</small><div class="jauge"><i style="left:${gauche}%;width:${larg}%;background:${col}"></i></div></td><td class="det">${esc(c.detail)}</td></tr>`;
+  }).join("")}</tbody></table>`;
+}
+
+function rendreFiche() {
+  const a = data.actifs.find(x => x.symbole === ouvert);
+  if (!a) return fermer();
+  const ind = a.indicateurs || {};
+  const tags = [ind.rsi_4h != null && `RSI 4 h ${nf(ind.rsi_4h, 0)}`, ind.adx_12h != null && `ADX 12 h ${nf(ind.adx_12h, 0)}`,
+    a.tendance_fond && `Fond ${a.tendance_fond}`, ind.compression_bollinger && "Compression Bollinger", ind.chandelier,
+    `Spread ${nf(a.spread_pct, 3)} %`, `Seuil d'achat ${a.seuil_achat}`].filter(Boolean);
+  $("fiche").innerHTML = `
+    <div class="haut"><h2 id="ficheTitre">${esc(a.symbole)} <span class="px" style="font-size:16px;color:var(--mute)">${prix(a.prix)} €</span></h2><button class="fermer" id="fermer" aria-label="Fermer">×</button></div>
+    <div class="verdict ${a.verdict}">${a.verdict}</div>
+    <div class="score"><b>${a.score ?? "—"}</b>/100 · horizon ${esc(data.horizon)}</div>
+    ${a.veto.length ? `<div class="veto">${a.veto.map(esc).join("<br>")}</div>` : ""}
+    <ol class="raisons">${a.raisons.map(r => `<li>${esc(r)}</li>`).join("")}</ol>
+    ${a.point_contraire ? `<div class="contre">À l'inverse : ${esc(a.point_contraire)}</div>` : ""}
+    ${mode === "expert" ? bougies(a.bougies_4h, a.risque) : sparkline(a.bougies_4h, a.risque)}
+    ${calcul(a)}
+    ${mode === "expert" ? `<h3>Les 8 couches</h3>${matrice(a)}<div class="ind">${tags.map(t => `<span>${esc(t)}</span>`).join("")}</div>` : ""}`;
+  $("fermer").addEventListener("click", fermer);
+  for (const [id, cle] of [["cap", "pulse_capital"], ["rsk", "pulse_risque"]]) {
+    $(id).addEventListener("change", e => { ecrire(cle, e.target.value); rendreFiche(); $(id).focus(); });
+  }
+}
+
+function ouvrir(s) { ouvert = s; rendreFiche(); $("fond").classList.add("ouvert"); $("fermer").focus(); }
+function fermer() { ouvert = null; $("fond").classList.remove("ouvert"); }
+
+function tout() {
+  if (!data) return;
+  const d = new Date(data.genere_le), min = Math.round((Date.now() - d) / 60000);
+  $("maj").textContent = `Mis à jour ${min < 60 ? `il y a ${min} min` : d.toLocaleString("fr-FR", {dateStyle: "short", timeStyle: "short"})} · prix ${data.source_prix} · frais ${data.plateforme}`;
+  $("demo").hidden = !data.demo;
+  $("avert").textContent = data.avertissement;
+  $("erreurs").textContent = data.erreurs?.length ? "Sources indisponibles lors du dernier scan : " + data.erreurs.join(" · ") : "";
+  rendreMarche(); rendreListe(); if (ouvert) rendreFiche();
+}
+
+async function charger() {
+  try {
+    const r = await fetch("data/signals.json?t=" + Date.now(), {cache: "no-store"});
+    data = await r.json(); tout();
+  } catch (e) { $("maj").textContent = "Impossible de charger les signaux. Réessaie dans un instant."; }
+}
+
+$("mSimple").addEventListener("click", () => { mode = "simple"; ecrire("pulse_mode", mode); majModes(); if (ouvert) rendreFiche(); });
+$("mExpert").addEventListener("click", () => { mode = "expert"; ecrire("pulse_mode", mode); majModes(); if (ouvert) rendreFiche(); });
+document.querySelectorAll(".filtres button").forEach(b => b.addEventListener("click", () => {
+  filtre = b.dataset.f;
+  document.querySelectorAll(".filtres button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  rendreListe();
+}));
+$("cherche").addEventListener("input", rendreListe);
+$("liste").addEventListener("click", e => { const c = e.target.closest(".carte"); if (c) ouvrir(c.dataset.s); });
+$("fond").addEventListener("click", e => { if (e.target === $("fond")) fermer(); });
+addEventListener("keydown", e => { if (e.key === "Escape") fermer(); });
+majModes(); charger(); setInterval(charger, 10 * 60 * 1000);
+}
+</script>
+</body>
+</html>

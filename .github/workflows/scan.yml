@@ -1,0 +1,40 @@
+name: Scan Pulse 2027
+
+# Lance le scan toutes les heures et publie docs/data/signals.json (lu par la page GitHub Pages).
+on:
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: scan
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Scan des cryptos
+        env:
+          CRYPTOPANIC_KEY: ${{ secrets.CRYPTOPANIC_KEY }}
+          FRED_KEY: ${{ secrets.FRED_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python run.py
+      - name: Publication des signaux
+        run: |
+          git config user.name "pulse-bot"
+          git config user.email "pulse-bot@users.noreply.github.com"
+          git add docs/data/signals.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Signaux du $(date -u '+%Y-%m-%d %H:%M') UTC"
+          git pull --rebase origin main
+          git push

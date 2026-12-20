@@ -1,0 +1,8 @@
+{
+  "_aide": "Ajoute ici les événements à surveiller. Dates en UTC (AAAA-MM-JJ ou AAAA-MM-JJTHH:MM:SSZ). Les décisions de la Fed 2027 sont déjà intégrées dans le code. Pour les déblocages de jetons, consulte CryptoRank ou Tokenomist et indique la part de l'offre débloquée (pct_offre) ou sa valeur en dollars (valeur_usd).",
+  "_exemple_macro": {"date": "2027-01-13T13:30:00Z", "titre": "Inflation américaine (CPI) : recopie la vraie date depuis bls.gov"},
+  "macro": [],
+  "deblocages": [
+    {"symbole": "EXEMPLE", "date": "2027-01-15", "pct_offre": 2.5, "valeur_usd": 0, "note": "ligne d'exemple, à remplacer"}
+  ]
+}
