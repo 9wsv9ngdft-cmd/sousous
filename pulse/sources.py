@@ -365,8 +365,13 @@ def yahoo_bougies(ticker, intervalle="1d", periode="5y"):
     return bougies, r.get("meta", {})
 
 
-def yahoo_actualites(ticker):
-    titres = lire_rss(f"https://feeds.finance.yahoo.com/rss/2.0/headline?s={ticker}&region=US&lang=en-US")
+def yahoo_actualites(ticker, nom=""):
+    """Titres Yahoo Finance d'une action, en ne gardant que ceux qui citent l'entreprise
+    (le flux mélange parfois des articles sans rapport)."""
+    tous = lire_rss(f"https://feeds.finance.yahoo.com/rss/2.0/headline?s={ticker}&region=US&lang=en-US")
+    mots = {m for m in re.split(r"[\s()'’]+", nom) if len(m) >= 3} | {ticker.split(".")[0]}
+    motifs = [re.compile(rf"(?<![A-Za-z]){re.escape(m)}(?![A-Za-z])", re.I) for m in mots]
+    titres = [t for t in tous if any(m.search(t) for m in motifs)]
     r = {"titres": titres[:5], "positif": 0, "negatif": 0, "grave": None}
     for t in titres[:15]:
         p, n = _ton(t)

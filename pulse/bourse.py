@@ -82,16 +82,16 @@ def analyser(cfg, macro, maintenant, erreurs, log=print):
         tech, infos, fond = engine.couche_technique(bougies, court="1 j", moyen="3 j")
         infos["atr_4h"] = infos.get("atr_1d")  # le plan de trade se calcule sur 1 jour
         news = None
-        if t["type"] in ("action", "etf"):
+        if t["type"] == "action":  # les flux des ETF sont trop généraux pour être utiles
             try:
-                news = sources.yahoo_actualites(t["ticker"])
+                news = sources.yahoo_actualites(t["ticker"], t["nom"])
             except ErreurSource:
                 news = None
         couches = {k: engine.indispo("ne s'applique pas à la bourse") for k in engine.POIDS}
         couches["technique"] = tech
         couches["sentiment"] = couche_sentiment_vix(vix)
         couches["macro"] = engine.couche_macro(macro)
-        couches["actualite"] = engine.couche_actualite(news) if news else engine.indispo("pas d'actualités pour ce titre")
+        couches["actualite"] = engine.couche_actualite(news) if news and news["titres"] else engine.indispo("pas d'actualité récente citant ce titre")
         couches["calendrier"] = engine.couche_calendrier(t["ticker"], 0, macro_evts, [], maintenant)
         prix = jour[-1][4]
         prec = jour[-2][4]

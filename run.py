@@ -232,7 +232,7 @@ def simuler_yahoo():
         return (b["1d"][-1200:] if intervalle == "1d" else b["1w"]), {"currency": "EUR" if "." in ticker else "USD"}
 
     sources.yahoo_bougies = fausses_bougies
-    sources.yahoo_actualites = lambda t: {"titres": [], "positif": 0, "negatif": 0, "grave": None}
+    sources.yahoo_actualites = lambda t, n="": {"titres": [], "positif": 0, "negatif": 0, "grave": None}
 
 
 # --------------------------------------------------------------------------- Programme principal
