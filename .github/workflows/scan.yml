@@ -1,9 +1,9 @@
 name: Scan Pulse 2027
 
-# Lance le scan toutes les heures et publie docs/data/signals.json (lu par la page GitHub Pages).
+# Lance le scan toutes les 15 minutes et publie docs/data/signals.json (lu par la page GitHub Pages).
 on:
   schedule:
-    - cron: "23 * * * *"
+    - cron: "*/15 * * * *"
   workflow_dispatch: {}
 
 permissions:

@@ -34,7 +34,7 @@ Une couche sans données est ignorée : le score est recalculé sur les couches 
 3. Après une ou deux minutes, la page est en ligne à l'adresse `https://9wsv9ngdft-cmd.github.io/sousous/`.
 4. Sur iPhone, ouvre ce lien dans Safari, puis **Partager → Sur l'écran d'accueil** pour l'avoir comme une appli.
 
-Le scan tourne tout seul toutes les heures (onglet **Actions**, workflow « Scan Pulse 2027 »). Pour le lancer tout de suite : **Actions → Scan Pulse 2027 → Run workflow**.
+Le scan tourne tout seul toutes les 15 minutes (GitHub peut le décaler de quelques minutes) (onglet **Actions**, workflow « Scan Pulse 2027 »). Pour le lancer tout de suite : **Actions → Scan Pulse 2027 → Run workflow**.
 
 Tant que le premier scan n'a pas tourné, la page affiche des données de démonstration, signalées par un bandeau jaune.
 
@@ -57,7 +57,7 @@ Python 3.10 ou plus récent suffit, sans aucune bibliothèque à installer.
 
 - `lancer_demo.bat` : démonstration avec des données simulées.
 - `lancer_scan.bat` : un scan réel, puis ouvre la page.
-- `lancer_surveillance.bat` : scan toutes les heures tant que la fenêtre reste ouverte.
+- `lancer_surveillance.bat` : scan toutes les 15 minutes tant que la fenêtre reste ouverte.
 
 Pour voir la page en local après un scan : `python -m http.server 8000 --directory docs`, puis ouvre `http://localhost:8000`.
 
