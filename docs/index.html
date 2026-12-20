@@ -5,19 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0a1220">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Pulse 2027">
+<meta http-equiv="Cache-Control" content="no-cache">
 <title>Pulse 2027</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--disp:"Space Grotesk",Inter,system-ui,sans-serif;--bg:#0a1220;--panel:#111c30;--line:#1f2d47;--ink:#e8eef8;--mute:#8fa0bd;--buy:#22c55e;--sell:#f43f5e;--wait:#f5b301;--accent:#38bdf8}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
 h1,h2,h3,.num{font-family:var(--disp)}
+h2{font-size:24px;margin:6px 0 10px}h3{font-size:18px;margin:18px 0 8px}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.wrap{max-width:1100px;margin:0 auto;padding:16px}
+.wrap{max-width:1100px;margin:0 auto;padding:16px 16px calc(96px + env(safe-area-inset-bottom))}
+.mute{color:var(--mute)}.plus{color:var(--buy)}.moins{color:var(--sell)}
+.scroll{overflow-x:auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -35,6 +41,14 @@ header p{margin:2px 0 0;color:var(--mute);font-size:14px}
 .tuile{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
 .tuile small{display:block;color:var(--mute);font-size:13px}
 .tuile b{font-family:var(--disp);font-size:20px}
+nav.onglets{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(3,1fr);background:#0d1728;border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom));z-index:5}
+nav.onglets button{border:0;background:none;min-height:52px;border-radius:10px;color:var(--mute);font-weight:600;font-size:15px}
+nav.onglets button[aria-selected=true]{color:var(--ink);background:var(--panel)}
+.miseBar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin-bottom:14px}
+.miseBar label{color:var(--mute);font-size:14px}
+.miseBar input{width:96px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px;font-size:16px;min-height:44px}
+.miseBar .rap{display:flex;gap:6px;flex-wrap:wrap}
+.miseBar .rap button{border:1px solid var(--line);background:none;border-radius:999px;padding:6px 12px;min-height:40px;color:var(--mute)}
 </style>
 <div class="wrap">
 <header>
@@ -48,8 +62,12 @@ header p{margin:2px 0 0;color:var(--mute);font-size:14px}
   </div>
 </header>
 <div id="demo" class="demo" hidden>Données simulées (mode démo). Les vrais signaux apparaîtront après le premier scan automatique.</div>
-<section class="marche" id="marche" aria-label="Contexte de marché"></section>
+<div class="miseBar">
+  <label for="mise">Ma mise</label><input id="mise" type="number" inputmode="decimal" min="1" step="1" value="10"><span class="mute">€</span>
+  <div class="rap"><button data-m="10">10 €</button><button data-m="50">50 €</button><button data-m="100">100 €</button></div>
+</div>
 
+<!-- ======================= Onglet Signaux ======================= -->
 <style>
 .filtres{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
 .filtres button{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:8px 14px;min-height:44px;color:var(--mute)}
@@ -67,15 +85,77 @@ header p{margin:2px 0 0;color:var(--mute);font-size:14px}
 .carte .r1{grid-column:1/-1;color:var(--mute);font-size:14px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .vide{color:var(--mute);padding:20px 0}
 </style>
-<div class="filtres" role="group" aria-label="Filtrer">
-  <button data-f="tous" aria-pressed="true">Tous</button>
-  <button data-f="ACHETER" aria-pressed="false">Acheter</button>
-  <button data-f="VENDRE" aria-pressed="false">Vendre</button>
-  <button data-f="ATTENDRE" aria-pressed="false">Attendre</button>
-  <input id="cherche" type="search" placeholder="Chercher une crypto" aria-label="Chercher une crypto">
-</div>
-<section class="liste" id="liste" aria-live="polite"></section>
+<section id="vSignaux">
+  <section class="marche" id="marche" aria-label="Contexte de marché"></section>
+  <div class="filtres" role="group" aria-label="Filtrer">
+    <button data-f="tous" aria-pressed="true">Tous</button>
+    <button data-f="ACHETER" aria-pressed="false">Acheter</button>
+    <button data-f="VENDRE" aria-pressed="false">Vendre</button>
+    <button data-f="ATTENDRE" aria-pressed="false">Attendre</button>
+    <input id="cherche" type="search" placeholder="Chercher une crypto" aria-label="Chercher une crypto">
+  </div>
+  <section class="liste" id="liste" aria-live="polite"></section>
+</section>
 
+<!-- ======================= Onglet Test ======================= -->
+<style>
+.durees{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:12px}
+.durees button{border:1px solid var(--line);background:var(--panel);border-radius:10px;min-height:48px;color:var(--mute);font-weight:600}
+.durees button[aria-pressed=true]{border-color:var(--ink);color:var(--ink);background:#1a2742}
+.avert{background:#2a1d00;border:1px solid #5c4300;color:#ffd666;border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px}
+.reponse{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.reponse .dit{font-family:var(--disp);font-size:22px;line-height:1.2;margin:0 0 8px}
+.option{display:grid;grid-template-columns:1fr auto;gap:6px 12px;border-top:1px solid var(--line);padding:12px 0}
+.option:first-of-type{border-top:0}
+.option .sym{font-family:var(--disp);font-size:20px;font-weight:700}
+.option .chiffres{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.option .chiffres div{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+.option .chiffres small{display:block;color:var(--mute);font-size:12px}
+.option .chiffres b{font-family:var(--disp)}
+.option .pq{grid-column:1/-1;color:var(--mute);font-size:14px}
+.lancer{border:0;background:var(--accent);color:#04121f;font-weight:700;border-radius:10px;padding:10px 14px;min-height:44px;align-self:start}
+.hors{font-size:12px;color:#ffd666;border:1px solid #5c4300;border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:middle}
+.test{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px;display:grid;grid-template-columns:1fr auto;gap:4px 10px}
+.test .t1{font-weight:600}
+.test .t2{grid-column:1/-1;color:var(--mute);font-size:14px}
+.test .verdictTest{font-family:var(--disp);font-weight:700;font-size:18px;text-align:right}
+.petit{border:1px solid var(--line);background:none;border-radius:8px;min-height:36px;padding:4px 10px;color:var(--mute);font-size:13px}
+</style>
+<section id="vTest" hidden>
+  <h2>Tester sans argent réel</h2>
+  <p class="mute" style="margin-top:-4px">Choisis une durée : le bot dit où il mettrait ta mise. À la fin, tu compares le prévu et le réel.</p>
+  <div class="durees" role="group" aria-label="Durée du test" id="durees"></div>
+  <div id="reponse"></div>
+  <h3>Mes tests en cours</h3>
+  <div id="enCours"></div>
+  <h3>Mes tests terminés</h3>
+  <div id="termines"></div>
+</section>
+
+<!-- ======================= Onglet Journal ======================= -->
+<style>
+.bilan{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-bottom:10px}
+.bilan .tuile b{font-size:22px}
+.tab{width:100%;border-collapse:collapse;font-size:14px}
+.tab th{color:var(--mute);font-weight:500;text-align:left;padding:6px 4px;border-bottom:1px solid var(--line)}
+.tab td{padding:8px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+.tab td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:9.5em;text-align:start}.stack td.n{text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:9em;margin-inline-start:-9.5em;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<section id="vJournal" hidden>
+  <h2>Journal du bot</h2>
+  <p class="mute" style="margin-top:-4px">Jour et nuit, à chaque scan, le bot « achète » en test sa meilleure option pour 1 h, 4 h, 12 h et 24 h avec 10 € fictifs, puis compare le prévu et le réel. Montants ramenés à ta mise.</p>
+  <div class="bilan" id="bilanBot"></div>
+  <div class="scroll"><table class="tab stack" id="tabBilan"></table></div>
+  <h3>Quand le bot disait « rien »</h3>
+  <p class="mute" id="rien"></p>
+  <h3>Derniers résultats</h3>
+  <div class="scroll"><table class="tab stack" id="tabJournal"></table></div>
+  <h3>Tests du bot en cours</h3>
+  <div class="scroll"><table class="tab stack" id="tabBotEnCours"></table></div>
+</section>
+
+<!-- ======================= Fiche détail ======================= -->
 <style>
 .fond{position:fixed;inset:0;background:rgba(3,7,15,.7);display:none;align-items:flex-end;justify-content:center;z-index:10}
 .fond.ouvert{display:flex}
@@ -125,27 +205,55 @@ footer p{margin:4px 0}
 </footer>
 </div>
 
+<nav class="onglets" role="tablist" aria-label="Sections">
+  <button role="tab" id="tSignaux" aria-selected="true" aria-controls="vSignaux">Signaux</button>
+  <button role="tab" id="tTest" aria-selected="false" aria-controls="vTest">Test</button>
+  <button role="tab" id="tJournal" aria-selected="false" aria-controls="vJournal">Journal</button>
+</nav>
+
 <script>
 {
+const VERSION = "1.1.0"; // à garder identique à pulse/__init__.py : l'appli se recharge seule quand ils diffèrent
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const nf = (x, d = 2) => x == null ? "—" : Number(x).toLocaleString("fr-FR", {maximumFractionDigits: d, minimumFractionDigits: 0});
+const eur = (x, signe = true) => x == null ? "—" : (signe && x > 0 ? "+" : x < 0 ? "−" : "") + Math.abs(x).toLocaleString("fr-FR", {minimumFractionDigits: 2, maximumFractionDigits: 2}) + " €";
+const cls = x => x > 0 ? "plus" : x < 0 ? "moins" : "";
 const prix = x => x == null ? "—" : Number(x).toLocaleString("fr-FR", {maximumSignificantDigits: x >= 1 ? 6 : 4});
 const couleur = v => v === "ACHETER" ? "var(--buy)" : v === "VENDRE" ? "var(--sell)" : "var(--wait)";
+const heure = d => new Date(d).toLocaleString("fr-FR", {weekday: "short", hour: "2-digit", minute: "2-digit"});
 const lire = (k, d) => { try { return localStorage.getItem(k) ?? d; } catch { return d; } };
 const ecrire = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+const lireJSON = (k, d) => { try { return JSON.parse(lire(k, "")) ?? d; } catch { return d; } };
+const DUREES = [["5min", "5 min", 5], ["1h", "1 h", 60], ["4h", "4 h", 240], ["12h", "12 h", 720], ["24h", "24 h", 1440]];
+const MIN = Object.fromEntries(DUREES.map(d => [d[0], d[2]])), LIB = Object.fromEntries(DUREES.map(d => [d[0], d[1]]));
 
-let data = null, mode = lire("pulse_mode", "simple"), filtre = "tous", ouvert = null;
+let data = null, journal = null, mode = lire("pulse_mode", "simple"), filtre = "tous", ouvert = null;
+let onglet = lire("pulse_onglet", "signaux"), duree = lire("pulse_duree", "4h");
+let mesTests = lireJSON("pulse_tests", []), directOK = null;
+const mise = () => Math.max(1, parseFloat(lire("pulse_mise", "10")) || 10);
+const sauverTests = () => ecrire("pulse_tests", JSON.stringify(mesTests.slice(0, 300)));
 
+/* ---------- Prix en direct (Bitvavo), avec repli sur le dernier scan ---------- */
+async function prixDirect(marche) {
+  try {
+    const r = await fetch("https://api.bitvavo.com/v2/ticker/price?market=" + encodeURIComponent(marche), {cache: "no-store"});
+    if (!r.ok) throw 0;
+    const p = parseFloat((await r.json()).price);
+    if (!(p > 0)) throw 0;
+    directOK = true; return p;
+  } catch { directOK = false; return null; }
+}
+const prixScan = sym => data?.actifs.find(a => a.symbole === sym)?.prix ?? null;
+
+/* ---------- Signaux ---------- */
 function majModes() {
   $("mSimple").setAttribute("aria-pressed", mode === "simple");
   $("mExpert").setAttribute("aria-pressed", mode === "expert");
 }
-
 function tuile(titre, valeur, sous = "") {
   return `<div class="tuile"><small>${esc(titre)}</small><b>${esc(valeur)}</b>${sous ? `<small>${esc(sous)}</small>` : ""}</div>`;
 }
-
 function rendreMarche() {
   const m = data.marche, t = [];
   if (m.fear_greed) t.push(tuile("Fear & Greed", m.fear_greed.valeur, m.fear_greed.libelle));
@@ -156,7 +264,6 @@ function rendreMarche() {
   if (e) t.push(tuile("Prochain événement", new Date(e.date).toLocaleDateString("fr-FR", {day: "numeric", month: "short"}), e.titre));
   $("marche").innerHTML = t.join("");
 }
-
 function rendreListe() {
   const q = $("cherche").value.trim().toUpperCase();
   const liste = data.actifs.filter(a => (filtre === "tous" || a.verdict === filtre) && (!q || a.symbole.includes(q)));
@@ -169,6 +276,7 @@ function rendreListe() {
     </button>`).join("") : `<p class="vide">Aucune crypto ne correspond.</p>`;
 }
 
+/* ---------- Graphiques ---------- */
 function sparkline(b, rq) {
   const W = 640, H = 120, c = b.map(x => x[4]);
   let lo = Math.min(...c), hi = Math.max(...c);
@@ -178,7 +286,6 @@ function sparkline(b, rq) {
   const lignes = rq ? `<line x1="0" x2="${W}" y1="${y(rq.objectif)}" y2="${y(rq.objectif)}" stroke="var(--buy)" stroke-dasharray="5 5"/><line x1="0" x2="${W}" y1="${y(rq.stop)}" y2="${y(rq.stop)}" stroke="var(--sell)" stroke-dasharray="5 5"/>` : "";
   return `<svg class="graph" viewBox="0 0 ${W} ${H}" role="img" aria-label="Évolution du prix sur les 60 dernières bougies de 4 heures">${lignes}<polyline points="${pts}" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round"/></svg>`;
 }
-
 function bougies(b, rq) {
   const W = 680, H = 260, pad = 4;
   let lo = Math.min(...b.map(x => x[3])), hi = Math.max(...b.map(x => x[2]));
@@ -194,6 +301,15 @@ function bougies(b, rq) {
   return `<svg class="graph" viewBox="0 0 ${W} ${H}" role="img" aria-label="Graphique en bougies de 4 heures">${corps}${niv}<text x="0" y="${H - 2}" fill="var(--mute)" font-size="13">${d0}</text><text x="${W}" y="${H - 2}" fill="var(--mute)" font-size="13" text-anchor="end">${d1}</text></svg>`;
 }
 
+/* ---------- Fiche d'une crypto ---------- */
+function avecMise(a) {
+  const m = mise(), sc = a.scenarios || {};
+  const lignes = DUREES.filter(([h]) => sc[h]).map(([h, lib]) => {
+    const s = sc[h];
+    return `<tr><td data-l="Durée">${lib}</td><td class="n" data-l="Fourchette">${eur(m * s.bas_pct / 100)} à ${eur(m * s.haut_pct / 100)}</td><td class="n ${cls(s.central_pct)}" data-l="Scénario central">${eur(m * s.central_pct / 100)}</td><td class="n" data-l="Frais">${eur(-m * s.cout_pct / 100)}</td><td data-l="Avis">${s.rentable ? "jouable" : "frais trop lourds"}</td></tr>`;
+  }).join("");
+  return lignes ? `<h3>Avec ${eur(m, false)} : ce qui peut arriver</h3><div class="scroll"><table class="tab stack"><thead><tr><th>Durée</th><th>Fourchette habituelle</th><th>Scénario central</th><th>Frais</th><th>Avis</th></tr></thead><tbody>${lignes}</tbody></table></div><p class="mute" style="font-size:13px">Fourchette = mouvement habituel de cette crypto sur la durée, frais déduits. Ce n'est pas une promesse.</p>` : "";
+}
 function calcul(a) {
   const rq = a.risque;
   if (!rq) return "";
@@ -201,19 +317,19 @@ function calcul(a) {
   const taille = Math.min(cap, cap * rp / 100 / (rq.stop_pct / 100));
   const net = taille * (rq.gain_pct - rq.cout_pct) / 100, perte = taille * (rq.stop_pct + rq.cout_pct) / 100;
   return `
+    <h3>Plan de trade (${esc(data.horizon)})</h3>
     <div class="calc">
       <div><small>Objectif</small><b>${prix(rq.objectif)}</b><small>+${nf(rq.gain_pct)} %</small></div>
       <div><small>Stop-loss</small><b>${prix(rq.stop)}</b><small>−${nf(rq.stop_pct)} %</small></div>
       <div><small>Frais aller-retour</small><b>${nf(rq.cout_pct)} %</b><small>${esc(a.paire_frais)}</small></div>
-      <div><small>Gain net si objectif</small><b>+${nf(net)} €</b><small>sur ${nf(taille, 0)} € engagés</small></div>
-      <div><small>Perte si stop</small><b>−${nf(perte)} €</b><small>frais compris</small></div>
+      <div><small>Gain net si objectif</small><b>${eur(net)}</b><small>sur ${nf(taille, 0)} € engagés</small></div>
+      <div><small>Perte si stop</small><b>${eur(-perte)}</b><small>frais compris</small></div>
     </div>
     <div class="capital">
       <label for="cap">Capital (€)</label><input id="cap" type="number" inputmode="decimal" min="10" step="10" value="${cap}">
       <label for="rsk">Risque par trade (%)</label><input id="rsk" type="number" inputmode="decimal" min="0.1" max="10" step="0.1" value="${rp}">
     </div>`;
 }
-
 function matrice(a) {
   return `<table class="matrice"><tbody>${Object.entries(a.couches).map(([k, c]) => {
     const s = c.score, larg = s == null ? 0 : Math.abs(s) / 2 * 50, gauche = s == null ? 50 : s >= 0 ? 50 : 50 - larg;
@@ -221,7 +337,6 @@ function matrice(a) {
     return `<tr><td class="nom">${esc(c.nom)}<br><small class="det">${c.poids} pts · ${s == null ? "indisponible" : (s > 0 ? "+" : "") + nf(s)}</small><div class="jauge"><i style="left:${gauche}%;width:${larg}%;background:${col}"></i></div></td><td class="det">${esc(c.detail)}</td></tr>`;
   }).join("")}</tbody></table>`;
 }
-
 function rendreFiche() {
   const a = data.actifs.find(x => x.symbole === ouvert);
   if (!a) return fermer();
@@ -230,24 +345,141 @@ function rendreFiche() {
     a.tendance_fond && `Fond ${a.tendance_fond}`, ind.compression_bollinger && "Compression Bollinger", ind.chandelier,
     `Spread ${nf(a.spread_pct, 3)} %`, `Seuil d'achat ${a.seuil_achat}`].filter(Boolean);
   $("fiche").innerHTML = `
-    <div class="haut"><h2 id="ficheTitre">${esc(a.symbole)} <span class="px" style="font-size:16px;color:var(--mute)">${prix(a.prix)} €</span></h2><button class="fermer" id="fermer" aria-label="Fermer">×</button></div>
+    <div class="haut"><h2 id="ficheTitre">${esc(a.symbole)} <span style="font-size:16px;color:var(--mute)">${prix(a.prix)} €</span></h2><button class="fermer" id="fermer" aria-label="Fermer">×</button></div>
     <div class="verdict ${a.verdict}">${a.verdict}</div>
     <div class="score"><b>${a.score ?? "—"}</b>/100 · horizon ${esc(data.horizon)}</div>
     ${a.veto.length ? `<div class="veto">${a.veto.map(esc).join("<br>")}</div>` : ""}
     <ol class="raisons">${a.raisons.map(r => `<li>${esc(r)}</li>`).join("")}</ol>
     ${a.point_contraire ? `<div class="contre">À l'inverse : ${esc(a.point_contraire)}</div>` : ""}
     ${mode === "expert" ? bougies(a.bougies_4h, a.risque) : sparkline(a.bougies_4h, a.risque)}
-    ${calcul(a)}
-    ${mode === "expert" ? `<h3>Les 8 couches</h3>${matrice(a)}<div class="ind">${tags.map(t => `<span>${esc(t)}</span>`).join("")}</div>` : ""}`;
+    ${avecMise(a)}
+    ${mode === "expert" ? calcul(a) + `<h3>Les 8 couches</h3>${matrice(a)}<div class="ind">${tags.map(t => `<span>${esc(t)}</span>`).join("")}</div>` : ""}`;
   $("fermer").addEventListener("click", fermer);
   for (const [id, cle] of [["cap", "pulse_capital"], ["rsk", "pulse_risque"]]) {
-    $(id).addEventListener("change", e => { ecrire(cle, e.target.value); rendreFiche(); $(id).focus(); });
+    $(id)?.addEventListener("change", e => { ecrire(cle, e.target.value); rendreFiche(); $(id).focus(); });
   }
 }
-
 function ouvrir(s) { ouvert = s; rendreFiche(); $("fond").classList.add("ouvert"); $("fermer").focus(); }
 function fermer() { ouvert = null; $("fond").classList.remove("ouvert"); }
 
+/* ---------- Onglet Test ---------- */
+function rendreDurees() {
+  $("durees").innerHTML = DUREES.map(([h, lib]) => `<button data-d="${h}" aria-pressed="${h === duree}">${lib}</button>`).join("");
+}
+function option(o, horsConseil) {
+  const m = mise();
+  return `<div class="option">
+    <div><span class="sym">${esc(o.symbole)}</span>${horsConseil ? `<span class="hors">hors conseil</span>` : ""}<div class="mute" style="font-size:14px">${prix(o.prix)} € · score ${o.score}/100</div></div>
+    <button class="lancer" data-lancer="${esc(o.symbole)}" data-hors="${horsConseil ? 1 : 0}">Lancer le test</button>
+    <div class="chiffres">
+      <div><small>Prévu (central)</small><b class="${cls(o.central_pct)}">${eur(m * o.central_pct / 100)}</b></div>
+      <div><small>Fourchette</small><b>${eur(m * o.bas_pct / 100)}</b><small>à ${eur(m * o.haut_pct / 100)}</small></div>
+      <div><small>Frais compris</small><b>${eur(-m * o.cout_pct / 100)}</b></div>
+    </div>
+    ${o.raisons?.length ? `<div class="pq">${o.raisons.map(esc).join(" · ")}</div>` : ""}
+  </div>`;
+}
+function rendreReponse() {
+  if (!data) return;
+  const p = data.propositions?.[duree] || {conseil: [], test: []}, m = mise(), lib = LIB[duree];
+  const court = duree === "5min" || duree === "1h";
+  let html = court ? `<div class="avert">Durée très courte : c'est un test pour voir. Les frais pèsent lourd et le bot dira souvent de ne rien faire. Pour un usage réel, vise 4 h à 12 h.</div>` : "";
+  if (duree === "5min" && directOK === false) html += `<div class="avert">Prix en direct indisponible sur cet appareil : le test de 5 min sera vérifié avec les prix du scan (toutes les 15 min), donc en retard.</div>`;
+  if (p.conseil.length) {
+    html += `<div class="reponse"><p class="dit">Pour ${lib}, je mettrais tes ${eur(m, false)} sur :</p>${p.conseil.map(o => option(o, false)).join("")}</div>`;
+  } else {
+    const t0 = p.test[0];
+    html += `<div class="reponse"><p class="dit">Pour ${lib}, je ne mettrais rien.</p><p class="mute">${t0 ? `Aucune option n'a un gain attendu supérieur aux frais (${eur(-m * t0.cout_pct / 100)} pour ${eur(m, false)} sur la meilleure), ou la tendance n'est pas assez favorable.` : "Aucune crypto ne remplit les conditions."}</p>
+      ${p.test.length ? `<p style="margin:10px 0 0">Pour tester quand même :</p>${p.test.map(o => option(o, true)).join("")}` : ""}</div>`;
+  }
+  $("reponse").innerHTML = html;
+}
+async function lancer(sym, hors) {
+  const p = data.propositions[duree], o = [...p.conseil, ...p.test].find(x => x.symbole === sym);
+  if (!o) return;
+  const direct = await prixDirect(o.marche);
+  const maintenant = Date.now();
+  mesTests.unshift({
+    id: maintenant + sym, symbole: sym, marche: o.marche, duree, mise: mise(), hors,
+    debut: maintenant, echeance: maintenant + MIN[duree] * 60000,
+    prix_entree: direct ?? o.prix, source_entree: direct ? "direct" : "scan",
+    central_pct: o.central_pct, bas_pct: o.bas_pct, haut_pct: o.haut_pct, cout_pct: o.cout_pct,
+  });
+  sauverTests(); rendreTests();
+  $("enCours").scrollIntoView({behavior: "smooth", block: "start"});
+}
+async function verifierTests() {
+  let change = false;
+  for (const t of mesTests) {
+    if (t.fin || Date.now() < t.echeance) continue;
+    let p = await prixDirect(t.marche), source = "direct";
+    if (p == null) {
+      if (data && new Date(data.genere_le).getTime() >= t.echeance) { p = prixScan(t.symbole); source = "scan"; }
+      else continue; // on attend le prochain scan
+    }
+    if (p == null) continue;
+    const reel = (p / t.prix_entree - 1) * 100 - t.cout_pct;
+    Object.assign(t, {fin: Date.now(), prix_sortie: p, source_sortie: source, reel_pct: reel,
+      bon_sens: (reel > 0) === (t.central_pct > 0), dans_fourchette: reel >= t.bas_pct && reel <= t.haut_pct});
+    change = true;
+  }
+  if (change) sauverTests();
+  rendreTests();
+}
+function rendreTests() {
+  const enCours = mesTests.filter(t => !t.fin), finis = mesTests.filter(t => t.fin);
+  $("enCours").innerHTML = enCours.length ? enCours.map(t => {
+    const reste = Math.max(0, t.echeance - Date.now()), mn = Math.ceil(reste / 60000);
+    const rest = reste <= 0 ? "vérification au prochain prix…" : mn >= 60 ? `encore ${Math.floor(mn / 60)} h ${mn % 60} min` : `encore ${mn} min`;
+    return `<div class="test"><span class="t1">${esc(t.symbole)} · ${LIB[t.duree]} · ${eur(t.mise, false)}${t.hors ? `<span class="hors">hors conseil</span>` : ""}</span><span class="mute">${rest}</span>
+      <span class="t2">Entrée ${prix(t.prix_entree)} € (${t.source_entree === "direct" ? "prix en direct" : "prix du scan"}) · prévu ${eur(t.mise * t.central_pct / 100)}, fourchette ${eur(t.mise * t.bas_pct / 100)} à ${eur(t.mise * t.haut_pct / 100)}</span>
+      <span class="t2"><button class="petit" data-suppr="${esc(t.id)}">Annuler</button></span></div>`;
+  }).join("") : `<p class="mute">Aucun test en cours. Choisis une durée et lance un test.</p>`;
+  if (!finis.length) { $("termines").innerHTML = `<p class="mute">Les résultats apparaîtront ici à la fin de chaque test.</p>`; return; }
+  const tot = finis.reduce((s, t) => s + t.mise * t.reel_pct / 100, 0), prevu = finis.reduce((s, t) => s + t.mise * t.central_pct / 100, 0);
+  const bons = finis.filter(t => t.bon_sens).length;
+  $("termines").innerHTML = `<div class="bilan">${tuile("Mes tests", finis.length, `${Math.round(100 * bons / finis.length)} % dans le bon sens`)}${tuile("Prévu au total", eur(prevu))}${tuile("Réel au total", eur(tot), "frais compris")}</div>` +
+    finis.slice(0, 40).map(t => {
+      const r = t.mise * t.reel_pct / 100;
+      return `<div class="test"><span class="t1">${esc(t.symbole)} · ${LIB[t.duree]} · ${eur(t.mise, false)}${t.hors ? `<span class="hors">hors conseil</span>` : ""}</span><span class="verdictTest ${cls(r)}">${eur(r)}</span>
+        <span class="t2">Prévu ${eur(t.mise * t.central_pct / 100)} · réel ${eur(r)} · ${t.dans_fourchette ? "dans la fourchette" : "hors fourchette"} · ${t.bon_sens ? "bon sens" : "mauvais sens"}</span>
+        <span class="t2">${heure(t.debut)} → ${heure(t.fin)} · ${prix(t.prix_entree)} → ${prix(t.prix_sortie)} €</span></div>`;
+    }).join("") + `<button class="petit" id="effacer">Effacer mes tests terminés</button>`;
+}
+
+/* ---------- Onglet Journal ---------- */
+function rendreJournal() {
+  if (!journal) { $("bilanBot").innerHTML = `<p class="mute">Le journal apparaîtra après le premier scan.</p>`; return; }
+  const m = mise(), k = m / 10, b = journal.bilan || {};
+  const totTests = Object.values(b).reduce((s, x) => s + x.tests, 0);
+  const totReel = Object.values(b).reduce((s, x) => s + x.gain_eur, 0) * k;
+  const totPrevu = Object.values(b).reduce((s, x) => s + x.prevu_eur, 0) * k;
+  const bonsTot = Object.values(b).reduce((s, x) => s + (x.bon_sens_pct ?? 0) * x.tests / 100, 0);
+  $("bilanBot").innerHTML = tuile("Tests conseillés terminés", totTests, totTests ? `${Math.round(100 * bonsTot / totTests)} % dans le bon sens` : "") +
+    tuile("Prévu au total", eur(totPrevu), `${eur(m, false)} par test`) + tuile("Réel au total", eur(totReel), "frais compris");
+  $("tabBilan").innerHTML = `<thead><tr><th>Durée</th><th>Tests</th><th>Bon sens</th><th>Dans la fourchette</th><th>Prévu</th><th>Réel</th></tr></thead><tbody>` +
+    ["1h", "4h", "12h", "24h"].map(h => { const x = b[h] || {}; return `<tr><td data-l="Durée">${LIB[h]}</td><td class="n" data-l="Tests">${x.tests ?? 0}</td><td class="n" data-l="Bon sens">${x.bon_sens_pct == null ? "—" : x.bon_sens_pct + " %"}</td><td class="n" data-l="Fourchette">${x.fourchette_pct == null ? "—" : x.fourchette_pct + " %"}</td><td class="n" data-l="Prévu">${eur((x.prevu_eur || 0) * k)}</td><td class="n ${cls(x.gain_eur)}" data-l="Réel">${eur((x.gain_eur || 0) * k)}</td></tr>`; }).join("") + `</tbody>`;
+  const rien = ["1h", "4h", "12h", "24h"].map(h => b[h]).filter(x => x && x.rien);
+  const nR = rien.reduce((s, x) => s + x.rien, 0);
+  $("rien").textContent = nR ? `${nR} fois, le bot aurait conseillé de ne rien faire. Il a testé quand même sa meilleure option : il avait raison ${Math.round(rien.reduce((s, x) => s + (x.rien_raison_pct ?? 0) * x.rien, 0) / nR)} % du temps (test perdant). ${eur(rien.reduce((s, x) => s + x.rien_gain_evite_eur, 0) * k)} évités en ne jouant pas.` : "Pas encore de cas où le bot disait « rien ».";
+  const lignes = (journal.terminees || []).filter(t => t.resultat === "terminé").slice(0, 40);
+  $("tabJournal").innerHTML = lignes.length ? `<thead><tr><th>Fin</th><th>Durée</th><th>Crypto</th><th>Prévu</th><th>Réel</th><th>Verdict</th></tr></thead><tbody>` + lignes.map(t =>
+    `<tr><td data-l="Fin">${heure(t.fin)}</td><td data-l="Durée">${LIB[t.horizon]}</td><td data-l="Crypto">${esc(t.symbole)}${t.conseille === false ? ` <span class="hors">hors conseil</span>` : ""}</td><td class="n" data-l="Prévu">${eur(t.prevu_eur * k)}</td><td class="n ${cls(t.reel_eur)}" data-l="Réel">${eur(t.reel_eur * k)}</td><td data-l="Verdict">${t.bon_sens ? "bon sens" : "mauvais sens"}${t.dans_fourchette ? "" : ", hors fourchette"}</td></tr>`).join("") + `</tbody>` : `<tbody><tr><td class="mute">Les premiers résultats arrivent une heure après le premier scan.</td></tr></tbody>`;
+  const ec = journal.en_cours || [];
+  $("tabBotEnCours").innerHTML = ec.length ? `<thead><tr><th>Durée</th><th>Crypto</th><th>Prévu</th><th>Échéance</th></tr></thead><tbody>` + ec.map(t =>
+    `<tr><td data-l="Durée">${LIB[t.horizon]}</td><td data-l="Crypto">${t.symbole ? esc(t.symbole) + (t.conseille === false ? ` <span class="hors">hors conseil</span>` : "") : "rien"}</td><td class="n" data-l="Prévu">${t.symbole ? eur(t.prevu_eur * k) : "—"}</td><td data-l="Échéance">${heure(t.echeance)}</td></tr>`).join("") + `</tbody>` : "";
+}
+
+/* ---------- Navigation, chargement, mise à jour automatique ---------- */
+function montrer(o) {
+  onglet = o; ecrire("pulse_onglet", o);
+  for (const [t, v, n] of [["tSignaux", "vSignaux", "signaux"], ["tTest", "vTest", "test"], ["tJournal", "vJournal", "journal"]]) {
+    $(t).setAttribute("aria-selected", o === n); $(v).hidden = o !== n;
+  }
+  if (o === "test") { rendreDurees(); rendreReponse(); verifierTests(); }
+  if (o === "journal") rendreJournal();
+  scrollTo(0, 0);
+}
 function tout() {
   if (!data) return;
   const d = new Date(data.genere_le), min = Math.round((Date.now() - d) / 60000);
@@ -255,13 +487,22 @@ function tout() {
   $("demo").hidden = !data.demo;
   $("avert").textContent = data.avertissement;
   $("erreurs").textContent = data.erreurs?.length ? "Sources indisponibles lors du dernier scan : " + data.erreurs.join(" · ") : "";
-  rendreMarche(); rendreListe(); if (ouvert) rendreFiche();
+  rendreMarche(); rendreListe();
+  if (onglet === "test") rendreReponse();
+  if (onglet === "journal") rendreJournal();
+  if (ouvert) rendreFiche();
 }
-
 async function charger() {
   try {
-    const r = await fetch("data/signals.json?t=" + Date.now(), {cache: "no-store"});
-    data = await r.json(); tout();
+    const [r1, r2] = await Promise.all([fetch("data/signals.json?t=" + Date.now(), {cache: "no-store"}), fetch("data/previsions.json?t=" + Date.now(), {cache: "no-store"})]);
+    data = await r1.json();
+    journal = r2.ok ? await r2.json() : null;
+    // Nouvelle version de l'appli publiée : on recharge la page une fois, en contournant le cache
+    const plusRecent = (x, y) => { const a = x.split(".").map(Number), b = y.split(".").map(Number); for (let i = 0; i < 3; i++) if ((a[i] || 0) !== (b[i] || 0)) return (a[i] || 0) > (b[i] || 0); return false; };
+    if (data.version && plusRecent(data.version, VERSION) && !location.search.includes("v=" + data.version)) {
+      location.replace(location.pathname + "?v=" + data.version); return;
+    }
+    tout(); verifierTests();
   } catch (e) { $("maj").textContent = "Impossible de charger les signaux. Réessaie dans un instant."; }
 }
 
@@ -276,7 +517,27 @@ $("cherche").addEventListener("input", rendreListe);
 $("liste").addEventListener("click", e => { const c = e.target.closest(".carte"); if (c) ouvrir(c.dataset.s); });
 $("fond").addEventListener("click", e => { if (e.target === $("fond")) fermer(); });
 addEventListener("keydown", e => { if (e.key === "Escape") fermer(); });
-majModes(); charger(); setInterval(charger, 10 * 60 * 1000);
+$("tSignaux").addEventListener("click", () => montrer("signaux"));
+$("tTest").addEventListener("click", () => montrer("test"));
+$("tJournal").addEventListener("click", () => montrer("journal"));
+$("durees").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; duree = b.dataset.d; ecrire("pulse_duree", duree); rendreDurees(); rendreReponse(); });
+$("reponse").addEventListener("click", e => { const b = e.target.closest("[data-lancer]"); if (b) { b.disabled = true; lancer(b.dataset.lancer, b.dataset.hors === "1"); } });
+$("vTest").addEventListener("click", e => {
+  const s = e.target.closest("[data-suppr]");
+  if (s) { mesTests = mesTests.filter(t => t.id !== s.dataset.suppr); sauverTests(); rendreTests(); }
+  if (e.target.id === "effacer") { mesTests = mesTests.filter(t => !t.fin); sauverTests(); rendreTests(); }
+});
+const majMise = v => { ecrire("pulse_mise", v); $("mise").value = v; if (onglet === "test") { rendreReponse(); rendreTests(); } if (onglet === "journal") rendreJournal(); if (ouvert) rendreFiche(); };
+$("mise").value = mise();
+$("mise").addEventListener("change", e => majMise(Math.max(1, parseFloat(e.target.value) || 10)));
+document.querySelectorAll(".rap button").forEach(b => b.addEventListener("click", () => majMise(b.dataset.m)));
+// Retour sur l'appli (écran d'accueil) : on recharge tout de suite
+document.addEventListener("visibilitychange", () => { if (!document.hidden) charger(); });
+addEventListener("pageshow", e => { if (e.persisted) charger(); });
+
+majModes(); montrer(onglet); charger();
+setInterval(charger, 5 * 60 * 1000);
+setInterval(() => { if (onglet === "test") verifierTests(); }, 20 * 1000);
 }
 </script>
 </body>

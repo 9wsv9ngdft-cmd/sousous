@@ -20,7 +20,7 @@ import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from pulse import __version__, calendrier, engine, sources
+from pulse import __version__, calendrier, engine, previsions, sources
 from pulse.http import ErreurSource
 
 RACINE = Path(__file__).resolve().parent
@@ -100,6 +100,7 @@ def analyser(cfg, src, univers, marche, maintenant, params, demo_bougies=None):
             "calendrier": engine.couche_calendrier(a["symbole"], a["volume_eur"], macro_evts, deblocages, maintenant),
         }
         d = engine.decider(a, couches, fond, infos, params)
+        d["scenarios"] = engine.scenarios(a["prix"], d["score"], infos, a["frais_ordre_pct"], d["spread_pct"])
         b4 = bougies["4h"][-60:]
         resultats.append({
             "symbole": a["symbole"], "marche": a["marche"], "groupe": a["groupe"], "rang_volume": a["rang_volume"],
@@ -181,7 +182,30 @@ def scan_demo(cfg, params):
         "macro": None, "actualites": None, "tvl": {"ETH": 4.0, "SOL": 9.0, "AVAX": -12.0, "ADA": -2.0},
     }
     res, macro_evts = analyser(cfg, None, univers, marche, maintenant, params, demo_bougies=simu)
-    return res, marche, macro_evts, "Démo (données simulées)", ["Mode démo : prix et indicateurs simulés"]
+    return res, marche, macro_evts, "Démo (données simulées)", ["Mode démo : prix et indicateurs simulés"], \
+        {a["symbole"]: a["prix"] for a in univers}
+
+
+def journal_demo(propositions, maintenant):
+    """Journal fictif pour montrer l'onglet Résultats avant le premier vrai scan."""
+    rnd = random.Random(3)
+    j = {"en_cours": [], "terminees": [], "bilan": {}}
+    for i in range(40):
+        h = previsions.DUREES_BOT[i % 4]
+        fin = maintenant - timedelta(minutes=37 * i + 20)
+        mouv = {"1h": 0.6, "4h": 1.3, "12h": 2.4, "24h": 3.5}[h]
+        central, cout = round(rnd.uniform(0.05, 0.3) * mouv, 3), 0.15
+        reel = round(rnd.gauss(central * 0.4, mouv * 0.8), 3)
+        s = rnd.choice(["BTC", "ETH", "SOL", "LINK"])
+        j["terminees"].append({
+            "id": f"demo{i}", "horizon": h, "symbole": s, "debut": (fin - timedelta(minutes=engine.HORIZONS[h][1])).isoformat(timespec="seconds"),
+            "echeance": fin.isoformat(timespec="seconds"), "fin": fin.isoformat(timespec="seconds"), "mise_eur": 10.0,
+            "prix_entree": 100.0, "prix_sortie": round(100 * (1 + (reel + cout) / 100), 4), "score": rnd.randint(60, 85),
+            "central_pct": central, "bas_pct": -mouv - cout, "haut_pct": mouv - cout, "cout_pct": cout,
+            "prevu_eur": round(central / 10, 3), "resultat": "terminé", "reel_pct": reel, "reel_eur": round(reel / 10, 3),
+            "bon_sens": (reel > 0) == (central > 0), "dans_fourchette": -mouv - cout <= reel <= mouv - cout,
+            "conseille": i % 3 != 0})
+    return previsions.mettre_a_jour(j, propositions, {}, maintenant)
 
 
 # --------------------------------------------------------------------------- Programme principal
@@ -205,7 +229,7 @@ def main():
     erreurs = []
 
     if args.demo:
-        resultats, marche, macro_evts, nom_source, erreurs = scan_demo(cfg, params)
+        resultats, marche, macro_evts, nom_source, erreurs, prix_actuels = scan_demo(cfg, params)
     else:
         src, liste = None, None
         for classe in (sources.Bitvavo, sources.Kraken):
@@ -224,8 +248,16 @@ def main():
         maintenant = sources.maintenant()
         resultats, macro_evts = analyser(cfg, src, univers, marche, maintenant, params)
         nom_source = src.nom
+        prix_actuels = {a["symbole"]: a["prix"] for a in liste}
 
     maintenant = sources.maintenant()
+    propositions = engine.top3(resultats)
+    chemin_journal = Path(args.sortie).with_name("previsions.json")
+    if args.demo:
+        journal = journal_demo(propositions, maintenant)
+    else:
+        journal = previsions.mettre_a_jour(previsions.charger(chemin_journal), propositions, prix_actuels, maintenant)
+    previsions.enregistrer(journal, chemin_journal)
     prochains = [{"date": e["date"].isoformat(), "titre": e["titre"]}
                  for e in sorted(macro_evts, key=lambda e: e["date"]) if e["date"] >= maintenant][:3]
     sortie = {
@@ -237,7 +269,9 @@ def main():
             "prochains_evenements": prochains,
         },
         "seuils": {"achat": cfg["seuil_achat"], "achat_prudent": cfg["seuil_achat_prudent"], "vente": cfg["seuil_vente"]},
-        "erreurs": erreurs, "actifs": resultats, "avertissement": AVERTISSEMENT,
+        "erreurs": erreurs, "propositions": propositions,
+        "durees": {h: v[0] for h, v in engine.HORIZONS.items()},
+        "actifs": resultats, "avertissement": AVERTISSEMENT,
     }
 
     chemin = Path(args.sortie)

@@ -177,6 +177,7 @@ def couche_technique(bougies):
 
     infos["atr_4h"] = _dernier(ind.atr(h4, l4, c4))
     infos["atr_12h"] = _dernier(ind.atr(h12, l12, c12))
+    infos["atr_1d"] = _dernier(ind.atr([b[2] for b in b1d], [b[3] for b in b1d], c1d))
     score = borne(brut / 3)
     phrase_pos = pos[0] if pos else ""
     phrase_neg = neg[0] if neg else ""
@@ -426,3 +427,60 @@ def decider(actif, couches, fond, infos, params):
         "veto": veto_donnees + veto_achat, "risque": r, "spread_pct": round(spread_pct, 3),
         "poids_disponible": poids_dispo,
     }
+
+
+# --------------------------------------------------------------------------- Scénarios par durée et top 3
+# Durée -> (libellé, minutes, source de l'ATR, facteur). Les durées courtes sont déduites de l'ATR 4 h
+# par la règle de la racine du temps (volatilité ~ racine de la durée).
+HORIZONS = {
+    "5min": ("5 min", 5, "atr_4h", (5 / 240) ** 0.5),
+    "1h": ("1 h", 60, "atr_4h", 0.5),
+    "4h": ("4 h", 240, "atr_4h", 1.0),
+    "12h": ("12 h", 720, "atr_12h", 1.0),
+    "24h": ("24 h", 1440, "atr_1d", 1.0),
+}
+PART_TENDANCE = 0.3   # part du mouvement habituel que le score peut « orienter » (volontairement modeste)
+SCORE_MIN_TEST = 60   # score minimal pour figurer dans le top 3
+
+
+def scenarios(prix, score, infos, frais_ordre_pct, spread_pct):
+    """Pour chaque durée : mouvement habituel, fourchette et scénario central, en % net de frais."""
+    res = {}
+    cout = 2 * frais_ordre_pct + spread_pct
+    for h, (_, _, cle, facteur) in HORIZONS.items():
+        atr = infos.get(cle)
+        if not atr or not prix or score is None:
+            continue
+        mouv = atr / prix * 100 * facteur
+        incl = (score - 50) / 50
+        res[h] = {
+            "mouvement_pct": round(mouv, 3), "cout_pct": round(cout, 3),
+            "bas_pct": round(-mouv - cout, 3), "haut_pct": round(mouv - cout, 3),
+            "central_pct": round(incl * PART_TENDANCE * mouv - cout, 3),
+            "rentable": mouv >= 3 * cout,
+        }
+    return res
+
+
+def top3(resultats):
+    """Par durée : « conseil » = jusqu'à 3 options que le bot retiendrait (vide = il ne mettrait rien) ;
+    « test » = les 3 options les moins mauvaises, pour tester quand même (hors conseil si conseil est vide)."""
+    props = {}
+    for h in HORIZONS:
+        conseil, test = [], []
+        for r in resultats:
+            sc = (r.get("scenarios") or {}).get(h)
+            if not sc or r["score"] is None or r["verdict"] == "VENDRE" or "données insuffisantes" in r["veto"]:
+                continue
+            if any(v.startswith("écart") for v in r["veto"]):
+                continue
+            fiche = {"symbole": r["symbole"], "marche": r["marche"], "prix": r["prix"], "score": r["score"],
+                     "verdict": r["verdict"], "raisons": r["raisons"][:2], **sc}
+            test.append(fiche)
+            bloque = any(v.startswith(("gros déblocage", "actualité")) for v in r["veto"])
+            if r["score"] >= SCORE_MIN_TEST and sc["rentable"] and sc["central_pct"] > 0 and not bloque:
+                conseil.append(fiche)
+        conseil.sort(key=lambda f: f["central_pct"], reverse=True)
+        test.sort(key=lambda f: (f["central_pct"], f["score"]), reverse=True)
+        props[h] = {"conseil": conseil[:3], "test": conseil[:3] if conseil else test[:3]}
+    return props

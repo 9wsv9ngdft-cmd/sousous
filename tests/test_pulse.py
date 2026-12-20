@@ -137,3 +137,38 @@ class Moteur(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Journal(unittest.TestCase):
+    def test_cycle_prevision(self):
+        from pulse import previsions
+        t0 = datetime(2027, 1, 5, 10, tzinfo=timezone.utc)
+        prop = {"symbole": "BTC", "prix": 100.0, "score": 75, "central_pct": 0.3, "bas_pct": -2.0, "haut_pct": 2.0, "cout_pct": 0.2}
+        props = {h: {"conseil": [prop], "test": [prop]} for h in previsions.DUREES_BOT}
+        j = previsions.mettre_a_jour({"en_cours": [], "terminees": [], "bilan": {}}, props, {"BTC": 100.0}, t0)
+        self.assertEqual(len(j["en_cours"]), 4)
+        # 1 h plus tard : le test 1 h est vérifié, BTC a pris 1 %
+        j = previsions.mettre_a_jour(j, props, {"BTC": 101.0}, t0 + timedelta(hours=1, minutes=1))
+        fini = j["terminees"][0]
+        self.assertEqual(fini["horizon"], "1h")
+        self.assertAlmostEqual(fini["reel_pct"], 0.8, places=3)
+        self.assertTrue(fini["bon_sens"] and fini["dans_fourchette"])
+        self.assertEqual(j["bilan"]["1h"]["tests"], 1)
+        self.assertEqual(len(j["en_cours"]), 4)  # un nouveau test 1 h a été ouvert
+
+    def test_rien_teste_quand_meme(self):
+        from pulse import previsions
+        t0 = datetime(2027, 1, 5, 10, tzinfo=timezone.utc)
+        prop = {"symbole": "ETH", "prix": 50.0, "score": 55, "central_pct": -0.1, "bas_pct": -1.0, "haut_pct": 0.8, "cout_pct": 0.2}
+        props = {h: {"conseil": [], "test": [prop]} for h in previsions.DUREES_BOT}
+        j = previsions.mettre_a_jour({"en_cours": [], "terminees": [], "bilan": {}}, props, {"ETH": 50.0}, t0)
+        j = previsions.mettre_a_jour(j, props, {"ETH": 49.9}, t0 + timedelta(hours=1, minutes=1))
+        b = j["bilan"]["1h"]
+        self.assertEqual((b["tests"], b["rien"], b["rien_raison_pct"]), (0, 1, 100))
+
+    def test_top3(self):
+        r = {"symbole": "SOL", "marche": "SOL-EUR", "prix": 100.0, "score": 80, "verdict": "ACHETER", "raisons": ["a"],
+             "veto": [], "scenarios": engine.scenarios(100.0, 80, {"atr_4h": 3.0, "atr_12h": 5.0, "atr_1d": 8.0}, 0.05, 0.02)}
+        p = engine.top3([r])
+        self.assertEqual(p["24h"]["conseil"][0]["symbole"], "SOL")
+        self.assertTrue(p["5min"]["test"])
