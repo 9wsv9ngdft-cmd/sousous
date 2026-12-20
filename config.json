@@ -180,5 +180,23 @@
         "pea": true
       }
     ]
+  },
+  "bot": {
+    "_aide": "Bot court terme. mode : simulation (par défaut) ou reel. devise : USDC (0,05 % par ordre chez Bitvavo, il faut un solde en USDC) ou EUR (0,25 %). Durée : 15, 30, 45 ou 60 minutes.",
+    "mode": "simulation",
+    "devise": "USDC",
+    "marches": [
+      "BTC",
+      "ETH",
+      "SOL"
+    ],
+    "mise": 10,
+    "plafond_mise": 100,
+    "duree_min": 30,
+    "perte_max_jour": 5,
+    "trades_max_jour": 20,
+    "intervalle_s": 60,
+    "operator_id": 1,
+    "url_signaux": "https://9wsv9ngdft-cmd.github.io/sousous/data/signals.json"
   }
 }

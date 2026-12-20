@@ -1,0 +1,8 @@
+@echo off
+chcp 65001 >nul
+cd /d "%~dp0"
+echo Pulse 2027 - bot court terme (simulation par defaut). Ferme cette fenetre ou Ctrl+C pour arreter.
+start "Pulse - appli" /min python -m http.server 8000 --directory docs
+start "" http://localhost:8000/#bot
+python bot.py %*
+pause

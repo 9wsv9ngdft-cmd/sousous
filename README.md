@@ -58,6 +58,26 @@ Sans aucune clé, le bot lit les flux de CoinDesk, Cointelegraph, Decrypt et The
 - **Journal** : à chaque scan, jour et nuit, le bot teste lui-même sa meilleure option pour 1 h, 4 h, 12 h, 1 jour, 3 jours et 1 semaine avec 10 € fictifs, puis note le résultat dans `docs/data/previsions.json`. Le bilan montre, par durée, le pourcentage de bon sens, le pourcentage de résultats dans la fourchette, et le gain réel comparé au gain prévu.
 - **Mise à jour de l'appli** : la page se recharge seule quand une nouvelle version est publiée, et rafraîchit les signaux chaque fois que tu reviens dessus.
 
+## Bot court terme (15 min à 1 h), sur ton PC
+
+`lancer_bot.bat` lance le bot et ouvre l'appli locale sur l'onglet **Bot** (solde, position en cours, ce que le bot voit, trades).
+
+- **Simulation par défaut** : vrais prix Bitvavo chaque minute, achats et ventes fictifs au prix vendeur et acheteur, frais réels. Aucun argent n'est engagé.
+- **Règle** : il achète si au moins 3 signaux sur 4 sont favorables (EMA 9 > EMA 21 sur 5 min, prix au-dessus du VWAP, RSI entre 52 et 70, 3 bougies de 5 min en hausse) et si le mouvement habituel sur la durée vaut au moins 3 fois les frais. Il revend à l'objectif, au stop (même distance) ou à la fin de la durée (15, 30, 45 ou 60 min). Une seule position à la fois. Il n'achète pas une crypto que le scan principal dit de vendre.
+- **Garde-fous** : mise plafonnée (`plafond_mise`), pause pour la journée après `perte_max_jour` de pertes ou `trades_max_jour` trades.
+- **Réglages** : section `bot` de `config.json`, ou en ligne de commande : `lancer_bot.bat --duree 15 --mise 10`.
+
+### Passer en argent réel (à tes risques)
+
+1. Chez Bitvavo : **Paramètres → API → Créer une clé**, avec le droit **Trader** uniquement. Ne coche jamais **Retrait**.
+2. Copie `cles_bitvavo.exemple.json` en `cles_bitvavo.json` et colles-y ta clé et ton secret. Ce fichier reste sur ton PC : il est exclu de GitHub.
+3. Avec la devise par défaut (USDC, 0,05 % par ordre), il te faut un solde en USDC sur Bitvavo. Sinon, mets `"devise": "EUR"` (0,25 % par ordre, donc plus difficile à rentabiliser).
+4. Lance `lancer_bot.bat --reel` : le bot vérifie ton solde et le minimum d'ordre de Bitvavo, puis te demande de taper **OUI**.
+
+Arrêt : **Ctrl+C** dans la fenêtre du bot, ce qui revend une position ouverte. Fermer la fenêtre directement ne la revend pas ; au redémarrage, le bot reprend la position enregistrée.
+
+Le bot peut perdre tout ou partie de la mise. Sur des durées aussi courtes, les frais pèsent lourd. Laisse-le d'abord tourner en simulation.
+
 ## Clés gratuites et alertes Telegram (facultatif)
 
 Dans **Settings → Secrets and variables → Actions → New repository secret**, ajoute :

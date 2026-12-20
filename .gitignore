@@ -2,3 +2,5 @@ __pycache__/
 *.pyc
 .env
 config.local.json
+cles_bitvavo.json
+docs/data/bot.json
