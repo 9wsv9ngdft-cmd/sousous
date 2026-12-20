@@ -169,7 +169,7 @@ nav.onglets button[aria-selected=true]{color:var(--ink);background:var(--panel)}
   <div class="courtier"><label for="courtier" class="mute">Mon courtier</label><select id="courtier"></select><span class="mute" id="fraisInfo"></span></div>
   <section class="marche" id="marcheB"></section>
   <h3>Prévisions</h3>
-  <div class="durees" role="group" aria-label="Durée" id="dureesB" style="grid-template-columns:repeat(3,minmax(0,1fr))"></div>
+  <div class="durees" role="group" aria-label="Durée" id="dureesB"></div>
   <div id="reponseB"></div>
   <h3>Tous les titres</h3>
   <div class="filtres" role="group" aria-label="Filtrer les titres" id="filtresB">
@@ -198,7 +198,7 @@ nav.onglets button[aria-selected=true]{color:var(--ink);background:var(--panel)}
   <p class="mute" id="rien"></p>
   <h3>Derniers résultats</h3>
   <div class="scroll"><table class="tab stack" id="tabJournal"></table></div>
-  <h3>Bourse : bilan du bot (1 jour et 1 semaine)</h3>
+  <h3>Bourse : bilan du bot (1 jour, 1 semaine, 1 mois)</h3>
   <p class="mute" id="journalBInfo"></p>
   <div class="scroll"><table class="tab stack" id="tabBilanB"></table></div>
   <h3>Tests du bot en cours</h3>
@@ -264,7 +264,7 @@ footer p{margin:4px 0}
 
 <script>
 {
-const VERSION = "1.4.0"; // à garder identique à pulse/__init__.py : l'appli se recharge seule quand ils diffèrent
+const VERSION = "1.5.0"; // à garder identique à pulse/__init__.py : l'appli se recharge seule quand ils diffèrent
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const nf = (x, d = 2) => x == null ? "—" : Number(x).toLocaleString("fr-FR", {maximumFractionDigits: d, minimumFractionDigits: 0});
@@ -286,17 +286,18 @@ let onglet = lire("pulse_onglet", "signaux"), duree = lire("pulse_duree", "4h");
 let mesTests = lireJSON("pulse_tests", []), directOK = null;
 const mise = () => Math.max(1, parseFloat(lire("pulse_mise", "10")) || 10);
 const sauverTests = () => ecrire("pulse_tests", JSON.stringify(mesTests.slice(0, 300)));
-const DUREES_B = [["24h", "1 jour"], ["3j", "3 jours"], ["1s", "1 semaine"]];
+const DUREES_B = [["24h", "1 jour"], ["3j", "3 jours"], ["1s", "1 semaine"], ["1m", "1 mois"], ["3m", "3 mois"], ["6m", "6 mois"], ["1a", "1 an"]];
 const courtierActif = () => bourse && bourse.courtiers[courtier] ? courtier : (bourse?.courtier || "xtb");
 const nomCourtier = () => bourse?.courtiers[courtierActif()]?.nom || "";
 function coutBourse(m) { const c = bourse.courtiers[courtierActif()]; return 2 * (c.fixe_eur / m * 100 + c.pct) + bourse.spread_pct; }
 const srcData = src => src === "bourse" ? bourse : data;
 const devise = (a, src) => src === "bourse" ? ({EUR: "€", USD: "$"}[a.devise] || a.devise || "") : "€";
 /* Scénario d'une durée : pour la bourse, les frais dépendent de la mise et du courtier, on les recalcule ici. */
+const LONG_B = ["1m", "3m", "6m", "1a"];
 function scen(a, h, src = "crypto") {
   const s = (a.scenarios || {})[h];
   if (!s || src !== "bourse") return s || null;
-  const m = mise(), c = coutBourse(m), mv = s.mouvement_pct, incl = ((a.score ?? 50) - 50) / 50;
+  const m = mise(), c = coutBourse(m), mv = s.mouvement_pct, incl = ((a.score ?? 50) - 50) / 50 * (LONG_B.includes(h) ? 0.5 : 1);
   return {mouvement_pct: mv, cout_pct: c, bas_pct: -mv - c, haut_pct: mv - c, central_pct: incl * bourse.part_tendance * mv - c, rentable: mv >= 3 * c};
 }
 
@@ -608,6 +609,7 @@ function rendreReponseB() {
     html = `<div class="reponse"><p class="dit">${lib} : je ne mettrais rien</p><p class="mute" style="margin:0 0 6px">${t0 && !t0[1].rentable ? `Avec ${eur(m, false)} chez ${esc(nomCourtier())}, les frais (${eur(-m * t0[1].cout_pct / 100)}) sont trop lourds pour ce que le cours bouge en ${lib}.` : "Aucun titre n'a une tendance assez favorable en ce moment."}</p>
       ${test.length ? `<p style="margin:10px 0 0">Mes prévisions quand même :</p>${tri(test).map(([a, s]) => optionPrev(a.nom, s, lib, true, a.symbole)).join("")}` : ""}</div>`;
   }
+  if (LONG_B.includes(dureeB)) html += `<p class="mute" style="font-size:13px">Durée longue : estimation grossière tirée des variations habituelles. Sur des mois, la tendance de fond et les résultats des entreprises comptent plus que les signaux techniques.</p>`;
   $("reponseB").innerHTML = html;
 }
 function rendreListeB() {
@@ -634,9 +636,9 @@ function rendreJournal() {
   $("tabJournal").innerHTML = lignes.length ? `<thead><tr><th>Fin</th><th>Durée</th><th>Crypto</th><th>Prévu</th><th>Réel</th><th>Verdict</th></tr></thead><tbody>` + lignes.map(t =>
     `<tr><td data-l="Fin">${heure(t.fin)}</td><td data-l="Durée">${LIB[t.horizon]}</td><td data-l="Crypto">${esc(t.symbole)}${t.conseille === false ? ` <span class="hors">hors conseil</span>` : ""}</td><td class="n" data-l="Prévu">${eur(t.prevu_eur * k)}</td><td class="n ${cls(t.reel_eur)}" data-l="Réel">${eur(t.reel_eur * k)}</td><td data-l="Verdict">${t.bon_sens ? "bon sens" : "mauvais sens"}${t.dans_fourchette ? "" : ", hors fourchette"}</td></tr>`).join("") + `</tbody>` : `<tbody><tr><td class="mute">Les premiers résultats arrivent une heure après le premier scan.</td></tr></tbody>`;
   const jb = journal.bourse, bb = jb?.bilan || {};
-  $("journalBInfo").textContent = jb ? "Le bot teste son meilleur titre sur 1 jour et 1 semaine, seulement les jours de Bourse, avec 10 € fictifs (frais de référence)." : "Le journal Bourse démarre au premier jour de Bourse ouvert.";
+  $("journalBInfo").textContent = jb ? "Le bot teste son meilleur titre sur 1 jour, 1 semaine et 1 mois, seulement les jours de Bourse, avec 10 € fictifs (frais de référence)." : "Le journal Bourse démarre au premier jour de Bourse ouvert.";
   $("tabBilanB").innerHTML = jb ? `<thead><tr><th>Durée</th><th>Tests</th><th>Bon sens</th><th>Dans la fourchette</th><th>Prévu</th><th>Réel</th></tr></thead><tbody>` +
-    [["24h", "1 jour"], ["1s", "1 semaine"]].map(([h, lib]) => { const x = bb[h] || {}; return `<tr><td data-l="Durée">${lib}</td><td class="n" data-l="Tests">${x.tests ?? 0}</td><td class="n" data-l="Bon sens">${x.bon_sens_pct == null ? "—" : x.bon_sens_pct + " %"}</td><td class="n" data-l="Fourchette">${x.fourchette_pct == null ? "—" : x.fourchette_pct + " %"}</td><td class="n" data-l="Prévu">${eur((x.prevu_eur || 0) * k)}</td><td class="n ${cls(x.gain_eur)}" data-l="Réel">${eur((x.gain_eur || 0) * k)}</td></tr>`; }).join("") + `</tbody>` : "";
+    [["24h", "1 jour"], ["1s", "1 semaine"], ["1m", "1 mois"]].map(([h, lib]) => { const x = bb[h] || {}; return `<tr><td data-l="Durée">${lib}</td><td class="n" data-l="Tests">${x.tests ?? 0}</td><td class="n" data-l="Bon sens">${x.bon_sens_pct == null ? "—" : x.bon_sens_pct + " %"}</td><td class="n" data-l="Fourchette">${x.fourchette_pct == null ? "—" : x.fourchette_pct + " %"}</td><td class="n" data-l="Prévu">${eur((x.prevu_eur || 0) * k)}</td><td class="n ${cls(x.gain_eur)}" data-l="Réel">${eur((x.gain_eur || 0) * k)}</td></tr>`; }).join("") + `</tbody>` : "";
   const ec = journal.en_cours || [];
   $("tabBotEnCours").innerHTML = ec.length ? `<thead><tr><th>Durée</th><th>Crypto</th><th>Prévu</th><th>Échéance</th></tr></thead><tbody>` + ec.map(t =>
     `<tr><td data-l="Durée">${LIB[t.horizon]}</td><td data-l="Crypto">${t.symbole ? esc(t.symbole) + (t.conseille === false ? ` <span class="hors">hors conseil</span>` : "") : "rien"}</td><td class="n" data-l="Prévu">${t.symbole ? eur(t.prevu_eur * k) : "—"}</td><td data-l="Échéance">${heure(t.echeance)}</td></tr>`).join("") + `</tbody>` : "";

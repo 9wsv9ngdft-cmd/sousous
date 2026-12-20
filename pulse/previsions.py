@@ -10,7 +10,8 @@ from pathlib import Path
 from .engine import HORIZONS
 
 DUREES_BOT = ("1h", "4h", "12h", "24h", "3j", "1s")  # 5 min : trop court pour un scan toutes les 15 min
-DUREES_BOURSE = ("24h", "1s")
+DUREES_BOURSE = ("24h", "1s", "1m")
+MINUTES = {"1m": 43200}  # durées propres à la bourse
 MISE_EUR = 10.0
 MAX_TERMINEES = 800
 
@@ -60,7 +61,7 @@ def mettre_a_jour(journal, propositions, prix_actuels, maintenant, durees=DUREES
     for h in (durees if ouvrir else ()):
         if h in occupees:
             continue
-        minutes = HORIZONS[h][1]
+        minutes = HORIZONS[h][1] if h in HORIZONS else MINUTES[h]
         base = {"id": f"{h}-{maintenant:%Y%m%d%H%M}", "horizon": h, "debut": maintenant.isoformat(timespec="seconds"),
                 "echeance": (maintenant + timedelta(minutes=minutes)).isoformat(timespec="seconds"), "mise_eur": MISE_EUR}
         p = propositions.get(h) or {}

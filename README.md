@@ -44,6 +44,7 @@ Tant que le premier scan n'a pas tourné, la page affiche des données de démon
 - Prix : Yahoo Finance, gratuit, souvent différé de 15 minutes et figé quand la Bourse est fermée. Analyse journalière et hebdomadaire, une fois par heure.
 - Couches utilisées : technique, sentiment (VIX), macro (si clé FRED), actualités du titre (flux Yahoo Finance), calendrier de la Fed.
 - Frais : choisis ton courtier dans l'onglet (XTB 0 € par ordre, Trade Republic 1 €, Interactive Brokers 3 €, grilles 2026 à vérifier, hors frais de change). Avec une petite mise, les frais fixes peuvent tout manger : l'appli l'affiche.
+- Durées : 1 jour, 3 jours, 1 semaine, 1 mois, 3 mois, 6 mois, 1 an. Au-delà d'une semaine, l'estimation est grossière : le score technique y pèse deux fois moins.
 - Un indice ne s'achète pas directement : le bot renvoie vers un ETF qui le suit.
 
 ## Actualités

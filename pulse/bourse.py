@@ -17,7 +17,13 @@ HORIZONS_BOURSE = {
     "24h": ("1 jour", 1440, 1.0),
     "3j": ("3 jours", 4320, 3 ** 0.5),
     "1s": ("1 semaine", 10080, 5 ** 0.5),  # 5 séances
+    "1m": ("1 mois", 43200, 21 ** 0.5),    # ~21 séances
+    "3m": ("3 mois", 129600, 63 ** 0.5),
+    "6m": ("6 mois", 259200, 126 ** 0.5),
+    "1a": ("1 an", 525600, 252 ** 0.5),
 }
+# Au-delà d'une semaine, le score (calculé sur le court terme) oriente moins l'estimation
+PART_LONG = 0.15
 
 
 def frais_courtier(cfg_bourse, mise_eur):
@@ -30,9 +36,9 @@ def scenarios_bourse(prix, score, atr_j, cout_pct):
     res = {}
     if not atr_j or not prix or score is None:
         return res
-    for h, (_, _, facteur) in HORIZONS_BOURSE.items():
+    for h, (_, minutes, facteur) in HORIZONS_BOURSE.items():
         mouv = atr_j / prix * 100 * facteur
-        incl = (score - 50) / 50
+        incl = (score - 50) / 50 * (1 if minutes <= 10080 else PART_LONG / engine.PART_TENDANCE)
         res[h] = {"mouvement_pct": round(mouv, 3), "cout_pct": round(cout_pct, 3),
                   "bas_pct": round(-mouv - cout_pct, 3), "haut_pct": round(mouv - cout_pct, 3),
                   "central_pct": round(incl * engine.PART_TENDANCE * mouv - cout_pct, 3),
