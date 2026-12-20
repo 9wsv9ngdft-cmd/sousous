@@ -102,8 +102,8 @@ nav.onglets button[aria-selected=true]{color:var(--ink);background:var(--panel)}
 
 <!-- ======================= Onglet Test ======================= -->
 <style>
-.durees{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:12px}
-.durees button{border:1px solid var(--line);background:var(--panel);border-radius:10px;min-height:48px;color:var(--mute);font-weight:600}
+.durees{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:12px}
+.durees button{border:1px solid var(--line);background:var(--panel);border-radius:10px;min-height:48px;color:var(--mute);font-weight:600;white-space:nowrap;font-size:15px;padding:0 4px}
 .durees button[aria-pressed=true]{border-color:var(--ink);color:var(--ink);background:#1a2742}
 .avert{background:#2a1d00;border:1px solid #5c4300;color:#ffd666;border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px}
 .reponse{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
@@ -160,7 +160,7 @@ nav.onglets button[aria-selected=true]{color:var(--ink);background:var(--panel)}
 </style>
 <section id="vJournal" hidden>
   <h2>Journal du bot</h2>
-  <p class="mute" style="margin-top:-4px">Jour et nuit, à chaque scan, le bot « achète » en test sa meilleure option pour 1 h, 4 h, 12 h et 24 h avec 10 € fictifs, puis compare le prévu et le réel. Montants ramenés à ta mise.</p>
+  <p class="mute" style="margin-top:-4px">Jour et nuit, à chaque scan, le bot « achète » en test sa meilleure option pour 1 h, 4 h, 12 h, 1 jour, 3 jours et 1 semaine avec 10 € fictifs, puis compare le prévu et le réel. Montants ramenés à ta mise.</p>
   <div class="bilan" id="bilanBot"></div>
   <div class="scroll"><table class="tab stack" id="tabBilan"></table></div>
   <h3>Quand le bot disait « rien »</h3>
@@ -229,7 +229,7 @@ footer p{margin:4px 0}
 
 <script>
 {
-const VERSION = "1.2.0"; // à garder identique à pulse/__init__.py : l'appli se recharge seule quand ils diffèrent
+const VERSION = "1.3.0"; // à garder identique à pulse/__init__.py : l'appli se recharge seule quand ils diffèrent
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const nf = (x, d = 2) => x == null ? "—" : Number(x).toLocaleString("fr-FR", {maximumFractionDigits: d, minimumFractionDigits: 0});
@@ -241,7 +241,8 @@ const heure = d => new Date(d).toLocaleString("fr-FR", {weekday: "short", hour: 
 const lire = (k, d) => { try { return localStorage.getItem(k) ?? d; } catch { return d; } };
 const ecrire = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
 const lireJSON = (k, d) => { try { return JSON.parse(lire(k, "")) ?? d; } catch { return d; } };
-const DUREES = [["5min", "5 min", 5], ["1h", "1 h", 60], ["4h", "4 h", 240], ["12h", "12 h", 720], ["24h", "24 h", 1440]];
+const DUREES = [["5min", "5 min", 5], ["1h", "1 h", 60], ["4h", "4 h", 240], ["12h", "12 h", 720], ["24h", "1 jour", 1440], ["3j", "3 jours", 4320], ["1s", "1 semaine", 10080]];
+const DUREES_BOT = ["1h", "4h", "12h", "24h", "3j", "1s"];
 const MIN = Object.fromEntries(DUREES.map(d => [d[0], d[2]])), LIB = Object.fromEntries(DUREES.map(d => [d[0], d[1]]));
 
 let data = null, journal = null, mode = lire("pulse_mode", "simple"), filtre = "tous", ouvert = null;
@@ -450,6 +451,7 @@ function rendreReponse() {
       ${p.test.length ? `<p style="margin:10px 0 0">Tester quand même :</p>${p.test.map(o => option(o, true)).join("")}` : ""}</div>`;
   }
   if (court) html += `<p class="mute" style="font-size:13px">Durée très courte : simple test, les frais pèsent lourd. Pour du réel, vise 4 h à 12 h.</p>`;
+  if (duree === "3j" || duree === "1s") html += `<p class="mute" style="font-size:13px">Durée longue : les frais pèsent peu, mais le prix a le temps de beaucoup bouger. Fourchette estimée à partir de la volatilité journalière.</p>`;
   if (duree === "5min" && directOK === false) html += `<p class="mute" style="font-size:13px">Prix en direct indisponible ici : le résultat sera vérifié avec le prix du scan suivant (jusqu'à 15 min de retard).</p>`;
   $("reponse").innerHTML = html;
 }
@@ -523,8 +525,8 @@ function rendreJournal() {
   $("bilanBot").innerHTML = tuile("Tests conseillés terminés", totTests, totTests ? `${Math.round(100 * bonsTot / totTests)} % dans le bon sens` : "") +
     tuile("Prévu au total", eur(totPrevu), `${eur(m, false)} par test`) + tuile("Réel au total", eur(totReel), "frais compris");
   $("tabBilan").innerHTML = `<thead><tr><th>Durée</th><th>Tests</th><th>Bon sens</th><th>Dans la fourchette</th><th>Prévu</th><th>Réel</th></tr></thead><tbody>` +
-    ["1h", "4h", "12h", "24h"].map(h => { const x = b[h] || {}; return `<tr><td data-l="Durée">${LIB[h]}</td><td class="n" data-l="Tests">${x.tests ?? 0}</td><td class="n" data-l="Bon sens">${x.bon_sens_pct == null ? "—" : x.bon_sens_pct + " %"}</td><td class="n" data-l="Fourchette">${x.fourchette_pct == null ? "—" : x.fourchette_pct + " %"}</td><td class="n" data-l="Prévu">${eur((x.prevu_eur || 0) * k)}</td><td class="n ${cls(x.gain_eur)}" data-l="Réel">${eur((x.gain_eur || 0) * k)}</td></tr>`; }).join("") + `</tbody>`;
-  const rien = ["1h", "4h", "12h", "24h"].map(h => b[h]).filter(x => x && x.rien);
+    DUREES_BOT.map(h => { const x = b[h] || {}; return `<tr><td data-l="Durée">${LIB[h]}</td><td class="n" data-l="Tests">${x.tests ?? 0}</td><td class="n" data-l="Bon sens">${x.bon_sens_pct == null ? "—" : x.bon_sens_pct + " %"}</td><td class="n" data-l="Fourchette">${x.fourchette_pct == null ? "—" : x.fourchette_pct + " %"}</td><td class="n" data-l="Prévu">${eur((x.prevu_eur || 0) * k)}</td><td class="n ${cls(x.gain_eur)}" data-l="Réel">${eur((x.gain_eur || 0) * k)}</td></tr>`; }).join("") + `</tbody>`;
+  const rien = DUREES_BOT.map(h => b[h]).filter(x => x && x.rien);
   const nR = rien.reduce((s, x) => s + x.rien, 0);
   $("rien").textContent = nR ? `${nR} fois, le bot aurait conseillé de ne rien faire. Il a testé quand même sa meilleure option : il avait raison ${Math.round(rien.reduce((s, x) => s + (x.rien_raison_pct ?? 0) * x.rien, 0) / nR)} % du temps (test perdant). ${eur(rien.reduce((s, x) => s + x.rien_gain_evite_eur, 0) * k)} évités en ne jouant pas.` : "Pas encore de cas où le bot disait « rien ».";
   const lignes = (journal.terminees || []).filter(t => t.resultat === "terminé").slice(0, 40);

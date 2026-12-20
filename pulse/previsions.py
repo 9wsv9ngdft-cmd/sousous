@@ -9,7 +9,7 @@ from pathlib import Path
 
 from .engine import HORIZONS
 
-DUREES_BOT = ("1h", "4h", "12h", "24h")  # 5 min : trop court pour un scan toutes les 15 min
+DUREES_BOT = ("1h", "4h", "12h", "24h", "3j", "1s")  # 5 min : trop court pour un scan toutes les 15 min
 MISE_EUR = 10.0
 MAX_TERMINEES = 800
 

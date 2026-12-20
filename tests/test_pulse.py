@@ -146,7 +146,7 @@ class Journal(unittest.TestCase):
         prop = {"symbole": "BTC", "prix": 100.0, "score": 75, "central_pct": 0.3, "bas_pct": -2.0, "haut_pct": 2.0, "cout_pct": 0.2}
         props = {h: {"conseil": [prop], "test": [prop]} for h in previsions.DUREES_BOT}
         j = previsions.mettre_a_jour({"en_cours": [], "terminees": [], "bilan": {}}, props, {"BTC": 100.0}, t0)
-        self.assertEqual(len(j["en_cours"]), 4)
+        self.assertEqual(len(j["en_cours"]), len(previsions.DUREES_BOT))
         # 1 h plus tard : le test 1 h est vérifié, BTC a pris 1 %
         j = previsions.mettre_a_jour(j, props, {"BTC": 101.0}, t0 + timedelta(hours=1, minutes=1))
         fini = j["terminees"][0]
@@ -154,7 +154,7 @@ class Journal(unittest.TestCase):
         self.assertAlmostEqual(fini["reel_pct"], 0.8, places=3)
         self.assertTrue(fini["bon_sens"] and fini["dans_fourchette"])
         self.assertEqual(j["bilan"]["1h"]["tests"], 1)
-        self.assertEqual(len(j["en_cours"]), 4)  # un nouveau test 1 h a été ouvert
+        self.assertEqual(len(j["en_cours"]), len(previsions.DUREES_BOT))  # un nouveau test 1 h a été ouvert
 
     def test_rien_teste_quand_meme(self):
         from pulse import previsions

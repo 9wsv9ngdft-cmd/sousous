@@ -40,8 +40,8 @@ Tant que le premier scan n'a pas tourné, la page affiche des données de démon
 
 ## Onglets Test et Journal
 
-- **Test** : choisis ta mise et une durée (5 min, 1 h, 4 h, 12 h, 24 h). Le bot propose son top 3, ou dit qu'il ne mettrait rien et propose quand même 3 options « hors conseil ». Lance un test sans argent réel : à la fin de la durée, l'appli compare le prévu et le réel (prix en direct Bitvavo si ton téléphone y accède, sinon prix du dernier scan). Tes tests restent sur ton appareil.
-- **Journal** : à chaque scan, jour et nuit, le bot teste lui-même sa meilleure option pour 1 h, 4 h, 12 h et 24 h avec 10 € fictifs, puis note le résultat dans `docs/data/previsions.json`. Le bilan montre, par durée, le pourcentage de bon sens, le pourcentage de résultats dans la fourchette, et le gain réel comparé au gain prévu.
+- **Test** : choisis ta mise et une durée (5 min, 1 h, 4 h, 12 h, 1 jour, 3 jours, 1 semaine). Le bot propose son top 3, ou dit qu'il ne mettrait rien et propose quand même 3 options « hors conseil ». Lance un test sans argent réel : à la fin de la durée, l'appli compare le prévu et le réel (prix en direct Bitvavo si ton téléphone y accède, sinon prix du dernier scan). Tes tests restent sur ton appareil.
+- **Journal** : à chaque scan, jour et nuit, le bot teste lui-même sa meilleure option pour 1 h, 4 h, 12 h, 1 jour, 3 jours et 1 semaine avec 10 € fictifs, puis note le résultat dans `docs/data/previsions.json`. Le bilan montre, par durée, le pourcentage de bon sens, le pourcentage de résultats dans la fourchette, et le gain réel comparé au gain prévu.
 - **Mise à jour de l'appli** : la page se recharge seule quand une nouvelle version est publiée, et rafraîchit les signaux chaque fois que tu reviens dessus.
 
 ## Clés gratuites et alertes Telegram (facultatif)

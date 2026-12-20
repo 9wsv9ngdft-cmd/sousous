@@ -437,7 +437,9 @@ HORIZONS = {
     "1h": ("1 h", 60, "atr_4h", 0.5),
     "4h": ("4 h", 240, "atr_4h", 1.0),
     "12h": ("12 h", 720, "atr_12h", 1.0),
-    "24h": ("24 h", 1440, "atr_1d", 1.0),
+    "24h": ("1 jour", 1440, "atr_1d", 1.0),
+    "3j": ("3 jours", 4320, "atr_1d", 3 ** 0.5),
+    "1s": ("1 semaine", 10080, "atr_1d", 7 ** 0.5),
 }
 PART_TENDANCE = 0.3   # part du mouvement habituel que le score peut « orienter » (volontairement modeste)
 SCORE_MIN_TEST = 60   # score minimal pour figurer dans le top 3
