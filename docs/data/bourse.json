@@ -1,6 +1,6 @@
 {
  "version": "1.7.0",
- "genere_le": "2026-12-20T23:46:47+00:00",
+ "genere_le": "2026-12-21T04:42:22+00:00",
  "demo": false,
  "source_prix": "Yahoo Finance (souvent différé de 15 min)",
  "vix": 17.389999389648438,
@@ -140,7 +140,7 @@
      "nom": "Actualité",
      "poids": 5,
      "score": 0,
-     "detail": "5 titres · dernier : Meta Power Deal Might Change The Case For Investing In Vistra (VST)"
+     "detail": "5 titres · dernier : Dow Futures Slip, S&P 500, Nasdaq Futures Climb Overnight After Winning Week On Wall Street — ANT, META, GOOGL, AMZN Stocks In Focus"
     },
     "calendrier": {
      "nom": "Calendrier",
@@ -1253,7 +1253,7 @@
      "nom": "Actualité",
      "poids": 5,
      "score": 0,
-     "detail": "5 titres · dernier : Amazon and Google Now Own About $575 Billion of Anthropic Stock"
+     "detail": "5 titres · dernier : Dow Futures Slip, S&P 500, Nasdaq Futures Climb Overnight After Winning Week On Wall Street — ANT, META, GOOGL, AMZN Stocks In Focus"
     },
     "calendrier": {
      "nom": "Calendrier",
@@ -4036,7 +4036,7 @@
      "nom": "Actualité",
      "poids": 5,
      "score": 0,
-     "detail": "5 titres · dernier : Dow Jones Futures Rise After Big Market Rally; CrowdStrike, Tesla, SpaceX Among 17 Buys"
+     "detail": "5 titres · dernier : Tom Lee Calls Tesla A ‘Granny Shot’ As Musk Sees Used Model S And X Outpricing New Ones"
     },
     "calendrier": {
      "nom": "Calendrier",
@@ -7377,7 +7377,7 @@
      "nom": "Actualité",
      "poids": 5,
      "score": 0,
-     "detail": "5 titres · dernier : Opinion: AI Will Be “15 to 20 Percent” of Apple Services, per Dan Ives. Time to Buy?"
+     "detail": "5 titres · dernier : Apple Has Given Micron an $8.5 Billion Opportunity. 3 Missing Details Matter for MU Stock."
     },
     "calendrier": {
      "nom": "Calendrier",
@@ -9608,7 +9608,7 @@
      "nom": "Actualité",
      "poids": 5,
      "score": 0,
-     "detail": "4 titres · dernier : Nvidia (NVDA) Unveils AI Chip Revenue Sharing As Senate Passes Export Curbs"
+     "detail": "5 titres · dernier : Nvidia’s Chips Rental Model Could Offer ‘Substantially More Attractive Economics,’ Bernstein Says – As AI Export Rules Face House Test On Monday"
     },
     "calendrier": {
      "nom": "Calendrier",
@@ -10166,7 +10166,7 @@
      "nom": "Actualité",
      "poids": 5,
      "score": 0,
-     "detail": "5 titres · dernier : Opinion: “What YouTube Did to Netflix, Meta May Do to YouTube,” per Scott Galloway. That’s a Big Risk for Alphabet"
+     "detail": "5 titres · dernier : Dow Futures Slip, S&P 500, Nasdaq Futures Climb Overnight After Winning Week On Wall Street — ANT, META, GOOGL, AMZN Stocks In Focus"
     },
     "calendrier": {
      "nom": "Calendrier",
@@ -11172,9 +11172,9 @@
    "pea": false,
    "devise": "USD",
    "marche": "GC=F",
-   "prix": 3684.699951171875,
-   "variation_24h": 0.18,
-   "date_prix": "2026-12-20T23:36+00:00",
+   "prix": 3676.0,
+   "variation_24h": -0.05,
+   "date_prix": "2026-12-21T04:32+00:00",
    "tendance_fond": "haussière",
    "score": 42,
    "verdict": "ATTENDRE",
@@ -11190,73 +11190,73 @@
     "un indice ne s'achète pas directement : passe par un ETF qui le suit"
    ],
    "risque": {
-    "entree": 3684.699951171875,
-    "stop": 3532.5349425873646,
-    "objectif": 3912.947464048641,
-    "gain_pct": 6.19,
-    "stop_pct": 4.13,
+    "entree": 3676.0,
+    "stop": 3520.3957213959584,
+    "objectif": 3909.406417906063,
+    "gain_pct": 6.35,
+    "stop_pct": 4.23,
     "cout_pct": 0.1,
     "seuil_pct": 0.3,
-    "taille_eur": 242.15,
+    "taille_eur": 236.24,
     "perte_max_eur": 10.0
    },
    "spread_pct": 0.05,
    "poids_disponible": 45,
    "scenarios": {
     "24h": {
-     "mouvement_pct": 2.753,
+     "mouvement_pct": 2.822,
      "cout_pct": 0.05,
-     "bas_pct": -2.803,
-     "haut_pct": 2.703,
-     "central_pct": -0.182,
+     "bas_pct": -2.872,
+     "haut_pct": 2.772,
+     "central_pct": -0.185,
      "rentable": true
     },
     "3j": {
-     "mouvement_pct": 4.769,
+     "mouvement_pct": 4.888,
      "cout_pct": 0.05,
-     "bas_pct": -4.819,
-     "haut_pct": 4.719,
-     "central_pct": -0.279,
+     "bas_pct": -4.938,
+     "haut_pct": 4.838,
+     "central_pct": -0.285,
      "rentable": true
     },
     "1s": {
-     "mouvement_pct": 6.156,
+     "mouvement_pct": 6.31,
      "cout_pct": 0.05,
-     "bas_pct": -6.206,
-     "haut_pct": 6.106,
-     "central_pct": -0.345,
-     "rentable": true
-    },
-    "1m": {
-     "mouvement_pct": 12.616,
-     "cout_pct": 0.05,
-     "bas_pct": -12.666,
-     "haut_pct": 12.566,
+     "bas_pct": -6.36,
+     "haut_pct": 6.26,
      "central_pct": -0.353,
      "rentable": true
     },
-    "3m": {
-     "mouvement_pct": 21.852,
+    "1m": {
+     "mouvement_pct": 12.932,
      "cout_pct": 0.05,
-     "bas_pct": -21.902,
-     "haut_pct": 21.802,
-     "central_pct": -0.574,
+     "bas_pct": -12.982,
+     "haut_pct": 12.882,
+     "central_pct": -0.36,
+     "rentable": true
+    },
+    "3m": {
+     "mouvement_pct": 22.399,
+     "cout_pct": 0.05,
+     "bas_pct": -22.449,
+     "haut_pct": 22.349,
+     "central_pct": -0.588,
      "rentable": true
     },
     "6m": {
-     "mouvement_pct": 30.903,
+     "mouvement_pct": 31.677,
      "cout_pct": 0.05,
-     "bas_pct": -30.953,
-     "haut_pct": 30.853,
-     "central_pct": -0.792,
+     "bas_pct": -31.727,
+     "haut_pct": 31.627,
+     "central_pct": -0.81,
      "rentable": true
     },
     "1a": {
-     "mouvement_pct": 43.704,
+     "mouvement_pct": 44.798,
      "cout_pct": 0.05,
-     "bas_pct": -43.754,
-     "haut_pct": 43.654,
-     "central_pct": -1.099,
+     "bas_pct": -44.848,
+     "haut_pct": 44.748,
+     "central_pct": -1.125,
      "rentable": true
     }
    },
@@ -11265,7 +11265,7 @@
      "nom": "Technique et tendance",
      "poids": 30,
      "score": -0.5,
-     "detail": "Fond : haussière (moyenne 200 semaines 3 100,45) · 1 j : sous l'EMA 50 · 3 j : EMA 9 < EMA 21, ADX 35 · 3 j : sous le nuage Ichimoku · 1 j : MACD positif · 1 j : RSI 44 · 1 j : prix sous du VWAP"
+     "detail": "Fond : haussière (moyenne 200 semaines 3 100,41) · 1 j : sous l'EMA 50 · 3 j : EMA 9 < EMA 21, ADX 35 · 3 j : sous le nuage Ichimoku · 1 j : MACD positif · 1 j : RSI 43 · 1 j : prix sous du VWAP · 1 j : figure « Doji (indécision) »"
     },
     "sentiment": {
      "nom": "Sentiment",
@@ -11295,11 +11295,12 @@
    "indicateurs": {
     "tendance_fond": "haussière",
     "adx_12h": 34.9,
-    "rsi_4h": 44.0,
+    "rsi_4h": 43.3,
     "compression_bollinger": false,
-    "atr_4h": 101.443339,
+    "chandelier": "Doji (indécision)",
+    "atr_4h": 103.736186,
     "atr_12h": 175.718668,
-    "atr_1d": 101.443339
+    "atr_1d": 103.736186
    },
    "bougies_4h": [
     [
@@ -11716,11 +11717,11 @@
      3677.89990234375
     ],
     [
-     1797809801000,
+     1797827532000,
      3677.89990234375,
-     3687.89990234375,
-     3674.199951171875,
-     3684.699951171875
+     3707.39990234375,
+     3661.60009765625,
+     3676.0
     ]
    ]
   },

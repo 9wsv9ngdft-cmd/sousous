@@ -65,21 +65,39 @@
    "prevu_eur": 0.165
   },
   {
-   "id": "1h-202612202346",
+   "id": "1h-202612210442",
    "horizon": "1h",
-   "debut": "2026-12-20T23:46:47+00:00",
-   "echeance": "2026-12-21T00:46:47+00:00",
+   "debut": "2026-12-21T04:42:22+00:00",
+   "echeance": "2026-12-21T05:42:22+00:00",
    "mise_eur": 10.0,
    "symbole": "PEPE",
    "conseille": false,
-   "prix_entree": 3.7581e-06,
-   "score": 63,
-   "central_pct": -0.05,
-   "bas_pct": -1.624,
-   "haut_pct": 1.296,
-   "cout_pct": 0.164,
-   "prevu_eur": -0.005
+   "prix_entree": 3.772e-06,
+   "score": 61,
+   "central_pct": -0.042,
+   "bas_pct": -1.449,
+   "haut_pct": 1.191,
+   "cout_pct": 0.129,
+   "prevu_eur": -0.004
   },
+  {
+   "id": "4h-202612210442",
+   "horizon": "4h",
+   "debut": "2026-12-21T04:42:22+00:00",
+   "echeance": "2026-12-21T08:42:22+00:00",
+   "mise_eur": 10.0,
+   "symbole": "PEPE",
+   "conseille": false,
+   "prix_entree": 3.772e-06,
+   "score": 61,
+   "central_pct": 0.045,
+   "bas_pct": -2.769,
+   "haut_pct": 2.511,
+   "cout_pct": 0.129,
+   "prevu_eur": 0.004
+  }
+ ],
+ "terminees": [
   {
    "id": "4h-202612202346",
    "horizon": "4h",
@@ -94,10 +112,38 @@
    "bas_pct": -5.772,
    "haut_pct": 4.3,
    "cout_pct": 0.736,
-   "prevu_eur": 0.017
-  }
- ],
- "terminees": [
+   "prevu_eur": 0.017,
+   "fin": "2026-12-21T04:42:22+00:00",
+   "prix_sortie": 0.052751,
+   "resultat": "terminé",
+   "reel_pct": 3.721,
+   "reel_eur": 0.372,
+   "bon_sens": true,
+   "dans_fourchette": true
+  },
+  {
+   "id": "1h-202612202346",
+   "horizon": "1h",
+   "debut": "2026-12-20T23:46:47+00:00",
+   "echeance": "2026-12-21T00:46:47+00:00",
+   "mise_eur": 10.0,
+   "symbole": "PEPE",
+   "conseille": false,
+   "prix_entree": 3.7581e-06,
+   "score": 63,
+   "central_pct": -0.05,
+   "bas_pct": -1.624,
+   "haut_pct": 1.296,
+   "cout_pct": 0.164,
+   "prevu_eur": -0.005,
+   "fin": "2026-12-21T04:42:22+00:00",
+   "prix_sortie": 3.772e-06,
+   "resultat": "terminé",
+   "reel_pct": 0.206,
+   "reel_eur": 0.021,
+   "bon_sens": false,
+   "dans_fourchette": true
+  },
   {
    "id": "1h-202612202019",
    "horizon": "1h",
@@ -175,9 +221,9 @@
    "fourchette_pct": null,
    "gain_eur": 0,
    "prevu_eur": 0,
-   "rien": 2,
-   "rien_raison_pct": 50,
-   "rien_gain_evite_eur": 0.16
+   "rien": 3,
+   "rien_raison_pct": 33,
+   "rien_gain_evite_eur": 0.14
   },
   "4h": {
    "tests": 1,
@@ -185,9 +231,9 @@
    "fourchette_pct": 100,
    "gain_eur": -0.15,
    "prevu_eur": 0.01,
-   "rien": 0,
-   "rien_raison_pct": null,
-   "rien_gain_evite_eur": 0
+   "rien": 1,
+   "rien_raison_pct": 0,
+   "rien_gain_evite_eur": -0.37
   },
   "12h": {
    "tests": 0,
@@ -230,9 +276,51 @@
    "rien_gain_evite_eur": 0
   }
  },
- "maj": "2026-12-20T23:46:47+00:00",
+ "maj": "2026-12-21T04:42:22+00:00",
  "bourse": {
-  "en_cours": [],
+  "en_cours": [
+   {
+    "id": "24h-202612210442",
+    "horizon": "24h",
+    "debut": "2026-12-21T04:42:22+00:00",
+    "echeance": "2026-12-22T04:42:22+00:00",
+    "mise_eur": 10.0,
+    "symbole": "META",
+    "conseille": true,
+    "prix_entree": 712.4600219726562,
+    "score": 75,
+    "central_pct": 0.489,
+    "bas_pct": -3.642,
+    "haut_pct": 3.542,
+    "cout_pct": 0.05,
+    "prevu_eur": 0.049
+   },
+   {
+    "id": "1s-202612210442",
+    "horizon": "1s",
+    "debut": "2026-12-21T04:42:22+00:00",
+    "echeance": "2026-12-28T04:42:22+00:00",
+    "mise_eur": 10.0,
+    "symbole": "META",
+    "conseille": true,
+    "prix_entree": 712.4600219726562,
+    "score": 75,
+    "central_pct": 1.155,
+    "bas_pct": -8.083,
+    "haut_pct": 7.983,
+    "cout_pct": 0.05,
+    "prevu_eur": 0.116
+   },
+   {
+    "id": "1m-202612210442",
+    "horizon": "1m",
+    "debut": "2026-12-21T04:42:22+00:00",
+    "echeance": "2027-01-20T04:42:22+00:00",
+    "mise_eur": 10.0,
+    "symbole": null,
+    "conseille": false
+   }
+  ],
   "terminees": [],
   "bilan": {
    "24h": {
@@ -266,6 +354,6 @@
     "rien_gain_evite_eur": 0
    }
   },
-  "maj": "2026-12-20T23:46:47+00:00"
+  "maj": "2026-12-21T04:42:22+00:00"
  }
 }
