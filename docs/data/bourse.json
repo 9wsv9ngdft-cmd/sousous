@@ -1,6 +1,6 @@
 {
  "version": "1.7.0",
- "genere_le": "2026-12-25T16:02:27+00:00",
+ "genere_le": "2026-12-25T21:20:44+00:00",
  "demo": false,
  "source_prix": "Yahoo Finance (souvent différé de 15 min)",
  "vix": 14.819999694824219,
@@ -1810,7 +1810,7 @@
      "nom": "Actualité",
      "poids": 5,
      "score": 0,
-     "detail": "5 titres · dernier : Alphabet vs. Amazon: Which AI Giant Is the Better Buy for 2027?"
+     "detail": "4 titres · dernier : Alphabet vs. Amazon: Which AI Giant Is the Better Buy for 2027?"
     },
     "calendrier": {
      "nom": "Calendrier",
@@ -2365,7 +2365,7 @@
      "nom": "Actualité",
      "poids": 5,
      "score": 0,
-     "detail": "5 titres · dernier : Tesla Has a 2027 SpaceX Shot—Dan Ives Explains the Math"
+     "detail": "5 titres · dernier : Tesla's new $29,990 car comes with an expensive catch"
     },
     "calendrier": {
      "nom": "Calendrier",
@@ -9044,7 +9044,7 @@
      "nom": "Actualité",
      "poids": 5,
      "score": 0,
-     "detail": "5 titres · dernier : Azure Acceleration Strengthens Microsoft Corp.’s (MSFT) Performance"
+     "detail": "5 titres · dernier : Is Microsoft (MSFT) Fully Valued Following Its Bosch AI Partnership?"
     },
     "calendrier": {
      "nom": "Calendrier",
@@ -10161,7 +10161,7 @@
      "nom": "Actualité",
      "poids": 5,
      "score": 0,
-     "detail": "5 titres · dernier : NIQ Q3: Google Partnership and a New Buyback"
+     "detail": "5 titres · dernier : Michael Burry is buying a chip supplier to Google"
     },
     "calendrier": {
      "nom": "Calendrier",
@@ -10719,7 +10719,7 @@
      "nom": "Actualité",
      "poids": 5,
      "score": 0,
-     "detail": "5 titres · dernier : SpaceX Is Reportedly Buying $250 Billion Worth of Artificial Intelligence (AI) Chips From Nvidia. Here's Why I Don't Like The Deal."
+     "detail": "5 titres · dernier : Prediction: Nvidia Stock Will Make This Move After Its Next Earnings Report, According to History"
     },
     "calendrier": {
      "nom": "Calendrier",
