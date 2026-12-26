@@ -1,6 +1,6 @@
 {
  "version": "1.7.0",
- "genere_le": "2026-12-25T21:20:44+00:00",
+ "genere_le": "2026-12-26T01:30:44+00:00",
  "demo": false,
  "source_prix": "Yahoo Finance (souvent différé de 15 min)",
  "vix": 14.819999694824219,
@@ -1810,7 +1810,7 @@
      "nom": "Actualité",
      "poids": 5,
      "score": 0,
-     "detail": "4 titres · dernier : Alphabet vs. Amazon: Which AI Giant Is the Better Buy for 2027?"
+     "detail": "4 titres · dernier : Amazon.com (AMZN) Cancels $45 Million Sam Altman Biopic"
     },
     "calendrier": {
      "nom": "Calendrier",
@@ -10161,7 +10161,7 @@
      "nom": "Actualité",
      "poids": 5,
      "score": 0,
-     "detail": "5 titres · dernier : Michael Burry is buying a chip supplier to Google"
+     "detail": "5 titres · dernier : Mumbai TV Rental Price List for 2027: Rentomojo's 32-Inch LED From ₹458 a Month, Smart LED at ₹685, Google TV at ₹748 and 55-Inch Samsung Ultra HD at ₹2,939"
     },
     "calendrier": {
      "nom": "Calendrier",
@@ -10719,7 +10719,7 @@
      "nom": "Actualité",
      "poids": 5,
      "score": 0,
-     "detail": "5 titres · dernier : Prediction: Nvidia Stock Will Make This Move After Its Next Earnings Report, According to History"
+     "detail": "3 titres · dernier : If Wall Street’s Most Bullish Analyst Is Right, Nvidia Will Be an $8.4 Trillion Company by the End of 2027"
     },
     "calendrier": {
      "nom": "Calendrier",
