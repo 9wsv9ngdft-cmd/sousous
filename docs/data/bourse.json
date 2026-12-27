@@ -1,6 +1,6 @@
 {
  "version": "1.7.0",
- "genere_le": "2026-12-27T16:30:02+00:00",
+ "genere_le": "2026-12-27T20:58:12+00:00",
  "demo": false,
  "source_prix": "Yahoo Finance (souvent différé de 15 min)",
  "vix": 14.819999694824219,
@@ -1810,7 +1810,7 @@
      "nom": "Actualité",
      "poids": 5,
      "score": 0,
-     "detail": "5 titres · dernier : AWS Is Growing 39% and Amazon Is Up 21.1% in 2026. Free Cash Flow Is Going the Other Way"
+     "detail": "5 titres · dernier : Will Anthropic Stock Be Worth More Than Amazon?"
     },
     "calendrier": {
      "nom": "Calendrier",
@@ -2365,7 +2365,7 @@
      "nom": "Actualité",
      "poids": 5,
      "score": 0,
-     "detail": "5 titres · dernier : Trump’s Energy Department Moves to Block Risky Foreign Grid Batteries and Inverters. That’s Good News for Tesla and GE Vernova"
+     "detail": "5 titres · dernier : Tesla Sold Its First Cybercab for $29,990. Now January 2 Deliveries Have to Clear 477,000"
     },
     "calendrier": {
      "nom": "Calendrier",
@@ -4031,7 +4031,7 @@
      "nom": "Actualité",
      "poids": 5,
      "score": 0,
-     "detail": "5 titres · dernier : Jim Cramer: “The Domestic Users of Semiconductors Are the Winners.” That’s Good News for Meta and Microsoft"
+     "detail": "5 titres · dernier : Pixelworks Signs TrueCut Licensing Deal With Meta"
     },
     "calendrier": {
      "nom": "Calendrier",
@@ -7373,7 +7373,7 @@
      "nom": "Actualité",
      "poids": 5,
      "score": 0,
-     "detail": "5 titres · dernier : Apple Will Be “Eventually Swallowed by the Digital Singularity,” per Naval Ravikant. Can Its Premium Survive?"
+     "detail": "5 titres · dernier : Apple Is Up 27.5% in 2026. Its January Report Must Show the Memory Squeeze Is Peaking"
     },
     "calendrier": {
      "nom": "Calendrier",
@@ -9044,7 +9044,7 @@
      "nom": "Actualité",
      "poids": 5,
      "score": 0,
-     "detail": "3 titres · dernier : Jim Cramer: “The Domestic Users of Semiconductors Are the Winners.” That’s Good News for Meta and Microsoft"
+     "detail": "4 titres · dernier : Microsoft Is Down 1.3% in 2026 Despite 48% Azure Growth. January’s Report Must Show Capex Pays"
     },
     "calendrier": {
      "nom": "Calendrier",
@@ -10161,7 +10161,7 @@
      "nom": "Actualité",
      "poids": 5,
      "score": 0,
-     "detail": "5 titres · dernier : Alphabet Burned $9.1 Billion in Q3. February’s Report Has to Show What the 2027 Bill Buys"
+     "detail": "4 titres · dernier : I Own Alphabet Stock. Do I Really Need to Buy SpaceX and Anthropic in 2027?"
     },
     "calendrier": {
      "nom": "Calendrier",
@@ -10719,7 +10719,7 @@
      "nom": "Actualité",
      "poids": 5,
      "score": 0,
-     "detail": "5 titres · dernier : Prediction: Nvidia’s Next Growth Chapter Could Be Bigger Than Its First AI Boom"
+     "detail": "5 titres · dernier : Prediction: $5,000 Invested in Nvidia Will Be Worth This Much by 2030"
     },
     "calendrier": {
      "nom": "Calendrier",
