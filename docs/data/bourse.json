@@ -1,6 +1,6 @@
 {
  "version": "1.7.0",
- "genere_le": "2026-12-27T09:17:14+00:00",
+ "genere_le": "2026-12-27T16:30:02+00:00",
  "demo": false,
  "source_prix": "Yahoo Finance (souvent différé de 15 min)",
  "vix": 14.819999694824219,
@@ -1810,7 +1810,7 @@
      "nom": "Actualité",
      "poids": 5,
      "score": 0,
-     "detail": "5 titres · dernier : Jeff Bezos Paid $10,000 for His Amazon Founder’s Stock. MacKenzie Scott Left Their Divorce With $38 Billion of It, Untaxed. The Same IRS Rule Leaves a 69-Year-Old Who Took 2,000 Shares in Hers With a $100,000 Tax Bill"
+     "detail": "5 titres · dernier : AWS Is Growing 39% and Amazon Is Up 21.1% in 2026. Free Cash Flow Is Going the Other Way"
     },
     "calendrier": {
      "nom": "Calendrier",
@@ -2365,7 +2365,7 @@
      "nom": "Actualité",
      "poids": 5,
      "score": 0,
-     "detail": "5 titres · dernier : Tesla Stock And 2 China Exposed Shares Worth A Closer Look"
+     "detail": "5 titres · dernier : Trump’s Energy Department Moves to Block Risky Foreign Grid Batteries and Inverters. That’s Good News for Tesla and GE Vernova"
     },
     "calendrier": {
      "nom": "Calendrier",
@@ -4031,7 +4031,7 @@
      "nom": "Actualité",
      "poids": 5,
      "score": 0,
-     "detail": "5 titres · dernier : Meta’s Muse Network Is “Running Its FB Moat Playbook” on AI Agents. That’s Great News for Meta’s Ad Business"
+     "detail": "5 titres · dernier : Jim Cramer: “The Domestic Users of Semiconductors Are the Winners.” That’s Good News for Meta and Microsoft"
     },
     "calendrier": {
      "nom": "Calendrier",
@@ -7373,7 +7373,7 @@
      "nom": "Actualité",
      "poids": 5,
      "score": 0,
-     "detail": "5 titres · dernier : Taiwan Semiconductor (TSMC) Makes Chips for Nvidia, AMD, Apple, and Broadcom. Here's Why That's a Superpower."
+     "detail": "5 titres · dernier : Apple Will Be “Eventually Swallowed by the Digital Singularity,” per Naval Ravikant. Can Its Premium Survive?"
     },
     "calendrier": {
      "nom": "Calendrier",
@@ -9044,7 +9044,7 @@
      "nom": "Actualité",
      "poids": 5,
      "score": 0,
-     "detail": "2 titres · dernier : Opinion: The Street Is “Massively Mispricing” Microsoft’s 2027 Growth, per Dan Niles. Time to Buy?"
+     "detail": "3 titres · dernier : Jim Cramer: “The Domestic Users of Semiconductors Are the Winners.” That’s Good News for Meta and Microsoft"
     },
     "calendrier": {
      "nom": "Calendrier",
@@ -10161,7 +10161,7 @@
      "nom": "Actualité",
      "poids": 5,
      "score": 0,
-     "detail": "4 titres · dernier : Alphabet vs. Apple: Which Warren Buffett Stock Is the Better Buy for 2027?"
+     "detail": "5 titres · dernier : Alphabet Burned $9.1 Billion in Q3. February’s Report Has to Show What the 2027 Bill Buys"
     },
     "calendrier": {
      "nom": "Calendrier",
@@ -10719,7 +10719,7 @@
      "nom": "Actualité",
      "poids": 5,
      "score": 0,
-     "detail": "5 titres · dernier : Nvidia Stock Is Closing Out a Losing Year. Here's Where I Think It Will Be in 3 Years."
+     "detail": "5 titres · dernier : Prediction: Nvidia’s Next Growth Chapter Could Be Bigger Than Its First AI Boom"
     },
     "calendrier": {
      "nom": "Calendrier",
