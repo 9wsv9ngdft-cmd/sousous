@@ -1,6 +1,6 @@
 {
  "version": "1.7.0",
- "genere_le": "2026-12-27T02:25:39+00:00",
+ "genere_le": "2026-12-27T09:17:14+00:00",
  "demo": false,
  "source_prix": "Yahoo Finance (souvent différé de 15 min)",
  "vix": 14.819999694824219,
@@ -1810,7 +1810,7 @@
      "nom": "Actualité",
      "poids": 5,
      "score": 0,
-     "detail": "5 titres · dernier : Should Joint Employer Ruling Require Action From Amazon (AMZN) Investors?"
+     "detail": "5 titres · dernier : Jeff Bezos Paid $10,000 for His Amazon Founder’s Stock. MacKenzie Scott Left Their Divorce With $38 Billion of It, Untaxed. The Same IRS Rule Leaves a 69-Year-Old Who Took 2,000 Shares in Hers With a $100,000 Tax Bill"
     },
     "calendrier": {
      "nom": "Calendrier",
@@ -2365,7 +2365,7 @@
      "nom": "Actualité",
      "poids": 5,
      "score": 0,
-     "detail": "5 titres · dernier : Warren Buffett Said Elon Musk Was Dedicated to ‘Solving the Impossible’ but Never Bought Tesla Stock and Wound Up with a Sliver of SpaceX Anyway"
+     "detail": "5 titres · dernier : Tesla Stock And 2 China Exposed Shares Worth A Closer Look"
     },
     "calendrier": {
      "nom": "Calendrier",
@@ -7373,7 +7373,7 @@
      "nom": "Actualité",
      "poids": 5,
      "score": 0,
-     "detail": "5 titres · dernier : Apple and Warren Buffett's Berkshire Hathaway were the AI trade's best hedges in 2026: Chart of the Day"
+     "detail": "5 titres · dernier : Taiwan Semiconductor (TSMC) Makes Chips for Nvidia, AMD, Apple, and Broadcom. Here's Why That's a Superpower."
     },
     "calendrier": {
      "nom": "Calendrier",
@@ -10719,7 +10719,7 @@
      "nom": "Actualité",
      "poids": 5,
      "score": 0,
-     "detail": "5 titres · dernier : Prediction: Nvidia Could Be the Safest Semiconductor Investment for 2027 Despite Export Restrictions"
+     "detail": "5 titres · dernier : Nvidia Stock Is Closing Out a Losing Year. Here's Where I Think It Will Be in 3 Years."
     },
     "calendrier": {
      "nom": "Calendrier",
@@ -11725,8 +11725,8 @@
    "pea": false,
    "devise": "USD",
    "marche": "GC=F",
-   "prix": 3646.699951171875,
-   "variation_24h": 0.78,
+   "prix": 3651.5,
+   "variation_24h": 0.91,
    "date_prix": "2026-12-24T14:30+00:00",
    "tendance_fond": "haussière",
    "score": 47,
@@ -11743,72 +11743,72 @@
     "un indice ne s'achète pas directement : passe par un ETF qui le suit"
    ],
    "risque": {
-    "entree": 3646.699951171875,
-    "stop": 3501.12478134214,
-    "objectif": 3865.062705916477,
-    "gain_pct": 5.99,
+    "entree": 3651.5,
+    "stop": 3505.924830170265,
+    "objectif": 3869.862754744602,
+    "gain_pct": 5.98,
     "stop_pct": 3.99,
     "cout_pct": 0.1,
     "seuil_pct": 0.3,
-    "taille_eur": 250.5,
+    "taille_eur": 250.83,
     "perte_max_eur": 10.0
    },
    "spread_pct": 0.05,
    "poids_disponible": 45,
    "scenarios": {
     "24h": {
-     "mouvement_pct": 2.661,
+     "mouvement_pct": 2.658,
      "cout_pct": 0.05,
-     "bas_pct": -2.711,
-     "haut_pct": 2.611,
+     "bas_pct": -2.708,
+     "haut_pct": 2.608,
      "central_pct": -0.098,
      "rentable": true
     },
     "3j": {
-     "mouvement_pct": 4.61,
+     "mouvement_pct": 4.603,
      "cout_pct": 0.05,
-     "bas_pct": -4.66,
-     "haut_pct": 4.56,
+     "bas_pct": -4.653,
+     "haut_pct": 4.553,
      "central_pct": -0.133,
      "rentable": true
     },
     "1s": {
-     "mouvement_pct": 5.951,
+     "mouvement_pct": 5.943,
      "cout_pct": 0.05,
-     "bas_pct": -6.001,
-     "haut_pct": 5.901,
+     "bas_pct": -5.993,
+     "haut_pct": 5.893,
      "central_pct": -0.157,
      "rentable": true
     },
     "1m": {
-     "mouvement_pct": 12.196,
+     "mouvement_pct": 12.18,
      "cout_pct": 0.05,
-     "bas_pct": -12.246,
-     "haut_pct": 12.146,
+     "bas_pct": -12.23,
+     "haut_pct": 12.13,
      "central_pct": -0.16,
      "rentable": true
     },
     "3m": {
-     "mouvement_pct": 21.124,
+     "mouvement_pct": 21.096,
      "cout_pct": 0.05,
-     "bas_pct": -21.174,
-     "haut_pct": 21.074,
+     "bas_pct": -21.146,
+     "haut_pct": 21.046,
      "central_pct": -0.24,
      "rentable": true
     },
     "6m": {
-     "mouvement_pct": 29.873,
+     "mouvement_pct": 29.834,
      "cout_pct": 0.05,
-     "bas_pct": -29.923,
-     "haut_pct": 29.823,
+     "bas_pct": -29.884,
+     "haut_pct": 29.784,
      "central_pct": -0.319,
      "rentable": true
     },
     "1a": {
-     "mouvement_pct": 42.247,
+     "mouvement_pct": 42.192,
      "cout_pct": 0.05,
-     "bas_pct": -42.297,
-     "haut_pct": 42.197,
+     "bas_pct": -42.242,
+     "haut_pct": 42.142,
      "central_pct": -0.43,
      "rentable": true
     }
@@ -11818,7 +11818,7 @@
      "nom": "Technique et tendance",
      "poids": 30,
      "score": -0.17,
-     "detail": "Fond : haussière (moyenne 200 semaines 3 109,22) · 1 j : sous l'EMA 50 · 3 j : EMA 9 < EMA 21, ADX 36 · 3 j : sous le nuage Ichimoku · 1 j : MACD positif · 1 j : RSI 43 · 1 j : prix sous du VWAP · 1 j : figure « Doji (indécision) »"
+     "detail": "Fond : haussière (moyenne 200 semaines 3 109,25) · 1 j : sous l'EMA 50 · 3 j : EMA 9 < EMA 21, ADX 36 · 3 j : sous le nuage Ichimoku · 1 j : MACD positif · 1 j : RSI 43 · 1 j : prix sous du VWAP"
     },
     "sentiment": {
      "nom": "Sentiment",
@@ -11848,9 +11848,8 @@
    "indicateurs": {
     "tendance_fond": "haussière",
     "adx_12h": 35.5,
-    "rsi_4h": 42.9,
+    "rsi_4h": 43.3,
     "compression_bollinger": false,
-    "chandelier": "Doji (indécision)",
     "atr_4h": 97.050113,
     "atr_12h": 170.687743,
     "atr_1d": 97.050113
@@ -12274,7 +12273,7 @@
      3641.60009765625,
      3677.60009765625,
      3621.39990234375,
-     3646.699951171875
+     3651.5
     ]
    ]
   },
