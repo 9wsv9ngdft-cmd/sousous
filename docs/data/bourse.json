@@ -1,6 +1,6 @@
 {
  "version": "1.7.0",
- "genere_le": "2026-12-28T01:01:03+00:00",
+ "genere_le": "2026-12-28T07:51:56+00:00",
  "demo": false,
  "source_prix": "Yahoo Finance (souvent différé de 15 min)",
  "vix": 14.819999694824219,
@@ -1810,7 +1810,7 @@
      "nom": "Actualité",
      "poids": 5,
      "score": 0,
-     "detail": "5 titres · dernier : Will Anthropic Stock Be Worth More Than Amazon?"
+     "detail": "5 titres · dernier : SPCX, GOOGL, AMZN, META, INTC— Why Retail Traders Couldn’t Take Their Eyes Off These Stocks Last Week"
     },
     "calendrier": {
      "nom": "Calendrier",
@@ -2365,7 +2365,7 @@
      "nom": "Actualité",
      "poids": 5,
      "score": 0,
-     "detail": "5 titres · dernier : Tesla Stock Has Started 3 Years in a Row With a Double-Digit Drop. History Says How the Year Usually Ends."
+     "detail": "5 titres · dernier : ‘You’re So Wrong’: Gary Black Pushes Back on Tesla Bull’s Claim That Car Sales Will Become a ‘Rounding Error’ as Elon Musk Bets Big on Optimus, Robotaxis"
     },
     "calendrier": {
      "nom": "Calendrier",
@@ -4031,7 +4031,7 @@
      "nom": "Actualité",
      "poids": 5,
      "score": 0,
-     "detail": "5 titres · dernier : OpenAI “Can’t Really Compete With Meta and Google” in Agents or Ads, per Bradley Tusk. That’s Great News for Meta"
+     "detail": "5 titres · dernier : SPCX, GOOGL, AMZN, META, INTC— Why Retail Traders Couldn’t Take Their Eyes Off These Stocks Last Week"
     },
     "calendrier": {
      "nom": "Calendrier",
@@ -7373,7 +7373,7 @@
      "nom": "Actualité",
      "poids": 5,
      "score": 0,
-     "detail": "5 titres · dernier : Apple Is Up 27.5% in 2026. Its January Report Must Show the Memory Squeeze Is Peaking"
+     "detail": "5 titres · dernier : Zacks Investment Ideas feature highlights: MP Materials, Delek US, General Motors and Apple"
     },
     "calendrier": {
      "nom": "Calendrier",
@@ -9044,7 +9044,7 @@
      "nom": "Actualité",
      "poids": 5,
      "score": 0,
-     "detail": "5 titres · dernier : What Could Trump’s Offshoring Memo Mean For Microsoft (MSFT) Stock?"
+     "detail": "5 titres · dernier : Microsoft CEO Satya Nadella Questions Whether AI Is Actually Making People’s Lives Better – Warns ‘Golden Ages’ Need Agency"
     },
     "calendrier": {
      "nom": "Calendrier",
@@ -10161,7 +10161,7 @@
      "nom": "Actualité",
      "poids": 5,
      "score": 0,
-     "detail": "4 titres · dernier : Google rolls out Gemini safeguards as AI encryption fears rattle Wall Street"
+     "detail": "5 titres · dernier : Alphabet Stock Is Headed for a Losing Year. History Says What Happens to \"Magnificent Seven\" Stocks After One."
     },
     "calendrier": {
      "nom": "Calendrier",
@@ -10719,7 +10719,7 @@
      "nom": "Actualité",
      "poids": 5,
      "score": 0,
-     "detail": "5 titres · dernier : Is Nvidia (NVDA) $12.93 Billion AI Deal About To Redraw Open Source AI?"
+     "detail": "5 titres · dernier : NVDA, INTC, MU Re-rating Coming? World Trade Securities Sees Chip Recovery In 2027 As Earnings, Backlog Signal Expansion Despite Stock Correction"
     },
     "calendrier": {
      "nom": "Calendrier",
@@ -11725,17 +11725,17 @@
    "pea": false,
    "devise": "USD",
    "marche": "GC=F",
-   "prix": 3636.800048828125,
-   "variation_24h": -0.27,
-   "date_prix": "2026-12-28T00:51+00:00",
+   "prix": 3609.199951171875,
+   "variation_24h": -1.03,
+   "date_prix": "2026-12-28T05:00+00:00",
    "tendance_fond": "haussière",
-   "score": 46,
+   "score": 40,
    "verdict": "ATTENDRE",
    "seuil_achat": 70,
    "raisons": [
     "Veto : gain probable inférieur aux frais sur 1 jour",
     "Tendance baissière nette sur 3 j (ADX 39)",
-    "Le prix est au-dessus de sa moyenne 200 semaines (+17 %)"
+    "Le prix est au-dessus de sa moyenne 200 semaines (+16 %)"
    ],
    "point_contraire": null,
    "veto": [
@@ -11743,73 +11743,73 @@
     "un indice ne s'achète pas directement : passe par un ETF qui le suit"
    ],
    "risque": {
-    "entree": 3636.800048828125,
-    "stop": 3498.408819700514,
-    "objectif": 3844.3868925195416,
-    "gain_pct": 5.71,
-    "stop_pct": 3.81,
+    "entree": 3609.199951171875,
+    "stop": 3467.337303936005,
+    "objectif": 3821.9939220256797,
+    "gain_pct": 5.9,
+    "stop_pct": 3.93,
     "cout_pct": 0.1,
     "seuil_pct": 0.3,
-    "taille_eur": 262.79,
+    "taille_eur": 254.42,
     "perte_max_eur": 10.0
    },
    "spread_pct": 0.05,
    "poids_disponible": 45,
    "scenarios": {
     "24h": {
-     "mouvement_pct": 2.537,
+     "mouvement_pct": 2.62,
      "cout_pct": 0.05,
-     "bas_pct": -2.587,
-     "haut_pct": 2.487,
-     "central_pct": -0.111,
+     "bas_pct": -2.67,
+     "haut_pct": 2.57,
+     "central_pct": -0.207,
      "rentable": true
     },
     "3j": {
-     "mouvement_pct": 4.394,
+     "mouvement_pct": 4.539,
      "cout_pct": 0.05,
-     "bas_pct": -4.444,
-     "haut_pct": 4.344,
-     "central_pct": -0.155,
+     "bas_pct": -4.589,
+     "haut_pct": 4.489,
+     "central_pct": -0.322,
      "rentable": true
     },
     "1s": {
-     "mouvement_pct": 5.673,
+     "mouvement_pct": 5.859,
      "cout_pct": 0.05,
-     "bas_pct": -5.723,
-     "haut_pct": 5.623,
-     "central_pct": -0.186,
+     "bas_pct": -5.909,
+     "haut_pct": 5.809,
+     "central_pct": -0.402,
      "rentable": true
     },
     "1m": {
-     "mouvement_pct": 11.625,
+     "mouvement_pct": 12.008,
      "cout_pct": 0.05,
-     "bas_pct": -11.675,
-     "haut_pct": 11.575,
-     "central_pct": -0.19,
+     "bas_pct": -12.058,
+     "haut_pct": 11.958,
+     "central_pct": -0.41,
      "rentable": true
     },
     "3m": {
-     "mouvement_pct": 20.136,
+     "mouvement_pct": 20.799,
      "cout_pct": 0.05,
-     "bas_pct": -20.186,
-     "haut_pct": 20.086,
-     "central_pct": -0.292,
+     "bas_pct": -20.849,
+     "haut_pct": 20.749,
+     "central_pct": -0.674,
      "rentable": true
     },
     "6m": {
-     "mouvement_pct": 28.476,
+     "mouvement_pct": 29.414,
      "cout_pct": 0.05,
-     "bas_pct": -28.526,
-     "haut_pct": 28.426,
-     "central_pct": -0.392,
+     "bas_pct": -29.464,
+     "haut_pct": 29.364,
+     "central_pct": -0.932,
      "rentable": true
     },
     "1a": {
-     "mouvement_pct": 40.272,
+     "mouvement_pct": 41.597,
      "cout_pct": 0.05,
-     "bas_pct": -40.322,
-     "haut_pct": 40.222,
-     "central_pct": -0.533,
+     "bas_pct": -41.647,
+     "haut_pct": 41.547,
+     "central_pct": -1.298,
      "rentable": true
     }
    },
@@ -11817,8 +11817,8 @@
     "technique": {
      "nom": "Technique et tendance",
      "poids": 30,
-     "score": -0.25,
-     "detail": "Fond : haussière (moyenne 200 semaines 3 109,17) · 1 j : sous l'EMA 50 · 3 j : EMA 9 < EMA 21, ADX 39 · 3 j : sous le nuage Ichimoku · 1 j : MACD positif · 1 j : RSI 42 · 1 j : prix sous du VWAP · 1 j : figure « Avalement baissier »"
+     "score": -0.58,
+     "detail": "Fond : haussière (moyenne 200 semaines 3 109,03) · 1 j : sous l'EMA 50 · 3 j : EMA 9 < EMA 21, ADX 39 · 3 j : sous le nuage Ichimoku · 1 j : MACD positif · 1 j : RSI 40 · 1 j : prix sous du VWAP · 1 j : figure « Avalement baissier »"
     },
     "sentiment": {
      "nom": "Sentiment",
@@ -11848,12 +11848,12 @@
    "indicateurs": {
     "tendance_fond": "haussière",
     "adx_12h": 38.8,
-    "rsi_4h": 42.2,
+    "rsi_4h": 40.4,
     "compression_bollinger": false,
     "chandelier": "Avalement baissier",
-    "atr_4h": 92.260819,
+    "atr_4h": 94.575098,
     "atr_12h": 175.645148,
-    "atr_1d": 92.260819
+    "atr_1d": 94.575098
    },
    "bougies_4h": [
     [
@@ -12270,11 +12270,11 @@
      3646.699951171875
     ],
     [
-     1798419061000,
+     1798434000000,
      3659.699951171875,
      3659.89990234375,
-     3629.89990234375,
-     3636.800048828125
+     3597.5,
+     3609.199951171875
     ]
    ]
   },
