@@ -1,9 +1,9 @@
 {
  "version": "1.7.0",
- "genere_le": "2026-12-29T17:34:48+00:00",
+ "genere_le": "2026-12-29T22:52:40+00:00",
  "demo": false,
  "source_prix": "Yahoo Finance (souvent différé de 15 min)",
- "vix": 15.800000190734863,
+ "vix": 15.550000190734863,
  "courtier": "xtb",
  "courtiers": {
   "xtb": {
@@ -129,7 +129,7 @@
      "nom": "Sentiment",
      "poids": 10,
      "score": 0,
-     "detail": "VIX (indice de la peur) à 15.8"
+     "detail": "VIX (indice de la peur) à 15.6"
     },
     "macro": {
      "nom": "Macro",
@@ -685,7 +685,7 @@
      "nom": "Sentiment",
      "poids": 10,
      "score": 0,
-     "detail": "VIX (indice de la peur) à 15.8"
+     "detail": "VIX (indice de la peur) à 15.6"
     },
     "macro": {
      "nom": "Macro",
@@ -1240,7 +1240,7 @@
      "nom": "Sentiment",
      "poids": 10,
      "score": 0,
-     "detail": "VIX (indice de la peur) à 15.8"
+     "detail": "VIX (indice de la peur) à 15.6"
     },
     "macro": {
      "nom": "Macro",
@@ -1797,7 +1797,7 @@
      "nom": "Sentiment",
      "poids": 10,
      "score": 0,
-     "detail": "VIX (indice de la peur) à 15.8"
+     "detail": "VIX (indice de la peur) à 15.6"
     },
     "macro": {
      "nom": "Macro",
@@ -2257,8 +2257,8 @@
    "pea": false,
    "devise": "USD",
    "marche": "AMZN",
-   "prix": 272.9750061035156,
-   "variation_24h": -0.39,
+   "prix": 273.989990234375,
+   "variation_24h": -0.02,
    "date_prix": "2026-12-29T14:30+00:00",
    "tendance_fond": "haussière",
    "score": 70,
@@ -2270,73 +2270,73 @@
    "point_contraire": null,
    "veto": [],
    "risque": {
-    "entree": 272.9750061035156,
-    "stop": 263.1216432466706,
-    "objectif": 287.75505038878316,
-    "gain_pct": 5.41,
-    "stop_pct": 3.61,
+    "entree": 273.989990234375,
+    "stop": 264.1342698946198,
+    "objectif": 288.77357074400777,
+    "gain_pct": 5.4,
+    "stop_pct": 3.6,
     "cout_pct": 0.1,
     "seuil_pct": 0.3,
-    "taille_eur": 277.04,
+    "taille_eur": 278.0,
     "perte_max_eur": 10.0
    },
    "spread_pct": 0.05,
    "poids_disponible": 50,
    "scenarios": {
     "24h": {
-     "mouvement_pct": 2.406,
+     "mouvement_pct": 2.398,
      "cout_pct": 0.05,
-     "bas_pct": -2.456,
-     "haut_pct": 2.356,
-     "central_pct": 0.239,
+     "bas_pct": -2.448,
+     "haut_pct": 2.348,
+     "central_pct": 0.238,
      "rentable": true
     },
     "3j": {
-     "mouvement_pct": 4.168,
+     "mouvement_pct": 4.154,
      "cout_pct": 0.05,
-     "bas_pct": -4.218,
-     "haut_pct": 4.118,
-     "central_pct": 0.45,
+     "bas_pct": -4.204,
+     "haut_pct": 4.104,
+     "central_pct": 0.448,
      "rentable": true
     },
     "1s": {
-     "mouvement_pct": 5.381,
+     "mouvement_pct": 5.362,
      "cout_pct": 0.05,
-     "bas_pct": -5.431,
-     "haut_pct": 5.331,
-     "central_pct": 0.596,
+     "bas_pct": -5.412,
+     "haut_pct": 5.312,
+     "central_pct": 0.593,
      "rentable": true
     },
     "1m": {
-     "mouvement_pct": 11.028,
+     "mouvement_pct": 10.989,
      "cout_pct": 0.05,
-     "bas_pct": -11.078,
-     "haut_pct": 10.978,
-     "central_pct": 0.612,
+     "bas_pct": -11.039,
+     "haut_pct": 10.939,
+     "central_pct": 0.609,
      "rentable": true
     },
     "3m": {
-     "mouvement_pct": 19.1,
+     "mouvement_pct": 19.034,
      "cout_pct": 0.05,
-     "bas_pct": -19.15,
-     "haut_pct": 19.05,
-     "central_pct": 1.096,
+     "bas_pct": -19.084,
+     "haut_pct": 18.984,
+     "central_pct": 1.092,
      "rentable": true
     },
     "6m": {
-     "mouvement_pct": 27.012,
+     "mouvement_pct": 26.918,
      "cout_pct": 0.05,
-     "bas_pct": -27.062,
-     "haut_pct": 26.962,
-     "central_pct": 1.571,
+     "bas_pct": -26.968,
+     "haut_pct": 26.868,
+     "central_pct": 1.565,
      "rentable": true
     },
     "1a": {
-     "mouvement_pct": 38.201,
+     "mouvement_pct": 38.068,
      "cout_pct": 0.05,
-     "bas_pct": -38.251,
-     "haut_pct": 38.151,
-     "central_pct": 2.242,
+     "bas_pct": -38.118,
+     "haut_pct": 38.018,
+     "central_pct": 2.234,
      "rentable": true
     }
    },
@@ -2345,13 +2345,13 @@
      "nom": "Technique et tendance",
      "poids": 30,
      "score": 1.33,
-     "detail": "Fond : haussière (moyenne 200 semaines 197,99) · 1 j : au-dessus l'EMA 50 · 3 j : pas de tendance nette (ADX 10) · 3 j : au-dessus du nuage Ichimoku · 1 j : MACD positif · 1 j : RSI 62 · 1 j : hausse soutenue par les volumes (OBV) · 1 j : prix au-dessus du VWAP"
+     "detail": "Fond : haussière (moyenne 200 semaines 198,00) · 1 j : au-dessus l'EMA 50 · 3 j : pas de tendance nette (ADX 10) · 3 j : au-dessus du nuage Ichimoku · 1 j : MACD positif · 1 j : RSI 63 · 1 j : hausse soutenue par les volumes (OBV) · 1 j : prix au-dessus du VWAP"
     },
     "sentiment": {
      "nom": "Sentiment",
      "poids": 10,
      "score": 0,
-     "detail": "VIX (indice de la peur) à 15.8"
+     "detail": "VIX (indice de la peur) à 15.6"
     },
     "macro": {
      "nom": "Macro",
@@ -2363,7 +2363,7 @@
      "nom": "Actualité",
      "poids": 5,
      "score": 0,
-     "detail": "5 titres · dernier : Amazon.com (AMZN): Top Holding Status Supported by Enterprise Cloud and Logistics Dominance"
+     "detail": "3 titres · dernier : Amazon Stock (AMZN) Looks Cheap for a Cloud Business Growing This Fast"
     },
     "calendrier": {
      "nom": "Calendrier",
@@ -2375,11 +2375,11 @@
    "indicateurs": {
     "tendance_fond": "haussière",
     "adx_12h": 10.2,
-    "rsi_4h": 62.1,
+    "rsi_4h": 63.4,
     "compression_bollinger": false,
-    "atr_4h": 6.568909,
+    "atr_4h": 6.57048,
     "atr_12h": 13.927107,
-    "atr_1d": 6.568909
+    "atr_1d": 6.57048
    },
    "bougies_4h": [
     [
@@ -2799,8 +2799,8 @@
      1798554600000,
      273.25,
      274.6300048828125,
-     272.3919982910156,
-     272.9750061035156
+     272.3699951171875,
+     273.989990234375
     ]
    ]
   },
@@ -2811,86 +2811,86 @@
    "pea": false,
    "devise": "USD",
    "marche": "META",
-   "prix": 723.8200073242188,
-   "variation_24h": -0.73,
+   "prix": 722.0700073242188,
+   "variation_24h": -0.97,
    "date_prix": "2026-12-29T14:30+00:00",
    "tendance_fond": "haussière",
    "score": 70,
    "verdict": "ACHETER",
    "seuil_achat": 70,
    "raisons": [
-    "Le prix est au-dessus de sa moyenne 200 semaines (+35 %)"
+    "Le prix est au-dessus de sa moyenne 200 semaines (+34 %)"
    ],
    "point_contraire": null,
    "veto": [],
    "risque": {
-    "entree": 723.8200073242188,
-    "stop": 691.6523775631448,
-    "objectif": 772.0714519658296,
-    "gain_pct": 6.67,
-    "stop_pct": 4.44,
+    "entree": 722.0700073242188,
+    "stop": 689.556720214512,
+    "objectif": 770.8399379887788,
+    "gain_pct": 6.75,
+    "stop_pct": 4.5,
     "cout_pct": 0.1,
     "seuil_pct": 0.3,
-    "taille_eur": 225.02,
+    "taille_eur": 222.08,
     "perte_max_eur": 10.0
    },
    "spread_pct": 0.05,
    "poids_disponible": 50,
    "scenarios": {
     "24h": {
-     "mouvement_pct": 2.963,
+     "mouvement_pct": 3.002,
      "cout_pct": 0.05,
-     "bas_pct": -3.013,
-     "haut_pct": 2.913,
-     "central_pct": 0.306,
+     "bas_pct": -3.052,
+     "haut_pct": 2.952,
+     "central_pct": 0.31,
      "rentable": true
     },
     "3j": {
-     "mouvement_pct": 5.132,
+     "mouvement_pct": 5.199,
      "cout_pct": 0.05,
-     "bas_pct": -5.182,
-     "haut_pct": 5.082,
-     "central_pct": 0.566,
+     "bas_pct": -5.249,
+     "haut_pct": 5.149,
+     "central_pct": 0.574,
      "rentable": true
     },
     "1s": {
-     "mouvement_pct": 6.625,
+     "mouvement_pct": 6.712,
      "cout_pct": 0.05,
-     "bas_pct": -6.675,
-     "haut_pct": 6.575,
-     "central_pct": 0.745,
+     "bas_pct": -6.762,
+     "haut_pct": 6.662,
+     "central_pct": 0.755,
      "rentable": true
     },
     "1m": {
-     "mouvement_pct": 13.577,
+     "mouvement_pct": 13.756,
      "cout_pct": 0.05,
-     "bas_pct": -13.627,
-     "haut_pct": 13.527,
-     "central_pct": 0.765,
+     "bas_pct": -13.806,
+     "haut_pct": 13.706,
+     "central_pct": 0.775,
      "rentable": true
     },
     "3m": {
-     "mouvement_pct": 23.516,
+     "mouvement_pct": 23.827,
      "cout_pct": 0.05,
-     "bas_pct": -23.566,
-     "haut_pct": 23.466,
-     "central_pct": 1.361,
+     "bas_pct": -23.877,
+     "haut_pct": 23.777,
+     "central_pct": 1.38,
      "rentable": true
     },
     "6m": {
-     "mouvement_pct": 33.257,
+     "mouvement_pct": 33.696,
      "cout_pct": 0.05,
-     "bas_pct": -33.307,
-     "haut_pct": 33.207,
-     "central_pct": 1.945,
+     "bas_pct": -33.746,
+     "haut_pct": 33.646,
+     "central_pct": 1.972,
      "rentable": true
     },
     "1a": {
-     "mouvement_pct": 47.032,
+     "mouvement_pct": 47.653,
      "cout_pct": 0.05,
-     "bas_pct": -47.082,
-     "haut_pct": 46.982,
-     "central_pct": 2.772,
+     "bas_pct": -47.703,
+     "haut_pct": 47.603,
+     "central_pct": 2.809,
      "rentable": true
     }
    },
@@ -2899,13 +2899,13 @@
      "nom": "Technique et tendance",
      "poids": 30,
      "score": 1.33,
-     "detail": "Fond : haussière (moyenne 200 semaines 537,80) · 1 j : au-dessus l'EMA 50 · 3 j : pas de tendance nette (ADX 17) · 3 j : au-dessus du nuage Ichimoku · 1 j : MACD positif · 1 j : RSI 64 · 1 j : hausse soutenue par les volumes (OBV) · 1 j : prix au-dessus du VWAP"
+     "detail": "Fond : haussière (moyenne 200 semaines 537,79) · 1 j : au-dessus l'EMA 50 · 3 j : pas de tendance nette (ADX 17) · 3 j : au-dessus du nuage Ichimoku · 1 j : MACD positif · 1 j : RSI 63 · 1 j : hausse soutenue par les volumes (OBV) · 1 j : prix au-dessus du VWAP"
     },
     "sentiment": {
      "nom": "Sentiment",
      "poids": 10,
      "score": 0,
-     "detail": "VIX (indice de la peur) à 15.8"
+     "detail": "VIX (indice de la peur) à 15.6"
     },
     "macro": {
      "nom": "Macro",
@@ -2917,7 +2917,7 @@
      "nom": "Actualité",
      "poids": 5,
      "score": 0,
-     "detail": "4 titres · dernier : Meta’s 2026 Legal Bill Could Reach $45.8 Billion"
+     "detail": "3 titres · dernier : Meta Stock Faces a $45.8 Billion Legal Tally, 2.3 Times Its Reserve"
     },
     "calendrier": {
      "nom": "Calendrier",
@@ -2929,11 +2929,11 @@
    "indicateurs": {
     "tendance_fond": "haussière",
     "adx_12h": 16.6,
-    "rsi_4h": 63.6,
+    "rsi_4h": 63.0,
     "compression_bollinger": false,
-    "atr_4h": 21.445087,
-    "atr_12h": 42.626551,
-    "atr_1d": 21.445087
+    "atr_4h": 21.675525,
+    "atr_12h": 42.788417,
+    "atr_1d": 21.675525
    },
    "bougies_4h": [
     [
@@ -3353,8 +3353,8 @@
      1798554600000,
      726.219970703125,
      728.4498901367188,
-     722.9600219726562,
-     723.8200073242188
+     719.73388671875,
+     722.0700073242188
     ]
    ]
   },
@@ -3461,7 +3461,7 @@
      "nom": "Sentiment",
      "poids": 10,
      "score": 0,
-     "detail": "VIX (indice de la peur) à 15.8"
+     "detail": "VIX (indice de la peur) à 15.6"
     },
     "macro": {
      "nom": "Macro",
@@ -4018,7 +4018,7 @@
      "nom": "Sentiment",
      "poids": 10,
      "score": 0,
-     "detail": "VIX (indice de la peur) à 15.8"
+     "detail": "VIX (indice de la peur) à 15.6"
     },
     "macro": {
      "nom": "Macro",
@@ -4030,7 +4030,7 @@
      "nom": "Actualité",
      "poids": 5,
      "score": 0,
-     "detail": "3 titres · dernier : LVMH: Share transactions disclosure"
+     "detail": "3 titres · dernier : Oracle’s Larry Ellison and LVMH tycoon Bernard Arnault are among 2026’s biggest billionaire losers, shedding a combined $169 billion in wealth"
     },
     "calendrier": {
      "nom": "Calendrier",
@@ -4576,7 +4576,7 @@
      "nom": "Sentiment",
      "poids": 10,
      "score": 0,
-     "detail": "VIX (indice de la peur) à 15.8"
+     "detail": "VIX (indice de la peur) à 15.6"
     },
     "macro": {
      "nom": "Macro",
@@ -5030,6 +5030,562 @@
    ]
   },
   {
+   "symbole": "AAPL",
+   "nom": "Apple",
+   "type": "action",
+   "pea": false,
+   "devise": "USD",
+   "marche": "AAPL",
+   "prix": 343.3999938964844,
+   "variation_24h": -0.1,
+   "date_prix": "2026-12-29T14:30+00:00",
+   "tendance_fond": "haussière",
+   "score": 68,
+   "verdict": "ATTENDRE",
+   "seuil_achat": 70,
+   "raisons": [
+    "Score 68/100 : ni assez haut pour acheter (70), ni assez bas pour vendre (30)",
+    "Le prix est au-dessus de sa moyenne 200 semaines (+47 %)",
+    "L'élan à court terme accélère à la hausse (MACD 1 j)"
+   ],
+   "point_contraire": null,
+   "veto": [],
+   "risque": {
+    "entree": 343.3999938964844,
+    "stop": 333.91997671554253,
+    "objectif": 357.62001966789717,
+    "gain_pct": 4.14,
+    "stop_pct": 2.76,
+    "cout_pct": 0.1,
+    "seuil_pct": 0.3,
+    "taille_eur": 362.24,
+    "perte_max_eur": 10.0
+   },
+   "spread_pct": 0.05,
+   "poids_disponible": 50,
+   "scenarios": {
+    "24h": {
+     "mouvement_pct": 1.84,
+     "cout_pct": 0.05,
+     "bas_pct": -1.89,
+     "haut_pct": 1.79,
+     "central_pct": 0.149,
+     "rentable": true
+    },
+    "3j": {
+     "mouvement_pct": 3.188,
+     "cout_pct": 0.05,
+     "bas_pct": -3.238,
+     "haut_pct": 3.138,
+     "central_pct": 0.294,
+     "rentable": true
+    },
+    "1s": {
+     "mouvement_pct": 4.115,
+     "cout_pct": 0.05,
+     "bas_pct": -4.165,
+     "haut_pct": 4.065,
+     "central_pct": 0.394,
+     "rentable": true
+    },
+    "1m": {
+     "mouvement_pct": 8.434,
+     "cout_pct": 0.05,
+     "bas_pct": -8.484,
+     "haut_pct": 8.384,
+     "central_pct": 0.405,
+     "rentable": true
+    },
+    "3m": {
+     "mouvement_pct": 14.608,
+     "cout_pct": 0.05,
+     "bas_pct": -14.658,
+     "haut_pct": 14.558,
+     "central_pct": 0.739,
+     "rentable": true
+    },
+    "6m": {
+     "mouvement_pct": 20.659,
+     "cout_pct": 0.05,
+     "bas_pct": -20.709,
+     "haut_pct": 20.609,
+     "central_pct": 1.066,
+     "rentable": true
+    },
+    "1a": {
+     "mouvement_pct": 29.216,
+     "cout_pct": 0.05,
+     "bas_pct": -29.266,
+     "haut_pct": 29.166,
+     "central_pct": 1.528,
+     "rentable": true
+    }
+   },
+   "couches": {
+    "technique": {
+     "nom": "Technique et tendance",
+     "poids": 30,
+     "score": 1.17,
+     "detail": "Fond : haussière (moyenne 200 semaines 234,11) · 1 j : au-dessus l'EMA 50 · 3 j : pas de tendance nette (ADX 18) · 3 j : au-dessus du nuage Ichimoku · 1 j : MACD positif · 1 j : RSI 51 · 1 j : prix sous du VWAP · 1 j : prix sur le retracement de Fibonacci 38,2 %"
+    },
+    "sentiment": {
+     "nom": "Sentiment",
+     "poids": 10,
+     "score": 0,
+     "detail": "VIX (indice de la peur) à 15.6"
+    },
+    "macro": {
+     "nom": "Macro",
+     "poids": 10,
+     "score": null,
+     "detail": "clé FRED non configurée"
+    },
+    "actualite": {
+     "nom": "Actualité",
+     "poids": 5,
+     "score": 0,
+     "detail": "5 titres · dernier : Tim Cook Was Told He’d Be ‘a Fool’ to Leave Compaq for Apple in 1998. Apple Promised to Buy Back His Stock Options for $3 Million if He Wanted Out. He Cashed Them In Early, and They Would Be Worth $27 Billion Today"
+    },
+    "calendrier": {
+     "nom": "Calendrier",
+     "poids": 5,
+     "score": 0,
+     "detail": "aucun événement dans les 48 h ni déblocage sous 30 j"
+    }
+   },
+   "indicateurs": {
+    "tendance_fond": "haussière",
+    "adx_12h": 18.2,
+    "rsi_4h": 50.6,
+    "compression_bollinger": false,
+    "atr_4h": 6.320011,
+    "atr_12h": 12.583423,
+    "atr_1d": 6.320011
+   },
+   "bougies_4h": [
+    [
+     1791207000000,
+     332.82000732421875,
+     336.2099914550781,
+     331.6499938964844,
+     332.8900146484375
+    ],
+    [
+     1791293400000,
+     332.2799987792969,
+     334.3800048828125,
+     330.6199951171875,
+     333.6300048828125
+    ],
+    [
+     1791379800000,
+     336.9599914550781,
+     338.6700134277344,
+     332.7799987792969,
+     336.6700134277344
+    ],
+    [
+     1791466200000,
+     336.82000732421875,
+     341.57000732421875,
+     335.8999938964844,
+     340.4200134277344
+    ],
+    [
+     1791552600000,
+     331.70001220703125,
+     338.6099853515625,
+     330.70001220703125,
+     336.6400146484375
+    ],
+    [
+     1791811800000,
+     338.2200012207031,
+     342.6300048828125,
+     337.6000061035156,
+     340.9700012207031
+    ],
+    [
+     1791898200000,
+     344.6700134277344,
+     348.1499938964844,
+     340.739990234375,
+     341.2699890136719
+    ],
+    [
+     1791984600000,
+     344.6099853515625,
+     347.0899963378906,
+     341.7200012207031,
+     342.9599914550781
+    ],
+    [
+     1792071000000,
+     346.95001220703125,
+     347.8500061035156,
+     341.6000061035156,
+     342.0
+    ],
+    [
+     1792157400000,
+     346.0899963378906,
+     347.82000732421875,
+     340.4599914550781,
+     343.4599914550781
+    ],
+    [
+     1792416600000,
+     340.7799987792969,
+     346.0,
+     340.1199951171875,
+     342.94000244140625
+    ],
+    [
+     1792503000000,
+     339.8599853515625,
+     343.05999755859375,
+     338.70001220703125,
+     339.5
+    ],
+    [
+     1792589400000,
+     339.3599853515625,
+     345.25,
+     338.8299865722656,
+     343.989990234375
+    ],
+    [
+     1792675800000,
+     344.94000244140625,
+     348.3599853515625,
+     342.2799987792969,
+     348.2200012207031
+    ],
+    [
+     1792762200000,
+     349.1199951171875,
+     351.7300109863281,
+     345.75,
+     347.7300109863281
+    ],
+    [
+     1793021400000,
+     343.9200134277344,
+     347.0899963378906,
+     341.0299987792969,
+     343.9100036621094
+    ],
+    [
+     1793107800000,
+     343.1700134277344,
+     347.7799987792969,
+     342.3900146484375,
+     347.1000061035156
+    ],
+    [
+     1793194200000,
+     346.9200134277344,
+     347.17999267578125,
+     343.5199890136719,
+     343.8299865722656
+    ],
+    [
+     1793280600000,
+     348.0,
+     351.42999267578125,
+     347.29998779296875,
+     348.9100036621094
+    ],
+    [
+     1793367000000,
+     346.7200012207031,
+     349.19000244140625,
+     334.3500061035156,
+     344.6300048828125
+    ],
+    [
+     1793629800000,
+     342.6700134277344,
+     343.79998779296875,
+     335.82000732421875,
+     338.32000732421875
+    ],
+    [
+     1793716200000,
+     325.5799865722656,
+     334.5,
+     325.3299865722656,
+     331.8999938964844
+    ],
+    [
+     1793802600000,
+     341.57000732421875,
+     354.5,
+     340.989990234375,
+     349.510009765625
+    ],
+    [
+     1793889000000,
+     353.8900146484375,
+     355.3800048828125,
+     342.05999755859375,
+     344.1700134277344
+    ],
+    [
+     1793975400000,
+     338.7300109863281,
+     345.7900085449219,
+     338.29998779296875,
+     342.3699951171875
+    ],
+    [
+     1794234600000,
+     345.0,
+     352.3299865722656,
+     344.7799987792969,
+     350.69000244140625
+    ],
+    [
+     1794321000000,
+     351.3500061035156,
+     353.8699951171875,
+     346.4599914550781,
+     348.510009765625
+    ],
+    [
+     1794407400000,
+     349.54998779296875,
+     355.9100036621094,
+     349.3299865722656,
+     355.6300048828125
+    ],
+    [
+     1794493800000,
+     357.80999755859375,
+     359.3699951171875,
+     354.4100036621094,
+     354.8800048828125
+    ],
+    [
+     1794580200000,
+     357.9599914550781,
+     360.8299865722656,
+     355.75,
+     356.2699890136719
+    ],
+    [
+     1794839400000,
+     357.1300048828125,
+     357.1300048828125,
+     351.30999755859375,
+     352.7799987792969
+    ],
+    [
+     1794925800000,
+     352.8299865722656,
+     355.3599853515625,
+     349.6700134277344,
+     351.9100036621094
+    ],
+    [
+     1795012200000,
+     351.94000244140625,
+     356.4200134277344,
+     351.4700012207031,
+     352.45001220703125
+    ],
+    [
+     1795098600000,
+     352.9100036621094,
+     355.2799987792969,
+     346.4700012207031,
+     349.2099914550781
+    ],
+    [
+     1795185000000,
+     352.8699951171875,
+     354.3399963378906,
+     340.55999755859375,
+     342.55999755859375
+    ],
+    [
+     1795444200000,
+     347.8699951171875,
+     352.6000061035156,
+     345.44000244140625,
+     349.0799865722656
+    ],
+    [
+     1795530600000,
+     348.05999755859375,
+     354.3999938964844,
+     345.8800048828125,
+     354.07000732421875
+    ],
+    [
+     1795617000000,
+     353.4800109863281,
+     356.75,
+     345.1300048828125,
+     355.5799865722656
+    ],
+    [
+     1795789800000,
+     358.2099914550781,
+     359.5,
+     355.6400146484375,
+     358.5400085449219
+    ],
+    [
+     1796049000000,
+     359.04998779296875,
+     359.44000244140625,
+     352.1099853515625,
+     354.0
+    ],
+    [
+     1796135400000,
+     350.989990234375,
+     351.7200012207031,
+     348.45001220703125,
+     351.19000244140625
+    ],
+    [
+     1796221800000,
+     352.07000732421875,
+     352.30999755859375,
+     349.4599914550781,
+     350.95001220703125
+    ],
+    [
+     1796308200000,
+     349.489990234375,
+     349.489990234375,
+     343.7200012207031,
+     346.8500061035156
+    ],
+    [
+     1796394600000,
+     349.760009765625,
+     350.9200134277344,
+     344.2699890136719,
+     345.8699951171875
+    ],
+    [
+     1796653800000,
+     348.8399963378906,
+     352.1600036621094,
+     345.3299865722656,
+     349.4599914550781
+    ],
+    [
+     1796740200000,
+     350.6300048828125,
+     354.70001220703125,
+     348.1600036621094,
+     354.04998779296875
+    ],
+    [
+     1796826600000,
+     353.55999755859375,
+     353.8500061035156,
+     348.1400146484375,
+     352.2699890136719
+    ],
+    [
+     1796913000000,
+     348.20001220703125,
+     351.7799987792969,
+     340.8699951171875,
+     341.42999267578125
+    ],
+    [
+     1796999400000,
+     341.4200134277344,
+     342.3500061035156,
+     338.1499938964844,
+     338.6499938964844
+    ],
+    [
+     1797258600000,
+     339.7300109863281,
+     340.4599914550781,
+     331.2799987792969,
+     332.6700134277344
+    ],
+    [
+     1797345000000,
+     332.2099914550781,
+     333.3800048828125,
+     327.6300048828125,
+     327.67999267578125
+    ],
+    [
+     1797431400000,
+     326.5799865722656,
+     328.5,
+     323.20001220703125,
+     326.57000732421875
+    ],
+    [
+     1797517800000,
+     326.04998779296875,
+     329.8999938964844,
+     324.9599914550781,
+     328.7300109863281
+    ],
+    [
+     1797604200000,
+     331.7200012207031,
+     338.79998779296875,
+     326.3299865722656,
+     337.760009765625
+    ],
+    [
+     1797863400000,
+     336.20001220703125,
+     342.5899963378906,
+     336.0,
+     342.010009765625
+    ],
+    [
+     1797949800000,
+     345.0299987792969,
+     345.6199951171875,
+     340.7200012207031,
+     341.5400085449219
+    ],
+    [
+     1798036200000,
+     342.4700012207031,
+     343.1099853515625,
+     340.3800048828125,
+     342.42999267578125
+    ],
+    [
+     1798122600000,
+     343.5799865722656,
+     345.8299865722656,
+     342.6000061035156,
+     345.6700134277344
+    ],
+    [
+     1798468200000,
+     346.9200134277344,
+     347.989990234375,
+     342.70001220703125,
+     343.760009765625
+    ],
+    [
+     1798554600000,
+     344.30999755859375,
+     345.1700134277344,
+     341.6300048828125,
+     343.3999938964844
+    ]
+   ]
+  },
+  {
    "symbole": "CAC.PA",
    "nom": "ETF CAC 40 (Amundi)",
    "type": "etf",
@@ -5132,7 +5688,7 @@
      "nom": "Sentiment",
      "poids": 10,
      "score": 0,
-     "detail": "VIX (indice de la peur) à 15.8"
+     "detail": "VIX (indice de la peur) à 15.6"
     },
     "macro": {
      "nom": "Macro",
@@ -5688,7 +6244,7 @@
      "nom": "Sentiment",
      "poids": 10,
      "score": 0,
-     "detail": "VIX (indice de la peur) à 15.8"
+     "detail": "VIX (indice de la peur) à 15.6"
     },
     "macro": {
      "nom": "Macro",
@@ -6245,7 +6801,7 @@
      "nom": "Sentiment",
      "poids": 10,
      "score": 0,
-     "detail": "VIX (indice de la peur) à 15.8"
+     "detail": "VIX (indice de la peur) à 15.6"
     },
     "macro": {
      "nom": "Macro",
@@ -6801,7 +7357,7 @@
      "nom": "Sentiment",
      "poids": 10,
      "score": 0,
-     "detail": "VIX (indice de la peur) à 15.8"
+     "detail": "VIX (indice de la peur) à 15.6"
     },
     "macro": {
      "nom": "Macro",
@@ -7255,573 +7811,14 @@
    ]
   },
   {
-   "symbole": "TSLA",
-   "nom": "Tesla",
-   "type": "action",
-   "pea": false,
-   "devise": "USD",
-   "marche": "TSLA",
-   "prix": 385.4100036621094,
-   "variation_24h": -0.11,
-   "date_prix": "2026-12-29T14:30+00:00",
-   "tendance_fond": "haussière",
-   "score": 62,
-   "verdict": "ATTENDRE",
-   "seuil_achat": 70,
-   "raisons": [
-    "Veto : actualité grave en cours",
-    "Le prix est au-dessus de sa moyenne 200 semaines (+26 %)",
-    "Actualité grave : « Tesla faces possible US recall as door probe reaches five models »"
-   ],
-   "point_contraire": null,
-   "veto": [
-    "actualité grave en cours"
-   ],
-   "risque": {
-    "entree": 385.4100036621094,
-    "stop": 362.3054938954802,
-    "objectif": 420.06676831205317,
-    "gain_pct": 8.99,
-    "stop_pct": 5.99,
-    "cout_pct": 0.1,
-    "seuil_pct": 0.3,
-    "taille_eur": 166.81,
-    "perte_max_eur": 10.0
-   },
-   "spread_pct": 0.05,
-   "poids_disponible": 50,
-   "scenarios": {
-    "24h": {
-     "mouvement_pct": 3.997,
-     "cout_pct": 0.05,
-     "bas_pct": -4.047,
-     "haut_pct": 3.947,
-     "central_pct": 0.238,
-     "rentable": true
-    },
-    "3j": {
-     "mouvement_pct": 6.922,
-     "cout_pct": 0.05,
-     "bas_pct": -6.972,
-     "haut_pct": 6.872,
-     "central_pct": 0.448,
-     "rentable": true
-    },
-    "1s": {
-     "mouvement_pct": 8.937,
-     "cout_pct": 0.05,
-     "bas_pct": -8.987,
-     "haut_pct": 8.887,
-     "central_pct": 0.593,
-     "rentable": true
-    },
-    "1m": {
-     "mouvement_pct": 18.314,
-     "cout_pct": 0.05,
-     "bas_pct": -18.364,
-     "haut_pct": 18.264,
-     "central_pct": 0.609,
-     "rentable": true
-    },
-    "3m": {
-     "mouvement_pct": 31.721,
-     "cout_pct": 0.05,
-     "bas_pct": -31.771,
-     "haut_pct": 31.671,
-     "central_pct": 1.092,
-     "rentable": true
-    },
-    "6m": {
-     "mouvement_pct": 44.861,
-     "cout_pct": 0.05,
-     "bas_pct": -44.911,
-     "haut_pct": 44.811,
-     "central_pct": 1.565,
-     "rentable": true
-    },
-    "1a": {
-     "mouvement_pct": 63.443,
-     "cout_pct": 0.05,
-     "bas_pct": -63.493,
-     "haut_pct": 63.393,
-     "central_pct": 2.234,
-     "rentable": true
-    }
-   },
-   "couches": {
-    "technique": {
-     "nom": "Technique et tendance",
-     "poids": 30,
-     "score": 1.17,
-     "detail": "Fond : haussière (moyenne 200 semaines 304,85) · 1 j : au-dessus l'EMA 50 · 3 j : pas de tendance nette (ADX 11) · 3 j : au-dessus du nuage Ichimoku · 1 j : MACD positif · 1 j : RSI 51 · 1 j : hausse soutenue par les volumes (OBV) · 1 j : prix au-dessus du VWAP · 1 j : figure « Doji (indécision) » · 1 j : prix sur le retracement de Fibonacci 50 %"
-    },
-    "sentiment": {
-     "nom": "Sentiment",
-     "poids": 10,
-     "score": 0,
-     "detail": "VIX (indice de la peur) à 15.8"
-    },
-    "macro": {
-     "nom": "Macro",
-     "poids": 10,
-     "score": null,
-     "detail": "clé FRED non configurée"
-    },
-    "actualite": {
-     "nom": "Actualité",
-     "poids": 5,
-     "score": -2,
-     "detail": "Alerte : Tesla faces possible US recall as door probe reaches five models"
-    },
-    "calendrier": {
-     "nom": "Calendrier",
-     "poids": 5,
-     "score": 0,
-     "detail": "aucun événement dans les 48 h ni déblocage sous 30 j"
-    }
-   },
-   "indicateurs": {
-    "tendance_fond": "haussière",
-    "adx_12h": 10.8,
-    "rsi_4h": 51.3,
-    "compression_bollinger": false,
-    "chandelier": "Doji (indécision)",
-    "atr_4h": 15.403007,
-    "atr_12h": 31.431347,
-    "atr_1d": 15.403007
-   },
-   "bougies_4h": [
-    [
-     1791207000000,
-     369.0,
-     381.5899963378906,
-     364.9100036621094,
-     378.7300109863281
-    ],
-    [
-     1791293400000,
-     381.9800109863281,
-     383.3299865722656,
-     378.5199890136719,
-     380.67999267578125
-    ],
-    [
-     1791379800000,
-     378.45001220703125,
-     382.3500061035156,
-     374.42999267578125,
-     377.80999755859375
-    ],
-    [
-     1791466200000,
-     374.1199951171875,
-     375.9599914550781,
-     368.0299987792969,
-     375.0
-    ],
-    [
-     1791552600000,
-     382.3800048828125,
-     388.55999755859375,
-     379.7099914550781,
-     382.70001220703125
-    ],
-    [
-     1791811800000,
-     382.6099853515625,
-     382.70001220703125,
-     377.5799865722656,
-     378.0299987792969
-    ],
-    [
-     1791898200000,
-     372.3299865722656,
-     377.04998779296875,
-     371.29998779296875,
-     375.2300109863281
-    ],
-    [
-     1791984600000,
-     371.1600036621094,
-     371.3900146484375,
-     363.82000732421875,
-     367.1600036621094
-    ],
-    [
-     1792071000000,
-     360.57000732421875,
-     363.75,
-     355.2300109863281,
-     362.44000244140625
-    ],
-    [
-     1792157400000,
-     369.1499938964844,
-     370.5,
-     349.3299865722656,
-     354.7200012207031
-    ],
-    [
-     1792416600000,
-     357.5,
-     369.5799865722656,
-     354.4700012207031,
-     368.05999755859375
-    ],
-    [
-     1792503000000,
-     370.2799987792969,
-     377.5899963378906,
-     363.6400146484375,
-     373.7099914550781
-    ],
-    [
-     1792589400000,
-     381.42999267578125,
-     388.8399963378906,
-     380.510009765625,
-     386.4700012207031
-    ],
-    [
-     1792675800000,
-     374.2900085449219,
-     388.8599853515625,
-     373.7099914550781,
-     374.5799865722656
-    ],
-    [
-     1792762200000,
-     373.20001220703125,
-     377.32000732421875,
-     365.2699890136719,
-     372.2200012207031
-    ],
-    [
-     1793021400000,
-     383.8299865722656,
-     397.2699890136719,
-     383.7300109863281,
-     391.6199951171875
-    ],
-    [
-     1793107800000,
-     397.760009765625,
-     408.45001220703125,
-     395.25,
-     407.4599914550781
-    ],
-    [
-     1793194200000,
-     410.1600036621094,
-     410.8500061035156,
-     397.17999267578125,
-     404.2200012207031
-    ],
-    [
-     1793280600000,
-     405.6300048828125,
-     406.9800109863281,
-     400.5,
-     403.29998779296875
-    ],
-    [
-     1793367000000,
-     393.2200012207031,
-     404.2200012207031,
-     387.5199890136719,
-     399.80999755859375
-    ],
-    [
-     1793629800000,
-     404.6600036621094,
-     414.2300109863281,
-     397.6099853515625,
-     403.82000732421875
-    ],
-    [
-     1793716200000,
-     406.25,
-     406.5,
-     396.5299987792969,
-     398.5
-    ],
-    [
-     1793802600000,
-     379.79998779296875,
-     392.0400085449219,
-     375.5,
-     385.19000244140625
-    ],
-    [
-     1793889000000,
-     374.1199951171875,
-     374.29998779296875,
-     338.1499938964844,
-     343.69000244140625
-    ],
-    [
-     1793975400000,
-     348.9200134277344,
-     363.8399963378906,
-     347.6000061035156,
-     358.2200012207031
-    ],
-    [
-     1794234600000,
-     360.25,
-     382.20001220703125,
-     360.0199890136719,
-     378.04998779296875
-    ],
-    [
-     1794321000000,
-     370.8500061035156,
-     380.0,
-     370.3999938964844,
-     379.7799987792969
-    ],
-    [
-     1794407400000,
-     386.5799865722656,
-     395.42999267578125,
-     386.3500061035156,
-     390.8399963378906
-    ],
-    [
-     1794493800000,
-     386.3599853515625,
-     401.2200012207031,
-     385.20001220703125,
-     397.45001220703125
-    ],
-    [
-     1794580200000,
-     401.67999267578125,
-     404.3999938964844,
-     385.8299865722656,
-     390.2200012207031
-    ],
-    [
-     1794839400000,
-     387.0,
-     389.79998779296875,
-     375.6300048828125,
-     379.739990234375
-    ],
-    [
-     1794925800000,
-     382.19000244140625,
-     382.8399963378906,
-     374.1300048828125,
-     380.1099853515625
-    ],
-    [
-     1795012200000,
-     385.239990234375,
-     389.2699890136719,
-     378.3599853515625,
-     383.7200012207031
-    ],
-    [
-     1795098600000,
-     389.9100036621094,
-     393.6000061035156,
-     370.80999755859375,
-     374.4100036621094
-    ],
-    [
-     1795185000000,
-     370.42999267578125,
-     373.8800048828125,
-     344.3299865722656,
-     345.82000732421875
-    ],
-    [
-     1795444200000,
-     374.739990234375,
-     393.8299865722656,
-     371.95001220703125,
-     385.4599914550781
-    ],
-    [
-     1795530600000,
-     383.7699890136719,
-     390.0899963378906,
-     375.5,
-     384.67999267578125
-    ],
-    [
-     1795617000000,
-     370.5199890136719,
-     383.7300109863281,
-     357.6400146484375,
-     380.1400146484375
-    ],
-    [
-     1795789800000,
-     391.3399963378906,
-     401.17999267578125,
-     384.6600036621094,
-     400.0
-    ],
-    [
-     1796049000000,
-     415.0199890136719,
-     417.0,
-     404.1099853515625,
-     413.7300109863281
-    ],
-    [
-     1796135400000,
-     417.75,
-     425.6600036621094,
-     413.1300048828125,
-     424.4599914550781
-    ],
-    [
-     1796221800000,
-     419.92999267578125,
-     427.8599853515625,
-     415.42999267578125,
-     424.5899963378906
-    ],
-    [
-     1796308200000,
-     420.07000732421875,
-     430.5,
-     418.0799865722656,
-     424.760009765625
-    ],
-    [
-     1796394600000,
-     420.30999755859375,
-     424.57000732421875,
-     408.3500061035156,
-     410.6499938964844
-    ],
-    [
-     1796653800000,
-     370.80999755859375,
-     371.6000061035156,
-     357.70001220703125,
-     368.1199951171875
-    ],
-    [
-     1796740200000,
-     360.0299987792969,
-     366.5400085449219,
-     351.92999267578125,
-     364.70001220703125
-    ],
-    [
-     1796826600000,
-     359.5799865722656,
-     361.20001220703125,
-     348.1700134277344,
-     349.0199890136719
-    ],
-    [
-     1796913000000,
-     349.29998779296875,
-     362.45001220703125,
-     345.75,
-     347.8699951171875
-    ],
-    [
-     1796999400000,
-     345.82000732421875,
-     352.95001220703125,
-     343.6000061035156,
-     349.1700134277344
-    ],
-    [
-     1797258600000,
-     357.1000061035156,
-     370.5799865722656,
-     349.0299987792969,
-     362.57000732421875
-    ],
-    [
-     1797345000000,
-     375.69000244140625,
-     379.0199890136719,
-     365.6499938964844,
-     366.17999267578125
-    ],
-    [
-     1797431400000,
-     371.489990234375,
-     371.6300048828125,
-     358.92999267578125,
-     363.55999755859375
-    ],
-    [
-     1797517800000,
-     373.04998779296875,
-     381.1300048828125,
-     371.0799865722656,
-     376.0299987792969
-    ],
-    [
-     1797604200000,
-     375.5,
-     393.82000732421875,
-     374.5899963378906,
-     393.3299865722656
-    ],
-    [
-     1797863400000,
-     401.6099853515625,
-     406.20001220703125,
-     391.30999755859375,
-     391.5400085449219
-    ],
-    [
-     1797949800000,
-     387.2900085449219,
-     393.1300048828125,
-     382.67999267578125,
-     392.1600036621094
-    ],
-    [
-     1798036200000,
-     391.6400146484375,
-     394.989990234375,
-     385.1600036621094,
-     394.0199890136719
-    ],
-    [
-     1798122600000,
-     399.25,
-     399.5,
-     393.0,
-     393.5199890136719
-    ],
-    [
-     1798468200000,
-     389.0299987792969,
-     391.25,
-     379.7799987792969,
-     385.8299865722656
-    ],
-    [
-     1798554600000,
-     385.697998046875,
-     389.59991455078125,
-     384.0899963378906,
-     385.4100036621094
-    ]
-   ]
-  },
-  {
    "symbole": "^GSPC",
    "nom": "S&P 500",
    "type": "indice",
    "pea": false,
    "devise": "USD",
    "marche": "^GSPC",
-   "prix": 7389.31982421875,
-   "variation_24h": -0.4,
+   "prix": 7393.39990234375,
+   "variation_24h": -0.34,
    "date_prix": "2026-12-29T14:30+00:00",
    "tendance_fond": "haussière",
    "score": 61,
@@ -7838,73 +7835,73 @@
     "un indice ne s'achète pas directement : passe par un ETF qui le suit"
    ],
    "risque": {
-    "entree": 7389.31982421875,
-    "stop": 7227.990605316001,
-    "objectif": 7631.313652572872,
-    "gain_pct": 3.27,
-    "stop_pct": 2.18,
+    "entree": 7393.39990234375,
+    "stop": 7230.8642799811805,
+    "objectif": 7637.203335887605,
+    "gain_pct": 3.3,
+    "stop_pct": 2.2,
     "cout_pct": 0.1,
     "seuil_pct": 0.3,
-    "taille_eur": 458.03,
+    "taille_eur": 454.88,
     "perte_max_eur": 10.0
    },
    "spread_pct": 0.05,
    "poids_disponible": 45,
    "scenarios": {
     "24h": {
-     "mouvement_pct": 1.456,
+     "mouvement_pct": 1.466,
      "cout_pct": 0.05,
-     "bas_pct": -1.506,
-     "haut_pct": 1.406,
-     "central_pct": 0.046,
+     "bas_pct": -1.516,
+     "haut_pct": 1.416,
+     "central_pct": 0.047,
      "rentable": true
     },
     "3j": {
-     "mouvement_pct": 2.521,
+     "mouvement_pct": 2.538,
      "cout_pct": 0.05,
-     "bas_pct": -2.571,
-     "haut_pct": 2.471,
-     "central_pct": 0.116,
+     "bas_pct": -2.588,
+     "haut_pct": 2.488,
+     "central_pct": 0.118,
      "rentable": true
     },
     "1s": {
-     "mouvement_pct": 3.255,
+     "mouvement_pct": 3.277,
      "cout_pct": 0.05,
-     "bas_pct": -3.305,
-     "haut_pct": 3.205,
-     "central_pct": 0.165,
+     "bas_pct": -3.327,
+     "haut_pct": 3.227,
+     "central_pct": 0.166,
      "rentable": true
     },
     "1m": {
-     "mouvement_pct": 6.67,
+     "mouvement_pct": 6.716,
      "cout_pct": 0.05,
-     "bas_pct": -6.72,
-     "haut_pct": 6.62,
-     "central_pct": 0.17,
+     "bas_pct": -6.766,
+     "haut_pct": 6.666,
+     "central_pct": 0.172,
      "rentable": true
     },
     "3m": {
-     "mouvement_pct": 11.553,
+     "mouvement_pct": 11.633,
      "cout_pct": 0.05,
-     "bas_pct": -11.603,
-     "haut_pct": 11.503,
-     "central_pct": 0.331,
+     "bas_pct": -11.683,
+     "haut_pct": 11.583,
+     "central_pct": 0.334,
      "rentable": true
     },
     "6m": {
-     "mouvement_pct": 16.338,
+     "mouvement_pct": 16.451,
      "cout_pct": 0.05,
-     "bas_pct": -16.388,
-     "haut_pct": 16.288,
-     "central_pct": 0.489,
+     "bas_pct": -16.501,
+     "haut_pct": 16.401,
+     "central_pct": 0.493,
      "rentable": true
     },
     "1a": {
-     "mouvement_pct": 23.106,
+     "mouvement_pct": 23.266,
      "cout_pct": 0.05,
-     "bas_pct": -23.156,
-     "haut_pct": 23.056,
-     "central_pct": 0.712,
+     "bas_pct": -23.316,
+     "haut_pct": 23.216,
+     "central_pct": 0.718,
      "rentable": true
     }
    },
@@ -7913,13 +7910,13 @@
      "nom": "Technique et tendance",
      "poids": 30,
      "score": 0.67,
-     "detail": "Fond : haussière (moyenne 200 semaines 5 907,96) · 1 j : au-dessus l'EMA 50 · 3 j : EMA 9 < EMA 21, ADX 30 · 3 j : dans le nuage Ichimoku (neutre) · 1 j : MACD positif · 1 j : RSI 55 · 1 j : hausse soutenue par les volumes (OBV) · 1 j : prix au-dessus du VWAP · 1 j : prix sur le retracement de Fibonacci 50 %"
+     "detail": "Fond : haussière (moyenne 200 semaines 5 907,98) · 1 j : au-dessus l'EMA 50 · 3 j : EMA 9 < EMA 21, ADX 30 · 3 j : dans le nuage Ichimoku (neutre) · 1 j : MACD positif · 1 j : RSI 55 · 1 j : hausse soutenue par les volumes (OBV) · 1 j : prix au-dessus du VWAP · 1 j : prix sur le retracement de Fibonacci 50 %"
     },
     "sentiment": {
      "nom": "Sentiment",
      "poids": 10,
      "score": 0,
-     "detail": "VIX (indice de la peur) à 15.8"
+     "detail": "VIX (indice de la peur) à 15.6"
     },
     "macro": {
      "nom": "Macro",
@@ -7943,11 +7940,11 @@
    "indicateurs": {
     "tendance_fond": "haussière",
     "adx_12h": 29.7,
-    "rsi_4h": 54.7,
+    "rsi_4h": 55.0,
     "compression_bollinger": false,
-    "atr_4h": 107.552813,
-    "atr_12h": 201.510922,
-    "atr_1d": 107.552813
+    "atr_4h": 108.357082,
+    "atr_12h": 201.63233,
+    "atr_1d": 108.357082
    },
    "bougies_4h": [
     [
@@ -8367,8 +8364,8 @@
      1798554600000,
      7406.85009765625,
      7418.02978515625,
-     7388.0,
-     7389.31982421875
+     7376.740234375,
+     7393.39990234375
     ]
    ]
   },
@@ -8379,8 +8376,8 @@
    "pea": false,
    "devise": "USD",
    "marche": "^NDX",
-   "prix": 27811.607421875,
-   "variation_24h": -0.4,
+   "prix": 27755.76953125,
+   "variation_24h": -0.6,
    "date_prix": "2026-12-29T14:30+00:00",
    "tendance_fond": "haussière",
    "score": 61,
@@ -8396,73 +8393,73 @@
     "un indice ne s'achète pas directement : passe par un ETF qui le suit"
    ],
    "risque": {
-    "entree": 27811.607421875,
-    "stop": 26928.424194439205,
-    "objectif": 29136.38226302869,
-    "gain_pct": 4.76,
-    "stop_pct": 3.18,
+    "entree": 27755.76953125,
+    "stop": 26861.42900749724,
+    "objectif": 29097.280316879136,
+    "gain_pct": 4.83,
+    "stop_pct": 3.22,
     "cout_pct": 0.1,
     "seuil_pct": 0.3,
-    "taille_eur": 314.9,
+    "taille_eur": 310.35,
     "perte_max_eur": 10.0
    },
    "spread_pct": 0.05,
    "poids_disponible": 45,
    "scenarios": {
     "24h": {
-     "mouvement_pct": 2.117,
+     "mouvement_pct": 2.148,
      "cout_pct": 0.05,
-     "bas_pct": -2.167,
-     "haut_pct": 2.067,
-     "central_pct": 0.09,
+     "bas_pct": -2.198,
+     "haut_pct": 2.098,
+     "central_pct": 0.092,
      "rentable": true
     },
     "3j": {
-     "mouvement_pct": 3.667,
+     "mouvement_pct": 3.721,
      "cout_pct": 0.05,
-     "bas_pct": -3.717,
-     "haut_pct": 3.617,
-     "central_pct": 0.192,
+     "bas_pct": -3.771,
+     "haut_pct": 3.671,
+     "central_pct": 0.196,
      "rentable": true
     },
     "1s": {
-     "mouvement_pct": 4.734,
+     "mouvement_pct": 4.803,
      "cout_pct": 0.05,
-     "bas_pct": -4.784,
-     "haut_pct": 4.684,
-     "central_pct": 0.262,
+     "bas_pct": -4.853,
+     "haut_pct": 4.753,
+     "central_pct": 0.267,
      "rentable": true
     },
     "1m": {
-     "mouvement_pct": 9.702,
+     "mouvement_pct": 9.844,
      "cout_pct": 0.05,
-     "bas_pct": -9.752,
-     "haut_pct": 9.652,
-     "central_pct": 0.27,
+     "bas_pct": -9.894,
+     "haut_pct": 9.794,
+     "central_pct": 0.275,
      "rentable": true
     },
     "3m": {
-     "mouvement_pct": 16.804,
+     "mouvement_pct": 17.05,
      "cout_pct": 0.05,
-     "bas_pct": -16.854,
-     "haut_pct": 16.754,
-     "central_pct": 0.505,
+     "bas_pct": -17.1,
+     "haut_pct": 17.0,
+     "central_pct": 0.513,
      "rentable": true
     },
     "6m": {
-     "mouvement_pct": 23.764,
+     "mouvement_pct": 24.113,
      "cout_pct": 0.05,
-     "bas_pct": -23.814,
-     "haut_pct": 23.714,
-     "central_pct": 0.734,
+     "bas_pct": -24.163,
+     "haut_pct": 24.063,
+     "central_pct": 0.746,
      "rentable": true
     },
     "1a": {
-     "mouvement_pct": 33.607,
+     "mouvement_pct": 34.1,
      "cout_pct": 0.05,
-     "bas_pct": -33.657,
-     "haut_pct": 33.557,
-     "central_pct": 1.059,
+     "bas_pct": -34.15,
+     "haut_pct": 34.05,
+     "central_pct": 1.075,
      "rentable": true
     }
    },
@@ -8471,13 +8468,13 @@
      "nom": "Technique et tendance",
      "poids": 30,
      "score": 0.67,
-     "detail": "Fond : haussière (moyenne 200 semaines 21 379,86) · 1 j : au-dessus l'EMA 50 · 3 j : EMA 9 < EMA 21, ADX 27 · 3 j : dans le nuage Ichimoku (neutre) · 1 j : MACD positif · 1 j : RSI 55 · 1 j : hausse soutenue par les volumes (OBV) · 1 j : prix au-dessus du VWAP"
+     "detail": "Fond : haussière (moyenne 200 semaines 21 379,58) · 1 j : au-dessus l'EMA 50 · 3 j : EMA 9 < EMA 21, ADX 27 · 3 j : dans le nuage Ichimoku (neutre) · 1 j : MACD positif · 1 j : RSI 54 · 1 j : hausse soutenue par les volumes (OBV) · 1 j : prix au-dessus du VWAP"
     },
     "sentiment": {
      "nom": "Sentiment",
      "poids": 10,
      "score": 0,
-     "detail": "VIX (indice de la peur) à 15.8"
+     "detail": "VIX (indice de la peur) à 15.6"
     },
     "macro": {
      "nom": "Macro",
@@ -8501,11 +8498,11 @@
    "indicateurs": {
     "tendance_fond": "haussière",
     "adx_12h": 27.0,
-    "rsi_4h": 54.8,
+    "rsi_4h": 54.2,
     "compression_bollinger": false,
-    "atr_4h": 588.788818,
+    "atr_4h": 596.227016,
     "atr_12h": 1165.490103,
-    "atr_1d": 588.788818
+    "atr_1d": 596.227016
    },
    "bougies_4h": [
     [
@@ -8925,102 +8922,102 @@
      1798554600000,
      27864.5390625,
      27943.498046875,
-     27801.8984375,
-     27811.607421875
+     27697.763671875,
+     27755.76953125
     ]
    ]
   },
   {
-   "symbole": "AAPL",
-   "nom": "Apple",
+   "symbole": "TSLA",
+   "nom": "Tesla",
    "type": "action",
    "pea": false,
    "devise": "USD",
-   "marche": "AAPL",
-   "prix": 342.0799865722656,
-   "variation_24h": -0.49,
+   "marche": "TSLA",
+   "prix": 384.239990234375,
+   "variation_24h": -0.41,
    "date_prix": "2026-12-29T14:30+00:00",
    "tendance_fond": "haussière",
-   "score": 58,
+   "score": 61,
    "verdict": "ATTENDRE",
    "seuil_achat": 70,
    "raisons": [
-    "Veto : gain probable inférieur aux frais sur 1 jour",
-    "Le prix est au-dessus de sa moyenne 200 semaines (+46 %)",
-    "L'élan à court terme accélère à la hausse (MACD 1 j)"
+    "Veto : actualité grave en cours",
+    "Le prix est au-dessus de sa moyenne 200 semaines (+26 %)",
+    "Actualité grave : « Tesla Stock Faces a Fresh Multimillion-Vehicle Recall Risk »"
    ],
    "point_contraire": null,
    "veto": [
-    "gain probable inférieur aux frais sur 1 jour"
+    "actualité grave en cours"
    ],
    "risque": {
-    "entree": 342.0799865722656,
-    "stop": 332.63961172530816,
-    "objectif": 356.24054884270186,
-    "gain_pct": 4.14,
-    "stop_pct": 2.76,
+    "entree": 384.239990234375,
+    "stop": 361.0154809909043,
+    "objectif": 419.0767540995811,
+    "gain_pct": 9.07,
+    "stop_pct": 6.04,
     "cout_pct": 0.1,
     "seuil_pct": 0.3,
-    "taille_eur": 362.36,
+    "taille_eur": 165.45,
     "perte_max_eur": 10.0
    },
    "spread_pct": 0.05,
    "poids_disponible": 50,
    "scenarios": {
     "24h": {
-     "mouvement_pct": 1.84,
+     "mouvement_pct": 4.03,
      "cout_pct": 0.05,
-     "bas_pct": -1.89,
-     "haut_pct": 1.79,
-     "central_pct": 0.038,
+     "bas_pct": -4.08,
+     "haut_pct": 3.98,
+     "central_pct": 0.216,
      "rentable": true
     },
     "3j": {
-     "mouvement_pct": 3.187,
+     "mouvement_pct": 6.979,
      "cout_pct": 0.05,
-     "bas_pct": -3.237,
-     "haut_pct": 3.137,
-     "central_pct": 0.103,
+     "bas_pct": -7.029,
+     "haut_pct": 6.929,
+     "central_pct": 0.411,
      "rentable": true
     },
     "1s": {
-     "mouvement_pct": 4.114,
+     "mouvement_pct": 9.01,
      "cout_pct": 0.05,
-     "bas_pct": -4.164,
-     "haut_pct": 4.064,
-     "central_pct": 0.147,
+     "bas_pct": -9.06,
+     "haut_pct": 8.96,
+     "central_pct": 0.545,
      "rentable": true
     },
     "1m": {
-     "mouvement_pct": 8.431,
+     "mouvement_pct": 18.466,
      "cout_pct": 0.05,
-     "bas_pct": -8.481,
-     "haut_pct": 8.381,
-     "central_pct": 0.152,
+     "bas_pct": -18.516,
+     "haut_pct": 18.416,
+     "central_pct": 0.559,
      "rentable": true
     },
     "3m": {
-     "mouvement_pct": 14.603,
+     "mouvement_pct": 31.983,
      "cout_pct": 0.05,
-     "bas_pct": -14.653,
-     "haut_pct": 14.553,
-     "central_pct": 0.3,
+     "bas_pct": -32.033,
+     "haut_pct": 31.933,
+     "central_pct": 1.005,
      "rentable": true
     },
     "6m": {
-     "mouvement_pct": 20.652,
+     "mouvement_pct": 45.231,
      "cout_pct": 0.05,
-     "bas_pct": -20.702,
-     "haut_pct": 20.602,
-     "central_pct": 0.446,
+     "bas_pct": -45.281,
+     "haut_pct": 45.181,
+     "central_pct": 1.443,
      "rentable": true
     },
     "1a": {
-     "mouvement_pct": 29.206,
+     "mouvement_pct": 63.967,
      "cout_pct": 0.05,
-     "bas_pct": -29.256,
-     "haut_pct": 29.156,
-     "central_pct": 0.651,
+     "bas_pct": -64.017,
+     "haut_pct": 63.917,
+     "central_pct": 2.061,
      "rentable": true
     }
    },
@@ -9028,14 +9025,14 @@
     "technique": {
      "nom": "Technique et tendance",
      "poids": 30,
-     "score": 0.5,
-     "detail": "Fond : haussière (moyenne 200 semaines 234,10) · 1 j : sous l'EMA 50 · 3 j : pas de tendance nette (ADX 18) · 3 j : au-dessus du nuage Ichimoku · 1 j : MACD positif · 1 j : RSI 49 · 1 j : prix sous du VWAP · 1 j : prix sur le retracement de Fibonacci 38,2 %"
+     "score": 1.08,
+     "detail": "Fond : haussière (moyenne 200 semaines 304,85) · 1 j : au-dessus l'EMA 50 · 3 j : pas de tendance nette (ADX 11) · 3 j : au-dessus du nuage Ichimoku · 1 j : MACD positif · 1 j : RSI 51 · 1 j : hausse soutenue par les volumes (OBV) · 1 j : prix au-dessus du VWAP · 1 j : figure « Étoile filante » · 1 j : prix sur le retracement de Fibonacci 50 %"
     },
     "sentiment": {
      "nom": "Sentiment",
      "poids": 10,
      "score": 0,
-     "detail": "VIX (indice de la peur) à 15.8"
+     "detail": "VIX (indice de la peur) à 15.6"
     },
     "macro": {
      "nom": "Macro",
@@ -9046,8 +9043,8 @@
     "actualite": {
      "nom": "Actualité",
      "poids": 5,
-     "score": 0,
-     "detail": "5 titres · dernier : Apple Wants CXMT Chips, and The Pentagon Just Took It Off the China Military List"
+     "score": -2,
+     "detail": "Alerte : Tesla Stock Faces a Fresh Multimillion-Vehicle Recall Risk"
     },
     "calendrier": {
      "nom": "Calendrier",
@@ -9058,433 +9055,434 @@
    },
    "indicateurs": {
     "tendance_fond": "haussière",
-    "adx_12h": 18.2,
-    "rsi_4h": 49.2,
+    "adx_12h": 10.8,
+    "rsi_4h": 50.8,
     "compression_bollinger": false,
-    "atr_4h": 6.293583,
-    "atr_12h": 12.556995,
-    "atr_1d": 6.293583
+    "chandelier": "Étoile filante",
+    "atr_4h": 15.483006,
+    "atr_12h": 31.431347,
+    "atr_1d": 15.483006
    },
    "bougies_4h": [
     [
      1791207000000,
-     332.82000732421875,
-     336.2099914550781,
-     331.6499938964844,
-     332.8900146484375
+     369.0,
+     381.5899963378906,
+     364.9100036621094,
+     378.7300109863281
     ],
     [
      1791293400000,
-     332.2799987792969,
-     334.3800048828125,
-     330.6199951171875,
-     333.6300048828125
+     381.9800109863281,
+     383.3299865722656,
+     378.5199890136719,
+     380.67999267578125
     ],
     [
      1791379800000,
-     336.9599914550781,
-     338.6700134277344,
-     332.7799987792969,
-     336.6700134277344
+     378.45001220703125,
+     382.3500061035156,
+     374.42999267578125,
+     377.80999755859375
     ],
     [
      1791466200000,
-     336.82000732421875,
-     341.57000732421875,
-     335.8999938964844,
-     340.4200134277344
+     374.1199951171875,
+     375.9599914550781,
+     368.0299987792969,
+     375.0
     ],
     [
      1791552600000,
-     331.70001220703125,
-     338.6099853515625,
-     330.70001220703125,
-     336.6400146484375
+     382.3800048828125,
+     388.55999755859375,
+     379.7099914550781,
+     382.70001220703125
     ],
     [
      1791811800000,
-     338.2200012207031,
-     342.6300048828125,
-     337.6000061035156,
-     340.9700012207031
+     382.6099853515625,
+     382.70001220703125,
+     377.5799865722656,
+     378.0299987792969
     ],
     [
      1791898200000,
-     344.6700134277344,
-     348.1499938964844,
-     340.739990234375,
-     341.2699890136719
+     372.3299865722656,
+     377.04998779296875,
+     371.29998779296875,
+     375.2300109863281
     ],
     [
      1791984600000,
-     344.6099853515625,
-     347.0899963378906,
-     341.7200012207031,
-     342.9599914550781
+     371.1600036621094,
+     371.3900146484375,
+     363.82000732421875,
+     367.1600036621094
     ],
     [
      1792071000000,
-     346.95001220703125,
-     347.8500061035156,
-     341.6000061035156,
-     342.0
+     360.57000732421875,
+     363.75,
+     355.2300109863281,
+     362.44000244140625
     ],
     [
      1792157400000,
-     346.0899963378906,
-     347.82000732421875,
-     340.4599914550781,
-     343.4599914550781
+     369.1499938964844,
+     370.5,
+     349.3299865722656,
+     354.7200012207031
     ],
     [
      1792416600000,
-     340.7799987792969,
-     346.0,
-     340.1199951171875,
-     342.94000244140625
+     357.5,
+     369.5799865722656,
+     354.4700012207031,
+     368.05999755859375
     ],
     [
      1792503000000,
-     339.8599853515625,
-     343.05999755859375,
-     338.70001220703125,
-     339.5
+     370.2799987792969,
+     377.5899963378906,
+     363.6400146484375,
+     373.7099914550781
     ],
     [
      1792589400000,
-     339.3599853515625,
-     345.25,
-     338.8299865722656,
-     343.989990234375
+     381.42999267578125,
+     388.8399963378906,
+     380.510009765625,
+     386.4700012207031
     ],
     [
      1792675800000,
-     344.94000244140625,
-     348.3599853515625,
-     342.2799987792969,
-     348.2200012207031
+     374.2900085449219,
+     388.8599853515625,
+     373.7099914550781,
+     374.5799865722656
     ],
     [
      1792762200000,
-     349.1199951171875,
-     351.7300109863281,
-     345.75,
-     347.7300109863281
+     373.20001220703125,
+     377.32000732421875,
+     365.2699890136719,
+     372.2200012207031
     ],
     [
      1793021400000,
-     343.9200134277344,
-     347.0899963378906,
-     341.0299987792969,
-     343.9100036621094
+     383.8299865722656,
+     397.2699890136719,
+     383.7300109863281,
+     391.6199951171875
     ],
     [
      1793107800000,
-     343.1700134277344,
-     347.7799987792969,
-     342.3900146484375,
-     347.1000061035156
+     397.760009765625,
+     408.45001220703125,
+     395.25,
+     407.4599914550781
     ],
     [
      1793194200000,
-     346.9200134277344,
-     347.17999267578125,
-     343.5199890136719,
-     343.8299865722656
+     410.1600036621094,
+     410.8500061035156,
+     397.17999267578125,
+     404.2200012207031
     ],
     [
      1793280600000,
-     348.0,
-     351.42999267578125,
-     347.29998779296875,
-     348.9100036621094
+     405.6300048828125,
+     406.9800109863281,
+     400.5,
+     403.29998779296875
     ],
     [
      1793367000000,
-     346.7200012207031,
-     349.19000244140625,
-     334.3500061035156,
-     344.6300048828125
+     393.2200012207031,
+     404.2200012207031,
+     387.5199890136719,
+     399.80999755859375
     ],
     [
      1793629800000,
-     342.6700134277344,
-     343.79998779296875,
-     335.82000732421875,
-     338.32000732421875
+     404.6600036621094,
+     414.2300109863281,
+     397.6099853515625,
+     403.82000732421875
     ],
     [
      1793716200000,
-     325.5799865722656,
-     334.5,
-     325.3299865722656,
-     331.8999938964844
+     406.25,
+     406.5,
+     396.5299987792969,
+     398.5
     ],
     [
      1793802600000,
-     341.57000732421875,
-     354.5,
-     340.989990234375,
-     349.510009765625
+     379.79998779296875,
+     392.0400085449219,
+     375.5,
+     385.19000244140625
     ],
     [
      1793889000000,
-     353.8900146484375,
-     355.3800048828125,
-     342.05999755859375,
-     344.1700134277344
+     374.1199951171875,
+     374.29998779296875,
+     338.1499938964844,
+     343.69000244140625
     ],
     [
      1793975400000,
-     338.7300109863281,
-     345.7900085449219,
-     338.29998779296875,
-     342.3699951171875
+     348.9200134277344,
+     363.8399963378906,
+     347.6000061035156,
+     358.2200012207031
     ],
     [
      1794234600000,
-     345.0,
-     352.3299865722656,
-     344.7799987792969,
-     350.69000244140625
+     360.25,
+     382.20001220703125,
+     360.0199890136719,
+     378.04998779296875
     ],
     [
      1794321000000,
-     351.3500061035156,
-     353.8699951171875,
-     346.4599914550781,
-     348.510009765625
+     370.8500061035156,
+     380.0,
+     370.3999938964844,
+     379.7799987792969
     ],
     [
      1794407400000,
-     349.54998779296875,
-     355.9100036621094,
-     349.3299865722656,
-     355.6300048828125
+     386.5799865722656,
+     395.42999267578125,
+     386.3500061035156,
+     390.8399963378906
     ],
     [
      1794493800000,
-     357.80999755859375,
-     359.3699951171875,
-     354.4100036621094,
-     354.8800048828125
+     386.3599853515625,
+     401.2200012207031,
+     385.20001220703125,
+     397.45001220703125
     ],
     [
      1794580200000,
-     357.9599914550781,
-     360.8299865722656,
-     355.75,
-     356.2699890136719
+     401.67999267578125,
+     404.3999938964844,
+     385.8299865722656,
+     390.2200012207031
     ],
     [
      1794839400000,
-     357.1300048828125,
-     357.1300048828125,
-     351.30999755859375,
-     352.7799987792969
+     387.0,
+     389.79998779296875,
+     375.6300048828125,
+     379.739990234375
     ],
     [
      1794925800000,
-     352.8299865722656,
-     355.3599853515625,
-     349.6700134277344,
-     351.9100036621094
+     382.19000244140625,
+     382.8399963378906,
+     374.1300048828125,
+     380.1099853515625
     ],
     [
      1795012200000,
-     351.94000244140625,
-     356.4200134277344,
-     351.4700012207031,
-     352.45001220703125
+     385.239990234375,
+     389.2699890136719,
+     378.3599853515625,
+     383.7200012207031
     ],
     [
      1795098600000,
-     352.9100036621094,
-     355.2799987792969,
-     346.4700012207031,
-     349.2099914550781
+     389.9100036621094,
+     393.6000061035156,
+     370.80999755859375,
+     374.4100036621094
     ],
     [
      1795185000000,
-     352.8699951171875,
-     354.3399963378906,
-     340.55999755859375,
-     342.55999755859375
+     370.42999267578125,
+     373.8800048828125,
+     344.3299865722656,
+     345.82000732421875
     ],
     [
      1795444200000,
-     347.8699951171875,
-     352.6000061035156,
-     345.44000244140625,
-     349.0799865722656
+     374.739990234375,
+     393.8299865722656,
+     371.95001220703125,
+     385.4599914550781
     ],
     [
      1795530600000,
-     348.05999755859375,
-     354.3999938964844,
-     345.8800048828125,
-     354.07000732421875
+     383.7699890136719,
+     390.0899963378906,
+     375.5,
+     384.67999267578125
     ],
     [
      1795617000000,
-     353.4800109863281,
-     356.75,
-     345.1300048828125,
-     355.5799865722656
+     370.5199890136719,
+     383.7300109863281,
+     357.6400146484375,
+     380.1400146484375
     ],
     [
      1795789800000,
-     358.2099914550781,
-     359.5,
-     355.6400146484375,
-     358.5400085449219
+     391.3399963378906,
+     401.17999267578125,
+     384.6600036621094,
+     400.0
     ],
     [
      1796049000000,
-     359.04998779296875,
-     359.44000244140625,
-     352.1099853515625,
-     354.0
+     415.0199890136719,
+     417.0,
+     404.1099853515625,
+     413.7300109863281
     ],
     [
      1796135400000,
-     350.989990234375,
-     351.7200012207031,
-     348.45001220703125,
-     351.19000244140625
+     417.75,
+     425.6600036621094,
+     413.1300048828125,
+     424.4599914550781
     ],
     [
      1796221800000,
-     352.07000732421875,
-     352.30999755859375,
-     349.4599914550781,
-     350.95001220703125
+     419.92999267578125,
+     427.8599853515625,
+     415.42999267578125,
+     424.5899963378906
     ],
     [
      1796308200000,
-     349.489990234375,
-     349.489990234375,
-     343.7200012207031,
-     346.8500061035156
+     420.07000732421875,
+     430.5,
+     418.0799865722656,
+     424.760009765625
     ],
     [
      1796394600000,
-     349.760009765625,
-     350.9200134277344,
-     344.2699890136719,
-     345.8699951171875
+     420.30999755859375,
+     424.57000732421875,
+     408.3500061035156,
+     410.6499938964844
     ],
     [
      1796653800000,
-     348.8399963378906,
-     352.1600036621094,
-     345.3299865722656,
-     349.4599914550781
+     370.80999755859375,
+     371.6000061035156,
+     357.70001220703125,
+     368.1199951171875
     ],
     [
      1796740200000,
-     350.6300048828125,
-     354.70001220703125,
-     348.1600036621094,
-     354.04998779296875
+     360.0299987792969,
+     366.5400085449219,
+     351.92999267578125,
+     364.70001220703125
     ],
     [
      1796826600000,
-     353.55999755859375,
-     353.8500061035156,
-     348.1400146484375,
-     352.2699890136719
+     359.5799865722656,
+     361.20001220703125,
+     348.1700134277344,
+     349.0199890136719
     ],
     [
      1796913000000,
-     348.20001220703125,
-     351.7799987792969,
-     340.8699951171875,
-     341.42999267578125
+     349.29998779296875,
+     362.45001220703125,
+     345.75,
+     347.8699951171875
     ],
     [
      1796999400000,
-     341.4200134277344,
-     342.3500061035156,
-     338.1499938964844,
-     338.6499938964844
+     345.82000732421875,
+     352.95001220703125,
+     343.6000061035156,
+     349.1700134277344
     ],
     [
      1797258600000,
-     339.7300109863281,
-     340.4599914550781,
-     331.2799987792969,
-     332.6700134277344
+     357.1000061035156,
+     370.5799865722656,
+     349.0299987792969,
+     362.57000732421875
     ],
     [
      1797345000000,
-     332.2099914550781,
-     333.3800048828125,
-     327.6300048828125,
-     327.67999267578125
+     375.69000244140625,
+     379.0199890136719,
+     365.6499938964844,
+     366.17999267578125
     ],
     [
      1797431400000,
-     326.5799865722656,
-     328.5,
-     323.20001220703125,
-     326.57000732421875
+     371.489990234375,
+     371.6300048828125,
+     358.92999267578125,
+     363.55999755859375
     ],
     [
      1797517800000,
-     326.04998779296875,
-     329.8999938964844,
-     324.9599914550781,
-     328.7300109863281
+     373.04998779296875,
+     381.1300048828125,
+     371.0799865722656,
+     376.0299987792969
     ],
     [
      1797604200000,
-     331.7200012207031,
-     338.79998779296875,
-     326.3299865722656,
-     337.760009765625
+     375.5,
+     393.82000732421875,
+     374.5899963378906,
+     393.3299865722656
     ],
     [
      1797863400000,
-     336.20001220703125,
-     342.5899963378906,
-     336.0,
-     342.010009765625
+     401.6099853515625,
+     406.20001220703125,
+     391.30999755859375,
+     391.5400085449219
     ],
     [
      1797949800000,
-     345.0299987792969,
-     345.6199951171875,
-     340.7200012207031,
-     341.5400085449219
+     387.2900085449219,
+     393.1300048828125,
+     382.67999267578125,
+     392.1600036621094
     ],
     [
      1798036200000,
-     342.4700012207031,
-     343.1099853515625,
-     340.3800048828125,
-     342.42999267578125
+     391.6400146484375,
+     394.989990234375,
+     385.1600036621094,
+     394.0199890136719
     ],
     [
      1798122600000,
-     343.5799865722656,
-     345.8299865722656,
-     342.6000061035156,
-     345.6700134277344
+     399.25,
+     399.5,
+     393.0,
+     393.5199890136719
     ],
     [
      1798468200000,
-     346.9200134277344,
-     347.989990234375,
-     342.70001220703125,
-     343.760009765625
+     389.0299987792969,
+     391.25,
+     379.7799987792969,
+     385.8299865722656
     ],
     [
      1798554600000,
-     344.30999755859375,
-     345.1700134277344,
-     342.0,
-     342.0799865722656
+     385.697998046875,
+     389.59991455078125,
+     382.9700012207031,
+     384.239990234375
     ]
    ]
   },
@@ -9495,8 +9493,8 @@
    "pea": false,
    "devise": "USD",
    "marche": "MSFT",
-   "prix": 459.9100036621094,
-   "variation_24h": -0.82,
+   "prix": 461.8399963378906,
+   "variation_24h": -0.41,
    "date_prix": "2026-12-29T14:30+00:00",
    "tendance_fond": "haussière",
    "score": 52,
@@ -9512,72 +9510,72 @@
     "gain probable inférieur aux frais sur 1 jour"
    ],
    "risque": {
-    "entree": 459.9100036621094,
-    "stop": 441.215241865298,
-    "objectif": 487.9521463573264,
-    "gain_pct": 6.1,
+    "entree": 461.8399963378906,
+    "stop": 443.0912347765006,
+    "objectif": 489.9631386799757,
+    "gain_pct": 6.09,
     "stop_pct": 4.06,
     "cout_pct": 0.1,
     "seuil_pct": 0.3,
-    "taille_eur": 246.01,
+    "taille_eur": 246.33,
     "perte_max_eur": 10.0
    },
    "spread_pct": 0.05,
    "poids_disponible": 50,
    "scenarios": {
     "24h": {
-     "mouvement_pct": 2.71,
+     "mouvement_pct": 2.706,
      "cout_pct": 0.05,
-     "bas_pct": -2.76,
-     "haut_pct": 2.66,
-     "central_pct": -0.017,
+     "bas_pct": -2.756,
+     "haut_pct": 2.656,
+     "central_pct": -0.018,
      "rentable": true
     },
     "3j": {
-     "mouvement_pct": 4.694,
+     "mouvement_pct": 4.688,
      "cout_pct": 0.05,
-     "bas_pct": -4.744,
-     "haut_pct": 4.644,
+     "bas_pct": -4.738,
+     "haut_pct": 4.638,
      "central_pct": 0.006,
      "rentable": true
     },
     "1s": {
-     "mouvement_pct": 6.06,
+     "mouvement_pct": 6.052,
      "cout_pct": 0.05,
-     "bas_pct": -6.11,
-     "haut_pct": 6.01,
+     "bas_pct": -6.102,
+     "haut_pct": 6.002,
      "central_pct": 0.023,
      "rentable": true
     },
     "1m": {
-     "mouvement_pct": 12.418,
+     "mouvement_pct": 12.402,
      "cout_pct": 0.05,
-     "bas_pct": -12.468,
-     "haut_pct": 12.368,
-     "central_pct": 0.025,
+     "bas_pct": -12.452,
+     "haut_pct": 12.352,
+     "central_pct": 0.024,
      "rentable": true
     },
     "3m": {
-     "mouvement_pct": 21.509,
+     "mouvement_pct": 21.481,
      "cout_pct": 0.05,
-     "bas_pct": -21.559,
-     "haut_pct": 21.459,
+     "bas_pct": -21.531,
+     "haut_pct": 21.431,
      "central_pct": 0.079,
      "rentable": true
     },
     "6m": {
-     "mouvement_pct": 30.419,
+     "mouvement_pct": 30.379,
      "cout_pct": 0.05,
-     "bas_pct": -30.469,
-     "haut_pct": 30.369,
-     "central_pct": 0.133,
+     "bas_pct": -30.429,
+     "haut_pct": 30.329,
+     "central_pct": 0.132,
      "rentable": true
     },
     "1a": {
-     "mouvement_pct": 43.019,
+     "mouvement_pct": 42.963,
      "cout_pct": 0.05,
-     "bas_pct": -43.069,
-     "haut_pct": 42.969,
+     "bas_pct": -43.013,
+     "haut_pct": 42.913,
      "central_pct": 0.208,
      "rentable": true
     }
@@ -9587,13 +9585,13 @@
      "nom": "Technique et tendance",
      "poids": 30,
      "score": 0.17,
-     "detail": "Fond : haussière (moyenne 200 semaines 419,95) · 1 j : sous l'EMA 50 · 3 j : EMA 9 < EMA 21, ADX 26 · 3 j : au-dessus du nuage Ichimoku · 1 j : MACD positif · 1 j : RSI 47 · 1 j : hausse soutenue par les volumes (OBV) · 1 j : prix sous du VWAP"
+     "detail": "Fond : haussière (moyenne 200 semaines 419,96) · 1 j : sous l'EMA 50 · 3 j : EMA 9 < EMA 21, ADX 26 · 3 j : au-dessus du nuage Ichimoku · 1 j : MACD positif · 1 j : RSI 47 · 1 j : hausse soutenue par les volumes (OBV) · 1 j : prix sous du VWAP"
     },
     "sentiment": {
      "nom": "Sentiment",
      "poids": 10,
      "score": 0,
-     "detail": "VIX (indice de la peur) à 15.8"
+     "detail": "VIX (indice de la peur) à 15.6"
     },
     "macro": {
      "nom": "Macro",
@@ -9605,7 +9603,7 @@
      "nom": "Actualité",
      "poids": 5,
      "score": 0,
-     "detail": "5 titres · dernier : Microsoft Stock Is Approaching a Potential Turning Point. Here’s What Comes Next."
+     "detail": "3 titres · dernier : Microsoft Stock: Azure's Lead Over Google Cloud Shrinks to $2.5 Billion"
     },
     "calendrier": {
      "nom": "Calendrier",
@@ -9617,11 +9615,11 @@
    "indicateurs": {
     "tendance_fond": "haussière",
     "adx_12h": 26.1,
-    "rsi_4h": 46.6,
+    "rsi_4h": 47.5,
     "compression_bollinger": false,
-    "atr_4h": 12.463175,
-    "atr_12h": 24.839268,
-    "atr_1d": 12.463175
+    "atr_4h": 12.499174,
+    "atr_12h": 24.875268,
+    "atr_1d": 12.499174
    },
    "bougies_4h": [
     [
@@ -10041,8 +10039,8 @@
      1798554600000,
      465.1625061035156,
      465.2699890136719,
-     459.8139953613281,
-     459.9100036621094
+     459.30999755859375,
+     461.8399963378906
     ]
    ]
   },
@@ -10053,8 +10051,8 @@
    "pea": false,
    "devise": "USD",
    "marche": "NVDA",
-   "prix": 140.55499267578125,
-   "variation_24h": -0.91,
+   "prix": 140.11000061035156,
+   "variation_24h": -1.23,
    "date_prix": "2026-12-29T14:30+00:00",
    "tendance_fond": "haussière",
    "score": 48,
@@ -10063,80 +10061,80 @@
    "raisons": [
     "Veto : gain probable inférieur aux frais sur 1 jour",
     "Tendance baissière nette sur 3 j (ADX 40)",
-    "Le prix est au-dessus de sa moyenne 200 semaines (+10 %)"
+    "Le prix est au-dessus de sa moyenne 200 semaines (+9 %)"
    ],
    "point_contraire": null,
    "veto": [
     "gain probable inférieur aux frais sur 1 jour"
    ],
    "risque": {
-    "entree": 140.55499267578125,
-    "stop": 128.64046908811807,
-    "objectif": 158.426778057276,
-    "gain_pct": 12.72,
-    "stop_pct": 8.48,
+    "entree": 140.11000061035156,
+    "stop": 128.1290489744183,
+    "objectif": 158.08142806425144,
+    "gain_pct": 12.83,
+    "stop_pct": 8.55,
     "cout_pct": 0.1,
     "seuil_pct": 0.3,
-    "taille_eur": 117.97,
+    "taille_eur": 116.94,
     "perte_max_eur": 10.0
    },
    "spread_pct": 0.05,
    "poids_disponible": 50,
    "scenarios": {
     "24h": {
-     "mouvement_pct": 5.651,
+     "mouvement_pct": 5.701,
      "cout_pct": 0.05,
-     "bas_pct": -5.701,
-     "haut_pct": 5.601,
+     "bas_pct": -5.751,
+     "haut_pct": 5.651,
      "central_pct": -0.118,
      "rentable": true
     },
     "3j": {
-     "mouvement_pct": 9.788,
+     "mouvement_pct": 9.874,
      "cout_pct": 0.05,
-     "bas_pct": -9.838,
-     "haut_pct": 9.738,
-     "central_pct": -0.167,
+     "bas_pct": -9.924,
+     "haut_pct": 9.824,
+     "central_pct": -0.168,
      "rentable": true
     },
     "1s": {
-     "mouvement_pct": 12.636,
+     "mouvement_pct": 12.747,
      "cout_pct": 0.05,
-     "bas_pct": -12.686,
-     "haut_pct": 12.586,
-     "central_pct": -0.202,
+     "bas_pct": -12.797,
+     "haut_pct": 12.697,
+     "central_pct": -0.203,
      "rentable": true
     },
     "1m": {
-     "mouvement_pct": 25.897,
+     "mouvement_pct": 26.124,
      "cout_pct": 0.05,
-     "bas_pct": -25.947,
-     "haut_pct": 25.847,
-     "central_pct": -0.205,
+     "bas_pct": -26.174,
+     "haut_pct": 26.074,
+     "central_pct": -0.207,
      "rentable": true
     },
     "3m": {
-     "mouvement_pct": 44.855,
+     "mouvement_pct": 45.248,
      "cout_pct": 0.05,
-     "bas_pct": -44.905,
-     "haut_pct": 44.805,
-     "central_pct": -0.319,
+     "bas_pct": -45.298,
+     "haut_pct": 45.198,
+     "central_pct": -0.321,
      "rentable": true
     },
     "6m": {
-     "mouvement_pct": 63.434,
+     "mouvement_pct": 63.991,
      "cout_pct": 0.05,
-     "bas_pct": -63.484,
-     "haut_pct": 63.384,
-     "central_pct": -0.431,
+     "bas_pct": -64.041,
+     "haut_pct": 63.941,
+     "central_pct": -0.434,
      "rentable": true
     },
     "1a": {
-     "mouvement_pct": 89.71,
+     "mouvement_pct": 90.496,
      "cout_pct": 0.05,
-     "bas_pct": -89.76,
-     "haut_pct": 89.66,
-     "central_pct": -0.588,
+     "bas_pct": -90.546,
+     "haut_pct": 90.446,
+     "central_pct": -0.593,
      "rentable": true
     }
    },
@@ -10151,7 +10149,7 @@
      "nom": "Sentiment",
      "poids": 10,
      "score": 0,
-     "detail": "VIX (indice de la peur) à 15.8"
+     "detail": "VIX (indice de la peur) à 15.6"
     },
     "macro": {
      "nom": "Macro",
@@ -10163,7 +10161,7 @@
      "nom": "Actualité",
      "poids": 5,
      "score": 0,
-     "detail": "5 titres · dernier : Nvidia Bull vs. Bear: What Has to Go Right (or Wrong) for the Stock in 2027"
+     "detail": "5 titres · dernier : Opinion: Renting Chips Is “Actually Positive for the Nvidia Model,” per Dan Ives. CoreWeave Holders Should Hope He’s Wrong"
     },
     "calendrier": {
      "nom": "Calendrier",
@@ -10175,11 +10173,11 @@
    "indicateurs": {
     "tendance_fond": "haussière",
     "adx_12h": 39.6,
-    "rsi_4h": 46.5,
+    "rsi_4h": 46.2,
     "compression_bollinger": false,
-    "atr_4h": 7.943016,
+    "atr_4h": 7.987301,
     "atr_12h": 16.128172,
-    "atr_1d": 7.943016
+    "atr_1d": 7.987301
    },
    "bougies_4h": [
     [
@@ -10599,8 +10597,8 @@
      1798554600000,
      141.85499572753906,
      143.15060424804688,
-     139.9499969482422,
-     140.55499267578125
+     139.3300018310547,
+     140.11000061035156
     ]
    ]
   },
@@ -10709,7 +10707,7 @@
      "nom": "Sentiment",
      "poids": 10,
      "score": 0,
-     "detail": "VIX (indice de la peur) à 15.8"
+     "detail": "VIX (indice de la peur) à 15.6"
     },
     "macro": {
      "nom": "Macro",
@@ -11169,8 +11167,8 @@
    "pea": false,
    "devise": "USD",
    "marche": "GOOGL",
-   "prix": 286.6099853515625,
-   "variation_24h": -1.22,
+   "prix": 285.54998779296875,
+   "variation_24h": -1.59,
    "date_prix": "2026-12-29T14:30+00:00",
    "tendance_fond": "haussière",
    "score": 42,
@@ -11186,73 +11184,73 @@
     "gain probable inférieur aux frais sur 1 jour"
    ],
    "risque": {
-    "entree": 286.6099853515625,
-    "stop": 273.75494037813627,
-    "objectif": 305.8925528117019,
-    "gain_pct": 6.73,
-    "stop_pct": 4.49,
+    "entree": 285.54998779296875,
+    "stop": 272.6949428195425,
+    "objectif": 304.8325552531081,
+    "gain_pct": 6.75,
+    "stop_pct": 4.5,
     "cout_pct": 0.1,
     "seuil_pct": 0.3,
-    "taille_eur": 222.96,
+    "taille_eur": 222.13,
     "perte_max_eur": 10.0
    },
    "spread_pct": 0.05,
    "poids_disponible": 50,
    "scenarios": {
     "24h": {
-     "mouvement_pct": 2.99,
+     "mouvement_pct": 3.001,
      "cout_pct": 0.05,
-     "bas_pct": -3.04,
-     "haut_pct": 2.94,
+     "bas_pct": -3.051,
+     "haut_pct": 2.951,
      "central_pct": -0.194,
      "rentable": true
     },
     "3j": {
-     "mouvement_pct": 5.179,
+     "mouvement_pct": 5.198,
      "cout_pct": 0.05,
-     "bas_pct": -5.229,
-     "haut_pct": 5.129,
-     "central_pct": -0.299,
+     "bas_pct": -5.248,
+     "haut_pct": 5.148,
+     "central_pct": -0.3,
      "rentable": true
     },
     "1s": {
-     "mouvement_pct": 6.686,
+     "mouvement_pct": 6.711,
      "cout_pct": 0.05,
-     "bas_pct": -6.736,
-     "haut_pct": 6.636,
-     "central_pct": -0.371,
+     "bas_pct": -6.761,
+     "haut_pct": 6.661,
+     "central_pct": -0.372,
      "rentable": true
     },
     "1m": {
-     "mouvement_pct": 13.703,
+     "mouvement_pct": 13.753,
      "cout_pct": 0.05,
-     "bas_pct": -13.753,
-     "haut_pct": 13.653,
-     "central_pct": -0.379,
+     "bas_pct": -13.803,
+     "haut_pct": 13.703,
+     "central_pct": -0.38,
      "rentable": true
     },
     "3m": {
-     "mouvement_pct": 23.733,
+     "mouvement_pct": 23.822,
      "cout_pct": 0.05,
-     "bas_pct": -23.783,
-     "haut_pct": 23.683,
-     "central_pct": -0.62,
+     "bas_pct": -23.872,
+     "haut_pct": 23.772,
+     "central_pct": -0.622,
      "rentable": true
     },
     "6m": {
-     "mouvement_pct": 33.564,
+     "mouvement_pct": 33.689,
      "cout_pct": 0.05,
-     "bas_pct": -33.614,
-     "haut_pct": 33.514,
-     "central_pct": -0.856,
+     "bas_pct": -33.739,
+     "haut_pct": 33.639,
+     "central_pct": -0.859,
      "rentable": true
     },
     "1a": {
-     "mouvement_pct": 47.467,
+     "mouvement_pct": 47.643,
      "cout_pct": 0.05,
-     "bas_pct": -47.517,
-     "haut_pct": 47.417,
-     "central_pct": -1.189,
+     "bas_pct": -47.693,
+     "haut_pct": 47.593,
+     "central_pct": -1.193,
      "rentable": true
     }
    },
@@ -11261,13 +11259,13 @@
      "nom": "Technique et tendance",
      "poids": 30,
      "score": -0.5,
-     "detail": "Fond : haussière (moyenne 200 semaines 212,07) · 1 j : sous l'EMA 50 · 3 j : EMA 9 < EMA 21, ADX 20 · 3 j : sous le nuage Ichimoku · 1 j : MACD positif · 1 j : RSI 51 · 1 j : prix au-dessus du VWAP"
+     "detail": "Fond : haussière (moyenne 200 semaines 212,06) · 1 j : sous l'EMA 50 · 3 j : EMA 9 < EMA 21, ADX 20 · 3 j : sous le nuage Ichimoku · 1 j : MACD positif · 1 j : RSI 50 · 1 j : prix au-dessus du VWAP"
     },
     "sentiment": {
      "nom": "Sentiment",
      "poids": 10,
      "score": 0,
-     "detail": "VIX (indice de la peur) à 15.8"
+     "detail": "VIX (indice de la peur) à 15.6"
     },
     "macro": {
      "nom": "Macro",
@@ -11279,7 +11277,7 @@
      "nom": "Actualité",
      "poids": 5,
      "score": 0,
-     "detail": "5 titres · dernier : Google AI code stolen in Christmas Day hack"
+     "detail": "5 titres · dernier : Google's Gemini breach: Can AI labs protect their most valuable asset?"
     },
     "calendrier": {
      "nom": "Calendrier",
@@ -11291,7 +11289,7 @@
    "indicateurs": {
     "tendance_fond": "haussière",
     "adx_12h": 20.5,
-    "rsi_4h": 50.8,
+    "rsi_4h": 50.0,
     "compression_bollinger": false,
     "atr_4h": 8.57003,
     "atr_12h": 17.951553,
@@ -11716,7 +11714,7 @@
      289.3699951171875,
      290.3900146484375,
      284.54998779296875,
-     286.6099853515625
+     285.54998779296875
     ]
    ]
   },
@@ -11727,8 +11725,8 @@
    "pea": false,
    "devise": "USD",
    "marche": "GC=F",
-   "prix": 3571.10009765625,
-   "variation_24h": -0.89,
+   "prix": 3556.199951171875,
+   "variation_24h": -1.3,
    "date_prix": "2026-12-29T05:00+00:00",
    "tendance_fond": "haussière",
    "score": 33,
@@ -11737,7 +11735,7 @@
    "raisons": [
     "Veto : gain probable inférieur aux frais sur 1 jour",
     "Tendance baissière nette sur 3 j (ADX 35)",
-    "Le prix est au-dessus de sa moyenne 200 semaines (+15 %)"
+    "Le prix est au-dessus de sa moyenne 200 semaines (+14 %)"
    ],
    "point_contraire": null,
    "veto": [
@@ -11745,73 +11743,73 @@
     "un indice ne s'achète pas directement : passe par un ETF qui le suit"
    ],
    "risque": {
-    "entree": 3571.10009765625,
-    "stop": 3431.2643839183343,
-    "objectif": 3780.8536682631234,
-    "gain_pct": 5.87,
-    "stop_pct": 3.92,
+    "entree": 3556.199951171875,
+    "stop": 3414.7570945768166,
+    "objectif": 3768.3642360644626,
+    "gain_pct": 5.97,
+    "stop_pct": 3.98,
     "cout_pct": 0.1,
     "seuil_pct": 0.3,
-    "taille_eur": 255.38,
+    "taille_eur": 251.42,
     "perte_max_eur": 10.0
    },
    "spread_pct": 0.05,
    "poids_disponible": 45,
    "scenarios": {
     "24h": {
-     "mouvement_pct": 2.611,
+     "mouvement_pct": 2.652,
      "cout_pct": 0.05,
-     "bas_pct": -2.661,
-     "haut_pct": 2.561,
-     "central_pct": -0.316,
+     "bas_pct": -2.702,
+     "haut_pct": 2.602,
+     "central_pct": -0.32,
      "rentable": true
     },
     "3j": {
-     "mouvement_pct": 4.522,
+     "mouvement_pct": 4.593,
      "cout_pct": 0.05,
-     "bas_pct": -4.572,
-     "haut_pct": 4.472,
-     "central_pct": -0.511,
+     "bas_pct": -4.643,
+     "haut_pct": 4.543,
+     "central_pct": -0.518,
      "rentable": true
     },
     "1s": {
-     "mouvement_pct": 5.837,
+     "mouvement_pct": 5.929,
      "cout_pct": 0.05,
-     "bas_pct": -5.887,
-     "haut_pct": 5.787,
-     "central_pct": -0.645,
+     "bas_pct": -5.979,
+     "haut_pct": 5.879,
+     "central_pct": -0.655,
      "rentable": true
     },
     "1m": {
-     "mouvement_pct": 11.963,
+     "mouvement_pct": 12.151,
      "cout_pct": 0.05,
-     "bas_pct": -12.013,
-     "haut_pct": 11.913,
-     "central_pct": -0.66,
+     "bas_pct": -12.201,
+     "haut_pct": 12.101,
+     "central_pct": -0.67,
      "rentable": true
     },
     "3m": {
-     "mouvement_pct": 20.72,
+     "mouvement_pct": 21.046,
      "cout_pct": 0.05,
-     "bas_pct": -20.77,
-     "haut_pct": 20.67,
-     "central_pct": -1.107,
+     "bas_pct": -21.096,
+     "haut_pct": 20.996,
+     "central_pct": -1.123,
      "rentable": true
     },
     "6m": {
-     "mouvement_pct": 29.303,
+     "mouvement_pct": 29.764,
      "cout_pct": 0.05,
-     "bas_pct": -29.353,
-     "haut_pct": 29.253,
-     "central_pct": -1.544,
+     "bas_pct": -29.814,
+     "haut_pct": 29.714,
+     "central_pct": -1.568,
      "rentable": true
     },
     "1a": {
-     "mouvement_pct": 41.441,
+     "mouvement_pct": 42.092,
      "cout_pct": 0.05,
-     "bas_pct": -41.491,
-     "haut_pct": 41.391,
-     "central_pct": -2.163,
+     "bas_pct": -42.142,
+     "haut_pct": 42.042,
+     "central_pct": -2.197,
      "rentable": true
     }
    },
@@ -11820,13 +11818,13 @@
      "nom": "Technique et tendance",
      "poids": 30,
      "score": -1.0,
-     "detail": "Fond : haussière (moyenne 200 semaines 3 117,52) · 1 j : sous l'EMA 50 · 3 j : EMA 9 < EMA 21, ADX 35 · 3 j : sous le nuage Ichimoku · 1 j : MACD négatif · 1 j : RSI 38 · 1 j : baisse confirmée par les volumes (OBV) · 1 j : prix sous du VWAP"
+     "detail": "Fond : haussière (moyenne 200 semaines 3 117,45) · 1 j : sous l'EMA 50 · 3 j : EMA 9 < EMA 21, ADX 35 · 3 j : sous le nuage Ichimoku · 1 j : MACD négatif · 1 j : RSI 37 · 1 j : baisse confirmée par les volumes (OBV) · 1 j : prix sous du VWAP"
     },
     "sentiment": {
      "nom": "Sentiment",
      "poids": 10,
      "score": 0,
-     "detail": "VIX (indice de la peur) à 15.8"
+     "detail": "VIX (indice de la peur) à 15.6"
     },
     "macro": {
      "nom": "Macro",
@@ -11849,12 +11847,12 @@
    },
    "indicateurs": {
     "tendance_fond": "haussière",
-    "adx_12h": 35.1,
-    "rsi_4h": 38.1,
+    "adx_12h": 35.2,
+    "rsi_4h": 37.2,
     "compression_bollinger": false,
-    "atr_4h": 93.223809,
-    "atr_12h": 163.047206,
-    "atr_1d": 93.223809
+    "atr_4h": 94.295238,
+    "atr_12h": 164.118635,
+    "atr_1d": 94.295238
    },
    "bougies_4h": [
     [
@@ -12274,8 +12272,8 @@
      1798520400000,
      3609.199951171875,
      3637.699951171875,
-     3565.199951171875,
-     3571.10009765625
+     3550.199951171875,
+     3556.199951171875
     ]
    ]
   },
@@ -12384,7 +12382,7 @@
      "nom": "Sentiment",
      "poids": 10,
      "score": 0,
-     "detail": "VIX (indice de la peur) à 15.8"
+     "detail": "VIX (indice de la peur) à 15.6"
     },
     "macro": {
      "nom": "Macro",
