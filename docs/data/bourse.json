@@ -1,6 +1,6 @@
 {
  "version": "1.7.0",
- "genere_le": "2027-01-01T17:40:46+00:00",
+ "genere_le": "2027-01-01T22:55:26+00:00",
  "demo": false,
  "source_prix": "Yahoo Finance (souvent différé de 15 min)",
  "vix": 17.690000534057617,
@@ -1250,7 +1250,7 @@
      "nom": "Actualité",
      "poids": 5,
      "score": 0,
-     "detail": "5 titres · dernier : Delaware Decided His Amazon Stock Was Abandoned and Took Over the Account. By 2015 the Shares Would Have Been Worth About $100,000. What Was Left for Him to Claim Was About $8,000"
+     "detail": "5 titres · dernier : 1 Reason to Buy Amazon Stock for the New Year"
     },
     "calendrier": {
      "nom": "Calendrier",
@@ -1804,7 +1804,7 @@
      "nom": "Actualité",
      "poids": 5,
      "score": 0,
-     "detail": "4 titres · dernier : Amazon, Meta and Google Keep Ohio’s Full Tax Break Into the 2050s"
+     "detail": "5 titres · dernier : Opinion: “Meta Could Benefit From an AI Bust,” per Dan Niles. Here Are His Other 2027 Picks"
     },
     "calendrier": {
      "nom": "Calendrier",
@@ -9046,7 +9046,7 @@
      "nom": "Actualité",
      "poids": 5,
      "score": 0,
-     "detail": "5 titres · dernier : Apple Stock Is Beating the S&P 500 by 12 Points Since Tim Cook Stepped Down"
+     "detail": "5 titres · dernier : Apple (AAPL) Stock Could Be 31% Overvalued After Memory Cost Warning"
     },
     "calendrier": {
      "nom": "Calendrier",
@@ -9604,7 +9604,7 @@
      "nom": "Actualité",
      "poids": 5,
      "score": 0,
-     "detail": "5 titres · dernier : $6K/month teaching Microsoft Excel"
+     "detail": "5 titres · dernier : Steve Ballmer Was 24 in 1980 When He Told His Parents He Was Leaving Stanford for a Software Company. His Father Asked What Software Was. His Microsoft Stake Is Now Worth About $150 Billion"
     },
     "calendrier": {
      "nom": "Calendrier",
@@ -10720,7 +10720,7 @@
      "nom": "Actualité",
      "poids": 5,
      "score": 0,
-     "detail": "5 titres · dernier : AI Compute Is “Really a Race of Two,” Nvidia and Broadcom, per Gil Luria. So Where Does That Leave AMD?"
+     "detail": "4 titres · dernier : EXCLUSIVE: ‘It’s Been All Nvidia’ — but AI Customers Are Starting to Ask for Alternatives, Cloud CEO Says"
     },
     "calendrier": {
      "nom": "Calendrier",
@@ -11278,7 +11278,7 @@
      "nom": "Actualité",
      "poids": 5,
      "score": 0,
-     "detail": "5 titres · dernier : Schumer Calls AI Guardrails “a Top Priority” for the New Democratic Majority. That’s a Big Risk for Alphabet and Meta"
+     "detail": "5 titres · dernier : Oracle vs. Alphabet: Which Is the Better AI Cloud Stock to Own for the Next 3 Years?"
     },
     "calendrier": {
      "nom": "Calendrier",
