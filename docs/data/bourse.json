@@ -1,6 +1,6 @@
 {
  "version": "1.7.0",
- "genere_le": "2027-01-02T03:11:34+00:00",
+ "genere_le": "2027-01-02T10:29:23+00:00",
  "demo": false,
  "source_prix": "Yahoo Finance (souvent différé de 15 min)",
  "vix": 17.690000534057617,
@@ -4583,7 +4583,7 @@
      "nom": "Actualité",
      "poids": 5,
      "score": 0,
-     "detail": "5 titres · dernier : Nvidia, Tesla, Anthropic, and crypto taught me 5 investing lessons for the New Year"
+     "detail": "5 titres · dernier : Gary Black Compares Tesla Bulls To Titanic Captain, Says Robotaxi Success Isn't Enough To Save TSLA Stock — 'Never Saw The Giant Iceberg'"
     },
     "calendrier": {
      "nom": "Calendrier",
@@ -9604,7 +9604,7 @@
      "nom": "Actualité",
      "poids": 5,
      "score": 0,
-     "detail": "5 titres · dernier : Microsoft, Costco, and Micron Have Gone Decades Without a Stock Split. Here's the One I Think Goes First."
+     "detail": "5 titres · dernier : Dan Ives Says Microsoft Is The ‘Most Underrated’ Big Tech Stock, Sees Shares Soaring Over 53% To $700"
     },
     "calendrier": {
      "nom": "Calendrier",
@@ -10720,7 +10720,7 @@
      "nom": "Actualité",
      "poids": 5,
      "score": 0,
-     "detail": "5 titres · dernier : Prediction: Nvidia Will Cut Forward Guidance Within the First Few Months of 2027"
+     "detail": "5 titres · dernier : Nvidia Stock Investors Just Got Great News From Wall Street (Hint: Analysts Expect the Stock to Soar)"
     },
     "calendrier": {
      "nom": "Calendrier",
