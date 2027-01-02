@@ -33,20 +33,93 @@
    "prevu_eur": 0.12
   },
   {
-   "id": "24h-202701010152",
-   "horizon": "24h",
-   "debut": "2027-01-01T01:52:00+00:00",
-   "echeance": "2027-01-02T01:52:00+00:00",
+   "id": "12h-202701012255",
+   "horizon": "12h",
+   "debut": "2027-01-01T22:55:26+00:00",
+   "echeance": "2027-01-02T10:55:26+00:00",
    "mise_eur": 10.0,
    "symbole": "BANANA",
    "conseille": false,
-   "prix_entree": 4.5525,
-   "score": 80,
-   "central_pct": 1.539,
-   "bas_pct": -14.204,
-   "haut_pct": 12.48,
-   "cout_pct": 0.862,
-   "prevu_eur": 0.154
+   "prix_entree": 4.9895,
+   "score": 81,
+   "central_pct": 1.806,
+   "bas_pct": -15.122,
+   "haut_pct": 13.424,
+   "cout_pct": 0.849,
+   "prevu_eur": 0.181
+  },
+  {
+   "id": "1h-202701020311",
+   "horizon": "1h",
+   "debut": "2027-01-02T03:11:34+00:00",
+   "echeance": "2027-01-02T04:11:34+00:00",
+   "mise_eur": 10.0,
+   "symbole": "BANANA",
+   "conseille": false,
+   "prix_entree": 4.5764,
+   "score": 81,
+   "central_pct": 0.41,
+   "bas_pct": -7.791,
+   "haut_pct": 6.039,
+   "cout_pct": 0.876,
+   "prevu_eur": 0.041
+  },
+  {
+   "id": "4h-202701020311",
+   "horizon": "4h",
+   "debut": "2027-01-02T03:11:34+00:00",
+   "echeance": "2027-01-02T07:11:34+00:00",
+   "mise_eur": 10.0,
+   "symbole": "BANANA",
+   "conseille": false,
+   "prix_entree": 4.5764,
+   "score": 81,
+   "central_pct": 1.696,
+   "bas_pct": -14.706,
+   "haut_pct": 12.954,
+   "cout_pct": 0.876,
+   "prevu_eur": 0.17
+  },
+  {
+   "id": "24h-202701020311",
+   "horizon": "24h",
+   "debut": "2027-01-02T03:11:34+00:00",
+   "echeance": "2027-01-03T03:11:34+00:00",
+   "mise_eur": 10.0,
+   "symbole": "BANANA",
+   "conseille": false,
+   "prix_entree": 4.5764,
+   "score": 81,
+   "central_pct": 1.717,
+   "bas_pct": -14.819,
+   "haut_pct": 13.067,
+   "cout_pct": 0.876,
+   "prevu_eur": 0.172
+  }
+ ],
+ "terminees": [
+  {
+   "id": "4h-202701012255",
+   "horizon": "4h",
+   "debut": "2027-01-01T22:55:26+00:00",
+   "echeance": "2027-01-02T02:55:26+00:00",
+   "mise_eur": 10.0,
+   "symbole": "BANANA",
+   "conseille": false,
+   "prix_entree": 4.9895,
+   "score": 81,
+   "central_pct": 1.578,
+   "bas_pct": -13.895,
+   "haut_pct": 12.197,
+   "cout_pct": 0.849,
+   "prevu_eur": 0.158,
+   "fin": "2027-01-02T03:11:34+00:00",
+   "prix_sortie": 4.5764,
+   "resultat": "terminé",
+   "reel_pct": -9.128,
+   "reel_eur": -0.913,
+   "bon_sens": false,
+   "dans_fourchette": true
   },
   {
    "id": "1h-202701012255",
@@ -62,42 +135,38 @@
    "bas_pct": -7.372,
    "haut_pct": 5.674,
    "cout_pct": 0.849,
-   "prevu_eur": 0.036
+   "prevu_eur": 0.036,
+   "fin": "2027-01-02T03:11:34+00:00",
+   "prix_sortie": 4.5764,
+   "resultat": "terminé",
+   "reel_pct": -9.128,
+   "reel_eur": -0.913,
+   "bon_sens": false,
+   "dans_fourchette": false
   },
   {
-   "id": "4h-202701012255",
-   "horizon": "4h",
-   "debut": "2027-01-01T22:55:26+00:00",
-   "echeance": "2027-01-02T02:55:26+00:00",
+   "id": "24h-202701010152",
+   "horizon": "24h",
+   "debut": "2027-01-01T01:52:00+00:00",
+   "echeance": "2027-01-02T01:52:00+00:00",
    "mise_eur": 10.0,
    "symbole": "BANANA",
    "conseille": false,
-   "prix_entree": 4.9895,
-   "score": 81,
-   "central_pct": 1.578,
-   "bas_pct": -13.895,
-   "haut_pct": 12.197,
-   "cout_pct": 0.849,
-   "prevu_eur": 0.158
+   "prix_entree": 4.5525,
+   "score": 80,
+   "central_pct": 1.539,
+   "bas_pct": -14.204,
+   "haut_pct": 12.48,
+   "cout_pct": 0.862,
+   "prevu_eur": 0.154,
+   "fin": "2027-01-02T03:11:34+00:00",
+   "prix_sortie": 4.5764,
+   "resultat": "terminé",
+   "reel_pct": -0.337,
+   "reel_eur": -0.034,
+   "bon_sens": false,
+   "dans_fourchette": true
   },
-  {
-   "id": "12h-202701012255",
-   "horizon": "12h",
-   "debut": "2027-01-01T22:55:26+00:00",
-   "echeance": "2027-01-02T10:55:26+00:00",
-   "mise_eur": 10.0,
-   "symbole": "BANANA",
-   "conseille": false,
-   "prix_entree": 4.9895,
-   "score": 81,
-   "central_pct": 1.806,
-   "bas_pct": -15.122,
-   "haut_pct": 13.424,
-   "cout_pct": 0.849,
-   "prevu_eur": 0.181
-  }
- ],
- "terminees": [
   {
    "id": "4h-202701011740",
    "horizon": "4h",
@@ -2981,9 +3050,9 @@
    "fourchette_pct": 60,
    "gain_eur": -0.15,
    "prevu_eur": 0.01,
-   "rien": 42,
-   "rien_raison_pct": 48,
-   "rien_gain_evite_eur": -0.87
+   "rien": 43,
+   "rien_raison_pct": 49,
+   "rien_gain_evite_eur": 0.04
   },
   "4h": {
    "tests": 9,
@@ -2991,9 +3060,9 @@
    "fourchette_pct": 89,
    "gain_eur": 0.43,
    "prevu_eur": 0.15,
-   "rien": 36,
-   "rien_raison_pct": 58,
-   "rien_gain_evite_eur": 1.06
+   "rien": 37,
+   "rien_raison_pct": 59,
+   "rien_gain_evite_eur": 1.98
   },
   "12h": {
    "tests": 12,
@@ -3011,9 +3080,9 @@
    "fourchette_pct": 80,
    "gain_eur": 2.34,
    "prevu_eur": 0.43,
-   "rien": 5,
-   "rien_raison_pct": 20,
-   "rien_gain_evite_eur": -2.84
+   "rien": 6,
+   "rien_raison_pct": 33,
+   "rien_gain_evite_eur": -2.81
   },
   "3j": {
    "tests": 2,
@@ -3036,7 +3105,7 @@
    "rien_gain_evite_eur": 0
   }
  },
- "maj": "2027-01-01T22:55:26+00:00",
+ "maj": "2027-01-02T03:11:34+00:00",
  "bourse": {
   "en_cours": [
    {
@@ -3322,6 +3391,6 @@
     "rien_gain_evite_eur": 0
    }
   },
-  "maj": "2027-01-01T22:55:26+00:00"
+  "maj": "2027-01-02T03:11:34+00:00"
  }
 }

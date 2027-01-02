@@ -1,6 +1,6 @@
 {
  "version": "1.7.0",
- "genere_le": "2027-01-01T22:55:26+00:00",
+ "genere_le": "2027-01-02T03:11:34+00:00",
  "demo": false,
  "source_prix": "Yahoo Finance (souvent différé de 15 min)",
  "vix": 17.690000534057617,
@@ -42,7 +42,7 @@
    "seuil_achat": 70,
    "raisons": [
     "Le prix est au-dessus de sa moyenne 200 semaines (+13 %)",
-    "Les titres récents sont plutôt positifs (4 positifs, 0 négatifs)",
+    "Les titres récents sont plutôt positifs (3 positifs, 0 négatifs)",
     "Tendance haussière nette sur 3 j (ADX 35)"
    ],
    "point_contraire": null,
@@ -9604,7 +9604,7 @@
      "nom": "Actualité",
      "poids": 5,
      "score": 0,
-     "detail": "5 titres · dernier : Steve Ballmer Was 24 in 1980 When He Told His Parents He Was Leaving Stanford for a Software Company. His Father Asked What Software Was. His Microsoft Stake Is Now Worth About $150 Billion"
+     "detail": "5 titres · dernier : Microsoft, Costco, and Micron Have Gone Decades Without a Stock Split. Here's the One I Think Goes First."
     },
     "calendrier": {
      "nom": "Calendrier",
@@ -10720,7 +10720,7 @@
      "nom": "Actualité",
      "poids": 5,
      "score": 0,
-     "detail": "4 titres · dernier : EXCLUSIVE: ‘It’s Been All Nvidia’ — but AI Customers Are Starting to Ask for Alternatives, Cloud CEO Says"
+     "detail": "5 titres · dernier : Prediction: Nvidia Will Cut Forward Guidance Within the First Few Months of 2027"
     },
     "calendrier": {
      "nom": "Calendrier",
@@ -11278,7 +11278,7 @@
      "nom": "Actualité",
      "poids": 5,
      "score": 0,
-     "detail": "5 titres · dernier : Oracle vs. Alphabet: Which Is the Better AI Cloud Stock to Own for the Next 3 Years?"
+     "detail": "5 titres · dernier : Hochul gives OpenAI, Google and Musk’s SpaceX 72 hours to report AI disasters—but most of the law’s triggers require the damage to be done first"
     },
     "calendrier": {
      "nom": "Calendrier",
